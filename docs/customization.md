@@ -38,7 +38,7 @@ edit — the failure it prevents is silent.
 - Level 1 needs no approval because level 2 does not either; a policy
   with an approval step at the bottom is one nobody follows.
 - Reserved are the core families — `type:`, `status:`, `complexity:`,
-  `scope:`, `release:` — not a closed list of new
+  `scope:`, `priority:`, `ai:`, `release:` — not a closed list of new
   ones.
 - `type:` is frozen at five. A project-specific type is an existing
   `type:*` label plus an entry in `extensions`.

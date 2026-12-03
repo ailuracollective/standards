@@ -68,6 +68,58 @@
   color: "0075CA"
   description: "[Ailura] Primarily affects documentation or project guidance."
 
+- name: "priority:critical"
+  color: "B60205"
+  description: "[Ailura] Requires immediate attention because it critically impacts the project."
+
+- name: "priority:high"
+  color: "D93F0B"
+  description: "[Ailura] Should be addressed with high priority."
+
+- name: "priority:medium"
+  color: "FBCA04"
+  description: "[Ailura] Normal priority work that should be addressed as planned."
+
+- name: "priority:low"
+  color: "0E8A16"
+  description: "[Ailura] Useful work that can be deferred when higher priorities exist."
+
+- name: "ai:trigger"
+  color: "0E8A16"
+  description: "[Ailura] Trigger AI factory agent."
+
+- name: "ai:queued"
+  color: "CFD3D7"
+  description: "[Ailura] Accepted work awaiting execution, including scheduled retries."
+
+- name: "ai:processing"
+  color: "1D76DB"
+  description: "[Ailura] Active execution."
+
+- name: "ai:blocked"
+  color: "B60205"
+  description: "[Ailura] An unmet prerequisite prevents progress."
+
+- name: "ai:waiting"
+  color: "FBCA04"
+  description: "[Ailura] Waiting for an external condition without human intervention."
+
+- name: "ai:needs-input"
+  color: "D93F0B"
+  description: "[Ailura] Human information or a decision is required."
+
+- name: "ai:failed"
+  color: "B60205"
+  description: "[Ailura] Unsuccessful terminal outcome with no automatic retry pending."
+
+- name: "ai:cancelled"
+  color: "6E7781"
+  description: "[Ailura] Confirmed cancellation."
+
+- name: "ai:completed"
+  color: "0E8A16"
+  description: "[Ailura] Successful automated work, independent of merge or issue closure."
+
 - name: "release:pending"
   color: "675300"
   description: "[Ailura] Release PR pending merge."

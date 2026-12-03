@@ -43,7 +43,7 @@ reviews:
         Each entry has exactly `name`, `color`, `description`, in that order. Colors are
         quoted six-digit hex without `#`. Every description starts with `[Ailura] `, the
         provenance marker that separates a standard label from a repository's own.
-        Families follow the order type, status, complexity, scope,
+        Families follow the order type, status, complexity, scope, priority, ai,
         release; `type:` is frozen at five members. Flag an invented
         or renamed label, an unquoted color, or a re-sorted family.
     - path: ".github/workflows/**"

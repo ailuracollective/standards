@@ -66,7 +66,8 @@ does not read it, and editing it changes no remote.
 - Every label is `family:name`: a single `:` separates the family from the
   member. A `/` in a label name is a leftover from the retired separator and is
   a defect, not a customization.
-- Five families: `type:`, `status:`, `complexity:`, `scope:`, and `release:`.
+- Seven families: `type:`, `status:`, `complexity:`, `scope:`, `priority:`,
+  `ai:`, and `release:`.
 - `type:` is frozen at five members. A repository-specific concern uses an
   existing `type:*` label plus an `extensions` entry in its customization record;
   it does not add a `type:*` label.
@@ -75,6 +76,12 @@ does not read it, and editing it changes no remote.
   carries at most one complexity label. `status:ready` requires exactly one
   complexity label; `complexity:unknown` is a valid classification while evidence
   is insufficient. Change the complexity label when evidence changes.
+- `priority:` is canonical at four members: `priority:critical`, `priority:high`,
+  `priority:medium`, and `priority:low`. It is an urgency axis, independent of
+  `complexity:`; an issue carries at most one priority label.
+- `ai:` is the automated-execution lane, not a human status. `ai:trigger` starts a
+  run; the other members are the run's states, applied and advanced by the
+  automation alone. An issue carries at most one `ai:` label at a time.
 - Never name a label the manifest does not declare.
 
 ## Commits
