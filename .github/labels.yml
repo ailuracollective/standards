@@ -36,10 +36,6 @@
   color: "0075CA"
   description: "[Ailura] Changes or additions to documentation."
 
-- name: "status:blocked"
-  color: "E4E669"
-  description: "[Ailura] Work cannot proceed because an external dependency or decision is blocking it."
-
 - name: "status:needs-review"
   color: "5319E7"
   description: "[Ailura] The issue or proposed solution requires review before proceeding."
@@ -47,14 +43,6 @@
 - name: "status:ready"
   color: "0E8A16"
   description: "[Ailura] The issue is sufficiently defined, classified, and ready to be worked on."
-
-- name: "status:in-progress"
-  color: "1D76DB"
-  description: "[Ailura] Work on this issue is currently in progress."
-
-- name: "status:waiting"
-  color: "CFD3D7"
-  description: "[Ailura] Work is waiting for information, feedback, approval, or another action."
 
 - name: "complexity:low"
   color: "0E8A16"
@@ -72,61 +60,13 @@
   color: "BFD4F2"
   description: "[Ailura] Evidence is insufficient to classify; use until evidence supports low, medium, or high."
 
-- name: "scope:frontend"
-  color: "BFDADC"
-  description: "[Ailura] Primarily affects the frontend or client-side application."
-
-- name: "scope:backend"
-  color: "D4C5F9"
-  description: "[Ailura] Primarily affects backend application logic or services."
-
-- name: "scope:api"
-  color: "C5DEF5"
-  description: "[Ailura] Primarily affects an API or integration contract."
-
-- name: "scope:database"
-  color: "FEF2C0"
-  description: "[Ailura] Primarily affects database structure, queries, migrations, or data."
-
-- name: "scope:devops"
-  color: "1D76DB"
-  description: "[Ailura] Primarily affects deployment, infrastructure, CI, or development tooling."
-
 - name: "scope:testing"
   color: "FBCA04"
   description: "[Ailura] Primarily affects automated or manual testing."
 
-- name: "scope:security"
-  color: "B60205"
-  description: "[Ailura] Primarily affects application or infrastructure security."
-
 - name: "scope:documentation"
   color: "0075CA"
   description: "[Ailura] Primarily affects documentation or project guidance."
-
-- name: "meta:dependency"
-  color: "0366D6"
-  description: "[Ailura] Related to a dependency update, dependency issue, or external package."
-
-- name: "meta:duplicate"
-  color: "CFD3D7"
-  description: "[Ailura] This issue duplicates another issue."
-
-- name: "meta:good-first-issue"
-  color: "7057FF"
-  description: "[Ailura] A suitable issue for someone contributing to the project for the first time."
-
-- name: "meta:help-wanted"
-  color: "008672"
-  description: "[Ailura] Additional community or contributor assistance is welcome."
-
-- name: "meta:wontfix"
-  color: "FFFFFF"
-  description: "[Ailura] The issue will not be addressed as part of the project."
-
-- name: "github_actions"
-  color: "000000"
-  description: "[Ailura] Pull requests that update GitHub Actions code."
 
 - name: "release:pending"
   color: "675300"

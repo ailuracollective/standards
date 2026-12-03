@@ -66,8 +66,7 @@ does not read it, and editing it changes no remote.
 - Every label is `family:name`: a single `:` separates the family from the
   member. A `/` in a label name is a leftover from the retired separator and is
   a defect, not a customization.
-- Seven families: `type:`, `status:`, `complexity:`, `scope:`, `meta:`,
-  `github_actions`, and `release:`.
+- Five families: `type:`, `status:`, `complexity:`, `scope:`, and `release:`.
 - `type:` is frozen at five members. A repository-specific concern uses an
   existing `type:*` label plus an `extensions` entry in its customization record;
   it does not add a `type:*` label.

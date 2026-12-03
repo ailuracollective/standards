@@ -309,7 +309,7 @@ Divergences to know before copying in either direction:
   quoted six-digit hex without `#` (`"D73A4A"`), the form `gh label create` expects.
   Descriptions are quoted and end with a period.
 - One blank line between entries. Families in the order `type`, `status`,
-  `complexity`, `scope`, `meta`, `github_actions`, `release`; within `type`: bug,
+  `complexity`, `scope`, `release`; within `type`: bug,
   feature, improvement, task, documentation; within `complexity`: low, medium,
   high, unknown. Neither is alphabetical — match the file, do not re-sort.
 

@@ -8,12 +8,12 @@ standard, and what each level of deviation costs.
 Nothing records which differences between copies are intentional, so
 these four cases look identical:
 
-| What a repository did    | What it must also remember         | What goes wrong                              |
-| ------------------------ | ---------------------------------- | -------------------------------------------- |
-| added `area:auth`        | nothing                            | looks like drift forever                     |
-| added `type:chore`       | edit `type-labels` in `policy.yml` | the second record is in no file anyone reads |
-| recolored a core label   | the reason                         | invisible, and reverted by the next copy     |
-| dropped `scope:security` | whether that was a decision        | cannot be told from an incomplete copy       |
+| What a repository did   | What it must also remember         | What goes wrong                              |
+| ----------------------- | ---------------------------------- | -------------------------------------------- |
+| added `area:auth`       | nothing                            | looks like drift forever                     |
+| added `type:chore`      | edit `type-labels` in `policy.yml` | the second record is in no file anyone reads |
+| recolored a core label  | the reason                         | invisible, and reverted by the next copy     |
+| dropped `scope:testing` | whether that was a decision        | cannot be told from an incomplete copy       |
 
 ## The answer: an opt-in delta file
 
@@ -38,7 +38,7 @@ edit — the failure it prevents is silent.
 - Level 1 needs no approval because level 2 does not either; a policy
   with an approval step at the bottom is one nobody follows.
 - Reserved are the core families — `type:`, `status:`, `complexity:`,
-  `scope:`, `meta:`, `release:`, `github_actions` — not a closed list of new
+  `scope:`, `release:` — not a closed list of new
   ones.
 - `type:` is frozen at five. A project-specific type is an existing
   `type:*` label plus an entry in `extensions`.

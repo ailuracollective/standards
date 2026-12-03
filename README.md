@@ -10,7 +10,7 @@ copies the artifacts by hand:
 | `.github/ISSUE_STANDARD.md`      | how an issue is written — documentation of the contract    |
 | `.github/ISSUE_TEMPLATE/*.yml`   | the 7 forms in the issue chooser, plus `config.yml`        |
 | `.github/PULL_REQUEST_TEMPLATE/` | 12 forms, one per Conventional Commit type, plus a default |
-| `.github/labels.yml`             | the 30-label set                                           |
+| `.github/labels.yml`             | the 15-label set                                           |
 | `.github/CODEOWNERS`             | who reviews a change, per file                             |
 
 A sixth file, `.github/standards.local.example.yml`, is opt-in: it is the shape of a
