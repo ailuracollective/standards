@@ -50,7 +50,7 @@
 #
 # drops:
 #   - name: "scope:testing"
-#     reason: "Internal-only service with no exposed attack surface."
+#     reason: "Test-only work is already classified by `type:task`; the scope adds a second axis for the same fact."
 #
 # `kind: input` changes a gate input's set; `kind: manifest` is a labels.yml shaped
 # differently from the core's.
