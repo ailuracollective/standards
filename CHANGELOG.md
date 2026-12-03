@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.0.0](https://github.com/ailuracollective/standards/compare/v0.5.0...v1.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* fifteen labels leave the shared manifest. A copy still carrying them is no longer an exact copy, and the unused ones belong in a customization record if they are kept.
+* every consuming repository's labels.yml, template labels, policy inputs, and remote label names must move to the `:` separator.
+
+### Features
+
+* adopt ai and priority as core label families ([874dddb](https://github.com/ailuracollective/standards/commit/874dddb27df9475fd0ac9e39db70c0d6cbc31318))
+* mark core label descriptions with the [Ailura] prefix ([8c93084](https://github.com/ailuracollective/standards/commit/8c930849f203a30dafbfdc7b2f16a806f8a91623))
+* standardize issue complexity classification ([#39](https://github.com/ailuracollective/standards/issues/39)) ([07aebe5](https://github.com/ailuracollective/standards/commit/07aebe56724bf95438e869bb6d24fad7d740ec97))
+* use ":" as the label family separator ([ef194ce](https://github.com/ailuracollective/standards/commit/ef194ce7898eeb70883515e2794b07275aa5ea76))
+
+
+### Code Refactoring
+
+* drop 15 labels that no mechanism or rule consumes ([1418f9e](https://github.com/ailuracollective/standards/commit/1418f9ec6aa141c43a574cb1f9d6c9acaf877f58))
+
 ## [0.5.0](https://github.com/ailuracollective/standards/compare/v0.4.0...v0.5.0) (2026-10-08)
 
 
