@@ -33,8 +33,8 @@ push must wait for a release in flight, not interrupt it halfway.
   release pull request and the tagged release carry the manifest's
   `release:*` labels instead. A remote still using the retired `/` separator
   must rename these two labels in the same change: an open release pull
-  request that keeps `release/pending` is no longer recognized once the
-  config names `release:pending`.
+  request that keeps `release/pending` carries a stale marker that no longer
+  matches the configuration, and nothing relabels it.
 
 ## The release pull request is exempt by head ref
 

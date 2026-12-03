@@ -253,8 +253,8 @@ In the target repository, check and record the results of all of these:
    and labels checked without a copied validator.
 3. All labels used by forms, policy inputs, and the canonical complexity
    contract exist on the target's GitHub remote, with the expected names,
-   and every core family uses the `family:name` separator: no remote label
-   keeps a `/` separator.
+   and every core family uses the `family:name` separator: no core-family
+   remote label keeps a `/` separator.
 4. Existing `status:ready` issues have exactly one `complexity:*` label, or
    any unresolved cases are explicitly recorded as not verified.
 5. The policy points at the actual default PR template and has
