@@ -26,18 +26,21 @@ push must wait for a release in flight, not interrupt it halfway.
   requires it, and `parseConfig` builds `repositoryConfig` from it,
   which `manifest.ts` dereferences on exactly this repository's path.
   Omitting it crashes on the first push, not at configuration time.
-- **`label: release/pending`** and **`release-label: release/tagged`** —
+- **`label: release:pending`** and **`release-label: release:tagged`** —
   override release-please's defaults (`autorelease: pending`,
   `autorelease: tagged`). Those defaults are not in
   `.github/labels.yml`, and GitHub drops an unknown label silently; the
   release pull request and the tagged release carry the manifest's
-  `release/*` labels instead.
+  `release:*` labels instead. A remote still using the retired `/` separator
+  must rename these two labels in the same change: an open release pull
+  request that keeps `release/pending` is no longer recognized once the
+  config names `release:pending`.
 
 ## The release pull request is exempt by head ref
 
 Its head ref is `release-please--branches--<branch>` — hardcoded in
 `src/util/branch-name.ts`, not configurable — and it has no type
-segment, no linked issue, no template body and no `type/*` label. It
+segment, no linked issue, no template body and no `type:*` label. It
 cannot pass the gates, so `policy.yml` skips both pull request jobs
 with:
 
@@ -110,7 +113,7 @@ Deliberately **not** used here for comments or releases: a
 `github-actions[bot]` comment cannot be edited or deleted by anyone, and
 release commits would be attributed to the bot. It is used for reads (the
 action's default `github-token`) and by the `triage` job to apply
-`status/needs-review` (`issues: write`).
+`status:needs-review` (`issues: write`).
 
 ### Why two, not one
 

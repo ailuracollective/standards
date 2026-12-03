@@ -3,8 +3,8 @@ name: Maintenance
 description: Technical maintenance with no intended functional change.
 title: "chore: "
 labels:
-  - type/task
-  - status/needs-review
+  - type:task
+  - status:needs-review
 body:
   - type: textarea
     id: context

@@ -64,7 +64,7 @@ issue:
   types:
     bug:
       title_prefix: "fix: "
-      label: type/bug
+      label: type:bug
       description: Correct behavior that does not match the expected behavior.
       extra:
         - id: observed-behavior
@@ -82,37 +82,37 @@ issue:
 
     feature:
       title_prefix: "feat: "
-      label: type/feature
+      label: type:feature
       description: Add a new capability or behavior.
       extra: []
 
     improvement:
       title_prefix: "improvement: "
-      label: type/improvement
+      label: type:improvement
       description: Improve existing behavior without correcting a bug.
       extra: []
 
     chore:
       title_prefix: "chore: "
-      label: type/task
+      label: type:task
       description: Technical maintenance with no intended functional change.
       extra: []
 
     test:
       title_prefix: "test: "
-      label: type/task
+      label: type:task
       description: Add or improve automated test coverage.
       extra: []
 
     docs:
       title_prefix: "docs: "
-      label: type/documentation
+      label: type:documentation
       description: Add or update project documentation.
       extra: []
 
     spike:
       title_prefix: "spike: "
-      label: type/task
+      label: type:task
       description: Investigate a question or uncertainty before implementation.
       extra:
         - id: question
@@ -136,21 +136,21 @@ issue:
       estimates and AI providers. Classification can change as evidence emerges.
     cardinality: at-most-one
     required_for:
-      - status/ready
+      - status:ready
     labels:
-      - name: complexity/low
+      - name: complexity:low
         description: >-
           Scope and approach are clear; implementation risk is low with no
           significant unknowns.
-      - name: complexity/medium
+      - name: complexity:medium
         description: >-
           Scope is understood, but work involves bounded design choices or
           limited coordination.
-      - name: complexity/high
+      - name: complexity:high
         description: >-
           Scope or approach has significant unknowns, cross-cutting impact, or
           elevated risk.
-      - name: complexity/unknown
+      - name: complexity:unknown
         description: >-
           Evidence is insufficient to classify; use until evidence supports low,
           medium, or high.
@@ -290,8 +290,8 @@ taxonomy:
   #   test, build, ci, revert, breaking-change
   # Branch types (11): feat, fix, chore, docs, style, refactor, perf,
   #   test, build, ci, revert
-  # Type labels (5): type/feature, type/bug, type/improvement, type/task,
-  #   type/documentation
+  # Type labels (5): type:feature, type:bug, type:improvement, type:task,
+  #   type:documentation
 
   issue_to_pr_title:
     feature: feat
@@ -317,17 +317,17 @@ taxonomy:
     breaking-change:
 
   pr_title_to_label:
-    feat: type/feature
-    fix: type/bug
-    chore: type/task
-    docs: type/documentation
-    style: type/task
-    refactor: type/task
-    perf: type/task
-    test: type/task
-    build: type/task
-    ci: type/task
-    revert: type/task
+    feat: type:feature
+    fix: type:bug
+    chore: type:task
+    docs: type:documentation
+    style: type:task
+    refactor: type:task
+    perf: type:task
+    test: type:task
+    build: type:task
+    ci: type:task
+    revert: type:task
     breaking-change:
 
 # AI-agent contract: rules for agents consuming issues and PRs.

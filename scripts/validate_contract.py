@@ -87,7 +87,7 @@ def validate_issue_templates(contract, templates, labels):
 
         # Check labels
         template_labels = set(template.get("labels", []))
-        expected_labels = {type_contract["label"], "status/needs-review"}
+        expected_labels = {type_contract["label"], "status:needs-review"}
         if template_labels != expected_labels:
             errors.append(
                 f"Issue type '{type_name}': labels {sorted(template_labels)} != expected {sorted(expected_labels)}"
@@ -296,13 +296,13 @@ def validate_complexity(contract, labels):
         )
 
     required_for = complexity.get("required_for")
-    if not isinstance(required_for, list) or "status/ready" not in required_for:
+    if not isinstance(required_for, list) or "status:ready" not in required_for:
         errors.append(
-            "Complexity: required_for must include 'status/ready'"
+            "Complexity: required_for must include 'status:ready'"
         )
-    elif required_for != ["status/ready"]:
+    elif required_for != ["status:ready"]:
         errors.append(
-            f"Complexity: required_for must be exactly ['status/ready'], got {required_for!r}"
+            f"Complexity: required_for must be exactly ['status:ready'], got {required_for!r}"
         )
 
     for required_label in required_for or []:
@@ -317,10 +317,10 @@ def validate_complexity(contract, labels):
         return errors
 
     expected_names = [
-        "complexity/low",
-        "complexity/medium",
-        "complexity/high",
-        "complexity/unknown",
+        "complexity:low",
+        "complexity:medium",
+        "complexity:high",
+        "complexity:unknown",
     ]
     actual_names = []
     for entry in contract_labels:
@@ -347,7 +347,7 @@ def validate_complexity(contract, labels):
             f"Complexity: labels {actual_names} != expected {expected_names}"
         )
 
-    manifest_complexity = sorted(label for label in labels if label.startswith("complexity/"))
+    manifest_complexity = sorted(label for label in labels if label.startswith("complexity:"))
     if manifest_complexity != sorted(expected_names):
         errors.append(
             f"Complexity: labels.yml complexity labels {manifest_complexity} != expected {sorted(expected_names)}"

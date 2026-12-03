@@ -3,8 +3,8 @@ name: Feature
 description: Add a new capability or behavior.
 title: "feat: "
 labels:
-  - type/feature
-  - status/needs-review
+  - type:feature
+  - status:needs-review
 body:
   - type: textarea
     id: context

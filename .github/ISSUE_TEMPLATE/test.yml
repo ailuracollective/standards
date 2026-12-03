@@ -3,8 +3,8 @@ name: Testing
 description: Add or improve automated test coverage.
 title: "test: "
 labels:
-  - type/task
-  - status/needs-review
+  - type:task
+  - status:needs-review
 body:
   - type: textarea
     id: context

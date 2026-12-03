@@ -96,8 +96,8 @@ issue and PR contract. It defines:
 - **Issue common sections**: Context, Goal, Scope, Acceptance criteria,
   Non-goals (optional), Constraints (optional), References (optional)
 - **Issue type-specific deltas**: only Bug and Spike add sections
-- **Issue complexity classification**: canonical `complexity/*` labels,
-  at-most-one cardinality, and the `status/ready` requirement
+- **Issue complexity classification**: canonical `complexity:*` labels,
+  at-most-one cardinality, and the `status:ready` requirement
 - **PR common sections**: Linked issue, Summary, Changes, Verification,
   Risk / compatibility (optional), Migration (optional)
 - **PR type-specific deltas**: only breaking-change, perf, ci, and build
@@ -133,22 +133,22 @@ See [installation guidance](install-standards.md).
 Every type in CONTRACT.yml has exactly one template, whose
 `title:` is the type token plus a colon and one space.
 
-| Type          | Template            | `title:`          | `labels:` (+ `status/needs-review`) | Extra sections                                     |
+| Type          | Template            | `title:`          | `labels:` (+ `status:needs-review`) | Extra sections                                     |
 | ------------- | ------------------- | ----------------- | ----------------------------------- | -------------------------------------------------- |
-| `feat`        | `feat.yml`          | `"feat: "`        | `type/feature`                      | —                                                  |
-| `fix`         | `bug.yml`           | `"fix: "`         | `type/bug`                          | Observed behavior, Expected behavior, Reproduction |
-| `improvement` | `improvement.yml`   | `"improvement: "` | `type/improvement`                  | —                                                  |
-| `chore`       | `maintenance.yml`   | `"chore: "`       | `type/task`                         | —                                                  |
-| `test`        | `test.yml`          | `"test: "`        | `type/task`                         | —                                                  |
-| `docs`        | `docs.yml`          | `"docs: "`        | `type/documentation`                | —                                                  |
-| `spike`       | `investigation.yml` | `"spike: "`       | `type/task`                         | Question, Deliverable                              |
+| `feat`        | `feat.yml`          | `"feat: "`        | `type:feature`                      | —                                                  |
+| `fix`         | `bug.yml`           | `"fix: "`         | `type:bug`                          | Observed behavior, Expected behavior, Reproduction |
+| `improvement` | `improvement.yml`   | `"improvement: "` | `type:improvement`                  | —                                                  |
+| `chore`       | `maintenance.yml`   | `"chore: "`       | `type:task`                         | —                                                  |
+| `test`        | `test.yml`          | `"test: "`        | `type:task`                         | —                                                  |
+| `docs`        | `docs.yml`          | `"docs: "`        | `type:documentation`                | —                                                  |
+| `spike`       | `investigation.yml` | `"spike: "`       | `type:task`                         | Question, Deliverable                              |
 
 - **Only 3 of 7 filenames match their type token.** The filename only drives chooser
   ordering. Do not derive a type from it, and do not "fix" it by renaming.
-- Every template applies `status/needs-review` itself, so an issue is never briefly
+- Every template applies `status:needs-review` itself, so an issue is never briefly
   unlabelled while waiting for the triage job.
 
-### Why three templates map to `type/task`
+### Why three templates map to `type:task`
 
 Every `labels:` value must be a member of `labels.yml`: GitHub drops an
 unknown label **without an error**. That used to be the case for every
@@ -159,12 +159,12 @@ by `feat.yml` and `improvement.yml`.)
 
 Three types have no label of their own, and the mapping is a judgement call:
 
-- `chore` → `type/task`. Unambiguous: `type/task` was declared and applied by
+- `chore` → `type:task`. Unambiguous: `type:task` was declared and applied by
   nothing, which marks it as `chore`'s intended home.
-- `test` → `type/task`. `scope/testing` exists but is a scope, and using a scope as a
+- `test` → `type:task`. `scope:testing` exists but is a scope, and using a scope as a
   type is a category error. A test-only change is "a defined piece of work that is
-  not a feature or bug" — the manifest's own description of `type/task`.
-- `spike` → `type/task`. The weakest of the three, and the first to revisit if the
+  not a feature or bug" — the manifest's own description of `type:task`.
+- `spike` → `type:task`. The weakest of the three, and the first to revisit if the
   family grows. It is the least-wrong available answer, not a claim that a spike is
   a task.
 
@@ -174,13 +174,13 @@ Keeping these apart is the most common source of confusion here.
 
 | Vocabulary            | Members                                                           | Where it applies                                                   |
 | --------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Label family `type/*` | 5: `bug`, `feature`, `improvement`, `task`, `documentation`       | the PR type-label gate                                             |
+| Label family `type:*` | 5: `bug`, `feature`, `improvement`, `task`, `documentation`       | the PR type-label gate                                             |
 | Issue title types     | 7: `feat`, `fix`, `improvement`, `chore`, `test`, `docs`, `spike` | this standard and the issue chooser                                |
 | Conventional Commit   | 12 (the pull request template filenames)                          | PR titles, release tooling; branch names (minus `breaking-change`) |
 
 - `breaking-change` is a Conventional Commit type only. It is not an issue type, and
-  there is deliberately no `type/breaking-change`.
-- `type/` is **frozen at five** (docs/customization.md). Growing it is not forbidden by
+  there is deliberately no `type:breaking-change`.
+- `type:` is **frozen at five** (docs/customization.md). Growing it is not forbidden by
   any gate — each repository declares its own `type-labels` — but it is a change to
   every adopting repository's manifest and `policy.yml`, all copies that nothing
   synchronizes.
@@ -190,20 +190,21 @@ Keeping these apart is the most common source of confusion here.
 `type-labels` once fed three checks: the label check, the title grammar, and pull
 request template resolution. No value could satisfy all three:
 
-| Value of `type-labels` | Label check                                      | Title grammar                          | Template resolution                      |
-| ---------------------- | ------------------------------------------------ | -------------------------------------- | ---------------------------------------- |
-| `feat,fix,…` (bare)    | **unsatisfiable** — no such labels on any remote | works                                  | works                                    |
-| `type/feature,…`       | works                                            | **rejects every `feat:`/`fix:` title** | **hard error** — `/` is a path character |
+| Value of `type-labels` | Label check                                      | Title grammar                          | Template resolution                          |
+| ---------------------- | ------------------------------------------------ | -------------------------------------- | -------------------------------------------- |
+| `feat,fix,…` (bare)    | **unsatisfiable** — no such labels on any remote | works                                  | works                                        |
+| `type:feature,…`       | works                                            | **rejects every `feat:`/`fix:` title** | **fails** — a label name is not a title type |
 
 So `ailuracollective/actions` gained `title-types`, which feeds the grammar and
 template resolution; `type-labels` feeds the label check alone. `title-types`
 defaults to `type-labels`. An adopting repository declares both:
 
-- `type-labels`: the five `type/*` labels;
+- `type-labels`: the five `type:*` labels;
 - `title-types`: the twelve Conventional Commit types;
-- `approved-label: status/ready` and `auto-label-name: status/needs-review` — slash
-  forms. The colon forms (`status:approved`) exist on no remote, and a gate demanding
-  them can never pass.
+- `approved-label: status:ready` and `auto-label-name: status:needs-review` — the core
+  separator is `:`, so these must be the exact names the remote carries. A gate that
+  demands a label no remote has can never pass: an adopting repository migrating from
+  the old `/` separator renames its remote labels instead of recreating them.
 
 Consequences in the action, both deliberate:
 
@@ -271,7 +272,7 @@ Divergences to know before copying in either direction:
 2. Add a template in `.github/ISSUE_TEMPLATE/` with `title: "<type>: "`. The filename
    need not be the token, but should be guessable.
 3. Give it the common sections from CONTRACT.yml, plus any type-specific sections.
-4. Choose its label from `type/*` before writing the file; never invent an
+4. Choose its label from `type:*` before writing the file; never invent an
    undeclared one.
 5. Update the invariant table above.
 6. Run `uv run python scripts/validate_contract.py` to verify.
@@ -282,7 +283,7 @@ Divergences to know before copying in either direction:
 2. Add `<type>.md`, named exactly for the Conventional Commit type — the filename is
    the key the gate resolves.
 3. Copy the common headings verbatim, adjusting only the type-specific sections.
-4. Name one `type/*` label (`type/task` is the catch-all).
+4. Name one `type:*` label (`type:task` is the catch-all).
 5. If it is also a branch type, add it to `branch-types` in every consuming
    `policy.yml`.
 6. Run `uv run python scripts/validate_contract.py` to verify.
@@ -290,11 +291,11 @@ Divergences to know before copying in either direction:
 ### Adding or changing a label
 
 1. Edit `.github/labels.yml`, keeping the three-key shape and family order.
-2. Reuse a family color where the meaning matches (`type/feature` and
-   `type/documentation` share `0075CA`).
-3. For a `type/*` label, also update every adopting repository's manifest and its
+2. Reuse a family color where the meaning matches (`type:feature` and
+   `type:documentation` share `0075CA`).
+3. For a `type:*` label, also update every adopting repository's manifest and its
    `type-labels`. A gate naming a label the remote lacks is unsatisfiable.
-4. For a `complexity/*` label, update CONTRACT.yml, labels.yml, docs, and
+4. For a `complexity:*` label, update CONTRACT.yml, labels.yml, docs, and
    validation together. Complexity is canonical at four members; changing it is
    a cross-repository standard change, not a local extension.
 5. Removing an entry does not remove the remote label. The apply recipe is in the
@@ -345,8 +346,8 @@ everywhere; a repository without them has nothing to be checked against.
   `## Changes`, `## Verification`, `## Risk / compatibility`, `## Migration`.
   They are identical across all files. Change one, change all — divergence here is
   divergence in what the gate demands.
-- **Each of the twelve names at most one `type/*` label.** Eight of the twelve map
-  to `type/task`; `feat`, `fix` and `docs` map to their own label. `breaking-change`
+- **Each of the twelve names at most one `type:*` label.** Eight of the twelve map
+  to `type:task`; `feat`, `fix` and `docs` map to their own label. `breaking-change`
   names none; the template says to apply the underlying change's label. `labels.yml`
   wins over any `type-labels`: the check compares exact names, so a mismatch is
   always the gate's misconfiguration, never the contributor's mistake.

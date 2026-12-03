@@ -75,11 +75,11 @@ sections are limited to what the contract defines.
 The title and branch vocabularies are in the organisation conventions. The policy
 action has two deliberately different inputs:
 
-- `type-labels` — the GitHub `type/*` labels;
+- `type-labels` — the GitHub `type:*` labels;
 - `title-types` — the pull-request title types and template resolution.
 
 Do not combine these vocabularies. `breaking-change` is a PR/commit type, not an
-issue type and not a `type/breaking-change` label.
+issue type and not a `type:breaking-change` label.
 
 The PR policy resolves the body template from the title, not from the label.
 
@@ -89,9 +89,9 @@ all PR templates; change one, change all.
 
 ### Labels
 
-`chore`, `test`, and `spike` use `type/task`; the reasoning is in
+`chore`, `test`, and `spike` use `type:task`; the reasoning is in
 docs/architecture.md. The manifest's role, the label families, and the rules for
-`type/*` and `complexity/*` are in the organisation conventions.
+`type:*` and `complexity:*` are in the organisation conventions.
 
 ### Release PRs
 
@@ -145,7 +145,7 @@ interface: changing it can break bookmarked or prefilled issue URLs.
 
 PR templates: preserve the common headings exactly. When adding a
 PR type, add the template, add its title/branch vocabulary where
-required, assign an existing `type/*` label, and update every consuming
+required, assign an existing `type:*` label, and update every consuming
 policy configuration if the new type is a branch type.
 
 CODEOWNERS: keep the catch-all rule, which owns every path nothing else names.

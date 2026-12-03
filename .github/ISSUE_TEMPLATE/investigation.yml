@@ -3,8 +3,8 @@ name: Investigation
 description: Investigate a question or uncertainty before implementation.
 title: "spike: "
 labels:
-  - type/task
-  - status/needs-review
+  - type:task
+  - status:needs-review
 body:
   - type: textarea
     id: context

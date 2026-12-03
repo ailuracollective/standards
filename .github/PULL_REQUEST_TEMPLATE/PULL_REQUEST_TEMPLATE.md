@@ -2,7 +2,7 @@
 
 ## Linked issue
 
-<!-- The issue must carry `status/ready`. Use a closing keyword on its own line; `Refs #N` does not close it. -->
+<!-- The issue must carry `status:ready`. Use a closing keyword on its own line; `Refs #N` does not close it. -->
 
 Closes #
 

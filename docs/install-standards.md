@@ -117,7 +117,7 @@ It is optional and **does not perform deployment**. If selected:
 - Configure the release labels that the chosen technology actually uses.
   This standards repository overrides Release Please's default
   `autorelease: pending` and `autorelease: tagged` labels with custom
-  `release/pending` and `release/tagged` labels via its `label`
+  `release:pending` and `release:tagged` labels via its `label`
   and `release-label` settings. These are **not universal** labels:
   decide which names the target will use, reconcile only those names
   in its manifest and remote GitHub labels, and obtain approval.
@@ -149,7 +149,7 @@ issue-label state as records that must agree.
 
 2. Use the **complete paginated inventory** for both comparison and
    post-installation verification. Compare all remote labels against
-   `.github/labels.yml`, including all four canonical `complexity/*` labels,
+   `.github/labels.yml`, including all four canonical `complexity:*` labels,
    not only labels named by forms or workflows. Reconcile the target's manifest
    shape and any label-management recipe before replacing it. Preserve approved
    local customizations in `.github/standards.local.yml`. Do not assume copying
@@ -157,18 +157,32 @@ issue-label state as records that must agree.
 3. With authorization, create or update missing or mismatched remote
    labels using the target's reviewed manifest and a documented
    reconciliation procedure. Verify the result against the remote API.
-   Do not delete unrelated labels. If the target already uses `complexity/*`
+   Do not delete unrelated labels. If the target already uses `complexity:*`
    names with different meanings, stop and reconcile that conflict as an
    explicit customization decision before applying the canonical labels.
+
+   A target that still carries `/` label names renames them; it never
+   recreates them. Rename one label at a time, per the reviewed manifest:
+
+   ```sh
+   gh label edit "type/bug" --name "type:bug"
+   ```
+
+   Creating `type:bug` and deleting `type/bug` produces the same-looking
+   manifest and silently drops the label from every issue and pull request
+   that carried it, which removes `status:ready` issues from the complexity
+   audit and leaves the type gate unsatisfiable. Record each rename in the
+   adoption pull request with its rollback (`gh label edit "type:bug"
+   --name "type/bug"`).
 4. Audit existing issue assignments. Every issue must carry at most one
-   `complexity/*` label. Every issue carrying `status/ready` must have exactly
-   one `complexity/*` label; `complexity/unknown` is valid when evidence is
+   `complexity:*` label. Every issue carrying `status:ready` must have exactly
+   one `complexity:*` label; `complexity:unknown` is valid when evidence is
    insufficient. If an issue has conflicting complexity labels, keep the one
    supported by current evidence and remove the others. Document the migration
    path for existing issues and record any issues that still need human
    classification.
 5. Check the target `.github/workflows/policy.yml`:
-   `type-labels` must name the actual `type/*` labels,
+   `type-labels` must name the actual `type:*` labels,
    `title-types` must name PR title types, and
    `approved-label` / `auto-label-name` must resolve to real
    status labels. `branch-types` in the branch-validation job must
@@ -238,8 +252,10 @@ In the target repository, check and record the results of all of these:
    approved deviations, with the templates, policy configuration,
    and labels checked without a copied validator.
 3. All labels used by forms, policy inputs, and the canonical complexity
-   contract exist on the target's GitHub remote, with the expected names.
-4. Existing `status/ready` issues have exactly one `complexity/*` label, or
+   contract exist on the target's GitHub remote, with the expected names,
+   and every core family uses the `family:name` separator: no remote label
+   keeps a `/` separator.
+4. Existing `status:ready` issues have exactly one `complexity:*` label, or
    any unresolved cases are explicitly recorded as not verified.
 5. The policy points at the actual default PR template and has
    consistent `type-labels`, `title-types`, and status labels.

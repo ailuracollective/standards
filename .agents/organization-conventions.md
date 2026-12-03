@@ -34,7 +34,7 @@ core sections, and its writing principles — and are opened through the templat
 in `.github/ISSUE_TEMPLATE/`. The standard's `config.yml` disables blank issues.
 
 - One type per issue, matching the template's `title:` prefix.
-- Every template applies `status/needs-review` itself, so an issue is never
+- Every template applies `status:needs-review` itself, so an issue is never
   briefly unlabelled.
 - Name only labels declared in `.github/labels.yml`. GitHub drops an unknown
   label silently, without an error.
@@ -50,8 +50,8 @@ in `.github/ISSUE_TEMPLATE/`. The standard's `config.yml` disables blank issues.
   `## Linked issue`, `## Summary`, `## Changes`, `## Verification`,
   `## Risk / compatibility` (optional), `## Migration` (optional).
 - Link the issue with a closing keyword (`Closes #N`); the issue must carry
-  `status/ready`.
-- Apply exactly one `type/*` label. The title type and the label differ: several
+  `status:ready`.
+- Apply exactly one `type:*` label. The title type and the label differ: several
   title types share a label.
 - `## Verification` asks for evidence, not commands. Do not name commands CI
   already runs.
@@ -63,15 +63,18 @@ in `.github/ISSUE_TEMPLATE/`. The standard's `config.yml` disables blank issues.
 `.github/labels.yml` is the manifest. It is a record, not configuration: GitHub
 does not read it, and editing it changes no remote.
 
-- Seven families: `type/`, `status/`, `complexity/`, `scope/`, `meta/`,
-  `github_actions`, and `release/`.
-- `type/` is frozen at five members. A repository-specific concern uses an
-  existing `type/*` label plus an `extensions` entry in its customization record;
-  it does not add a `type/*` label.
-- `complexity/` is canonical at four members: `complexity/low`,
-  `complexity/medium`, `complexity/high`, and `complexity/unknown`. An issue
-  carries at most one complexity label. `status/ready` requires exactly one
-  complexity label; `complexity/unknown` is a valid classification while evidence
+- Every label is `family:name`: a single `:` separates the family from the
+  member. A `/` in a label name is a leftover from the retired separator and is
+  a defect, not a customization.
+- Seven families: `type:`, `status:`, `complexity:`, `scope:`, `meta:`,
+  `github_actions`, and `release:`.
+- `type:` is frozen at five members. A repository-specific concern uses an
+  existing `type:*` label plus an `extensions` entry in its customization record;
+  it does not add a `type:*` label.
+- `complexity:` is canonical at four members: `complexity:low`,
+  `complexity:medium`, `complexity:high`, and `complexity:unknown`. An issue
+  carries at most one complexity label. `status:ready` requires exactly one
+  complexity label; `complexity:unknown` is a valid classification while evidence
   is insufficient. Change the complexity label when evidence changes.
 - Never name a label the manifest does not declare.
 

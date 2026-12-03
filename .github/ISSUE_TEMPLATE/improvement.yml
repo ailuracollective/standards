@@ -3,8 +3,8 @@ name: Improvement
 description: Improve existing behavior without correcting a bug.
 title: "improvement: "
 labels:
-  - type/improvement
-  - status/needs-review
+  - type:improvement
+  - status:needs-review
 body:
   - type: textarea
     id: context

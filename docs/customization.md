@@ -10,10 +10,10 @@ these four cases look identical:
 
 | What a repository did    | What it must also remember         | What goes wrong                              |
 | ------------------------ | ---------------------------------- | -------------------------------------------- |
-| added `area/auth`        | nothing                            | looks like drift forever                     |
-| added `type/chore`       | edit `type-labels` in `policy.yml` | the second record is in no file anyone reads |
+| added `area:auth`        | nothing                            | looks like drift forever                     |
+| added `type:chore`       | edit `type-labels` in `policy.yml` | the second record is in no file anyone reads |
 | recolored a core label   | the reason                         | invisible, and reverted by the next copy     |
-| dropped `scope/security` | whether that was a decision        | cannot be told from an incomplete copy       |
+| dropped `scope:security` | whether that was a decision        | cannot be told from an incomplete copy       |
 
 ## The answer: an opt-in delta file
 
@@ -37,14 +37,14 @@ edit — the failure it prevents is silent.
 
 - Level 1 needs no approval because level 2 does not either; a policy
   with an approval step at the bottom is one nobody follows.
-- Reserved are the core families — `type/`, `status/`, `complexity/`,
-  `scope/`, `meta/`, `release/`, `github_actions` — not a closed list of new
+- Reserved are the core families — `type:`, `status:`, `complexity:`,
+  `scope:`, `meta:`, `release:`, `github_actions` — not a closed list of new
   ones.
-- `type/` is frozen at five. A project-specific type is an existing
-  `type/*` label plus an entry in `extensions`.
-- `complexity/` is canonical at four members: `low`, `medium`, `high`, and
+- `type:` is frozen at five. A project-specific type is an existing
+  `type:*` label plus an entry in `extensions`.
+- `complexity:` is canonical at four members: `low`, `medium`, `high`, and
   `unknown`. A project-specific complexity scheme is a level-3 deviation; do
-  not add or replace canonical `complexity/*` labels as extensions.
+  not add or replace canonical `complexity:*` labels as extensions.
 - `reason` is **required** wherever a deviation is recorded. It is what
   separates a decision from rot.
 

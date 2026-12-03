@@ -5,8 +5,8 @@
 # changes no behaviour. To change the gate, edit that repository's own `policy.yml`.
 #
 # `reason` is required on every override, drop and structural entry. Level 3 also needs
-# `issue:`. Reserved families: type/, status/, complexity/, scope/, meta/, github_actions, release/.
-# `type/` is frozen at five members; `complexity/` is canonical at four members.
+# `issue:`. Reserved families: type:, status:, complexity:, scope:, meta:, github_actions, release:.
+# `type:` is frozen at five members; `complexity:` is canonical at four members.
 # Policy: docs/customization.md.
 #
 # Keep only the sections you use:
@@ -26,7 +26,7 @@
 # Same three keys as the manifest; the color is a quoted six-digit string.
 #
 # extensions:
-#   - name: "area/auth"
+#   - name: "area:auth"
 #     color: "1D76DB"
 #     description: "Authentication, sessions, and permissions."
 
@@ -34,7 +34,7 @@
 # `field` is `color` or `description`; `value` is the literal string, so numbers stay quoted.
 #
 # label-overrides:
-#   - name: "type/bug"
+#   - name: "type:bug"
 #     field: "color"
 #     value: "B60205"
 #     reason: "Red is reserved for security; a bug is not a security incident."
@@ -48,7 +48,7 @@
 # `issue` is the ailuracollective/standards issue that approved the deviation.
 #
 # drops:
-#   - name: "scope/security"
+#   - name: "scope:security"
 #     reason: "Internal-only service with no exposed attack surface."
 #
 # `kind: input` changes a gate input's set; `kind: manifest` is a labels.yml shaped

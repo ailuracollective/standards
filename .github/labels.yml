@@ -12,115 +12,115 @@
 # Quote every color: unquoted, a resolver may read it as a number (`yq` turns `000000`
 # into 0).
 #
-# `type/*` has five members, deliberately without `type/breaking-change`.
-# `complexity/*` has four members; issues carry at most one, and `status/ready`
+# `type:*` has five members, deliberately without `type:breaking-change`.
+# `complexity:*` has four members; issues carry at most one, and `status:ready`
 # requires exactly one.
 
-- name: "type/bug"
+- name: "type:bug"
   color: "D73A4A"
   description: "Something is not working as expected."
 
-- name: "type/feature"
+- name: "type:feature"
   color: "0075CA"
   description: "A new capability or user-facing functionality."
 
-- name: "type/improvement"
+- name: "type:improvement"
   color: "A2EEEF"
   description: "An improvement to existing functionality."
 
-- name: "type/task"
+- name: "type:task"
   color: "7057FF"
   description: "A defined piece of work that does not represent a feature or bug."
 
-- name: "type/documentation"
+- name: "type:documentation"
   color: "0075CA"
   description: "Changes or additions to documentation."
 
-- name: "status/blocked"
+- name: "status:blocked"
   color: "E4E669"
   description: "Work cannot proceed because an external dependency or decision is blocking it."
 
-- name: "status/needs-review"
+- name: "status:needs-review"
   color: "5319E7"
   description: "The issue or proposed solution requires review before proceeding."
 
-- name: "status/ready"
+- name: "status:ready"
   color: "0E8A16"
   description: "The issue is sufficiently defined, classified, and ready to be worked on."
 
-- name: "status/in-progress"
+- name: "status:in-progress"
   color: "1D76DB"
   description: "Work on this issue is currently in progress."
 
-- name: "status/waiting"
+- name: "status:waiting"
   color: "CFD3D7"
   description: "Work is waiting for information, feedback, approval, or another action."
 
-- name: "complexity/low"
+- name: "complexity:low"
   color: "0E8A16"
   description: "Scope and approach are clear; implementation risk is low with no significant unknowns."
 
-- name: "complexity/medium"
+- name: "complexity:medium"
   color: "FBCA04"
   description: "Scope is understood, but work involves bounded design choices or limited coordination."
 
-- name: "complexity/high"
+- name: "complexity:high"
   color: "D93F0B"
   description: "Scope or approach has significant unknowns, cross-cutting impact, or elevated risk."
 
-- name: "complexity/unknown"
+- name: "complexity:unknown"
   color: "BFD4F2"
   description: "Evidence is insufficient to classify; use until evidence supports low, medium, or high."
 
-- name: "scope/frontend"
+- name: "scope:frontend"
   color: "BFDADC"
   description: "Primarily affects the frontend or client-side application."
 
-- name: "scope/backend"
+- name: "scope:backend"
   color: "D4C5F9"
   description: "Primarily affects backend application logic or services."
 
-- name: "scope/api"
+- name: "scope:api"
   color: "C5DEF5"
   description: "Primarily affects an API or integration contract."
 
-- name: "scope/database"
+- name: "scope:database"
   color: "FEF2C0"
   description: "Primarily affects database structure, queries, migrations, or data."
 
-- name: "scope/devops"
+- name: "scope:devops"
   color: "1D76DB"
   description: "Primarily affects deployment, infrastructure, CI, or development tooling."
 
-- name: "scope/testing"
+- name: "scope:testing"
   color: "FBCA04"
   description: "Primarily affects automated or manual testing."
 
-- name: "scope/security"
+- name: "scope:security"
   color: "B60205"
   description: "Primarily affects application or infrastructure security."
 
-- name: "scope/documentation"
+- name: "scope:documentation"
   color: "0075CA"
   description: "Primarily affects documentation or project guidance."
 
-- name: "meta/dependency"
+- name: "meta:dependency"
   color: "0366D6"
   description: "Related to a dependency update, dependency issue, or external package."
 
-- name: "meta/duplicate"
+- name: "meta:duplicate"
   color: "CFD3D7"
   description: "This issue duplicates another issue."
 
-- name: "meta/good-first-issue"
+- name: "meta:good-first-issue"
   color: "7057FF"
   description: "A suitable issue for someone contributing to the project for the first time."
 
-- name: "meta/help-wanted"
+- name: "meta:help-wanted"
   color: "008672"
   description: "Additional community or contributor assistance is welcome."
 
-- name: "meta/wontfix"
+- name: "meta:wontfix"
   color: "FFFFFF"
   description: "The issue will not be addressed as part of the project."
 
@@ -128,10 +128,10 @@
   color: "000000"
   description: "Pull requests that update GitHub Actions code."
 
-- name: "release/pending"
+- name: "release:pending"
   color: "675300"
   description: "Release PR pending merge."
 
-- name: "release/tagged"
+- name: "release:tagged"
   color: "73e6ae"
   description: "Already included in a tagged release."
