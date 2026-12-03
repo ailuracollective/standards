@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0](https://github.com/ailuracollective/standards/compare/v0.5.0...v1.0.0) (2026-12-03)
+## [1.0.0](https://github.com/ailuracollective/standards/releases/tag/v1.0.0) (2026-12-03)
 
 
 ### ⚠ BREAKING CHANGES
@@ -12,6 +12,7 @@
 
 * adopt ai and priority as core label families ([874dddb](https://github.com/ailuracollective/standards/commit/874dddb27df9475fd0ac9e39db70c0d6cbc31318))
 * mark core label descriptions with the [Ailura] prefix ([8c93084](https://github.com/ailuracollective/standards/commit/8c930849f203a30dafbfdc7b2f16a806f8a91623))
+* ship the agent handoff prompt that finishes an adoption
 * standardize issue complexity classification ([#39](https://github.com/ailuracollective/standards/issues/39)) ([07aebe5](https://github.com/ailuracollective/standards/commit/07aebe56724bf95438e869bb6d24fad7d740ec97))
 * use ":" as the label family separator ([ef194ce](https://github.com/ailuracollective/standards/commit/ef194ce7898eeb70883515e2794b07275aa5ea76))
 
@@ -20,28 +21,28 @@
 
 * drop 15 labels that no mechanism or rule consumes ([1418f9e](https://github.com/ailuracollective/standards/commit/1418f9ec6aa141c43a574cb1f9d6c9acaf877f58))
 
-## [0.5.0](https://github.com/ailuracollective/standards/compare/v0.4.0...v0.5.0) (2026-10-08)
+## 0.5.0 (2026-10-08)
 
 
 ### Features
 
 * configure CodeRabbit advisory reviews ([#29](https://github.com/ailuracollective/standards/issues/29)) ([85882a0](https://github.com/ailuracollective/standards/commit/85882a04ebfab7cdb2976d2cb1ea8eb63d69de26))
 
-## [0.4.0](https://github.com/ailuracollective/standards/compare/v0.3.0...v0.4.0) (2026-10-08)
+## 0.4.0 (2026-10-08)
 
 
 ### Features
 
 * add canonical issue and PR contract with drift detection ([#26](https://github.com/ailuracollective/standards/issues/26)) ([77e22cf](https://github.com/ailuracollective/standards/commit/77e22cf912f66905ebc7aa5a02b2180fd0b0077b))
 
-## [0.3.0](https://github.com/ailuracollective/standards/compare/v0.2.0...v0.3.0) (2026-10-08)
+## 0.3.0 (2026-10-08)
 
 
 ### Features
 
 * add the repository AGENTS.md template ([#19](https://github.com/ailuracollective/standards/issues/19)) ([ff1d0bc](https://github.com/ailuracollective/standards/commit/ff1d0bcd37eee88d78a6e3d8b647ca7b91ae485c))
 
-## [0.2.0](https://github.com/ailuracollective/standards/compare/v0.1.0...v0.2.0) (2026-10-05)
+## 0.2.0 (2026-10-05)
 
 
 ### Features
