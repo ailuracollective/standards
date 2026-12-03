@@ -4,20 +4,21 @@ Mandatory for every repository in `ailuracollective`. Each repository keeps a
 copy at `.agents/organization-conventions.md`, and its `AGENTS.md` links here
 instead of restating any of it.
 
-These are the rules shared across repositories. A repository's own language,
-layout, build and test commands are not here; they belong in its `AGENTS.md`. A
-repository that departs from a rule below records the departure in its `AGENTS.md`,
-with the reason it was taken. An exception nobody wrote down is not an exception.
+These rules are shared across repositories. A repository's language, layout, build and
+test commands belong in its `AGENTS.md`; a departure from a rule below is recorded there
+with its reason. An exception nobody wrote down is not an exception.
 
 ## The standard is copied by hand
 
 The shared standard originates in `ailuracollective/standards` and is copied into
 each repository's `.github/`:
 
+- `.github/CONTRACT.yml` — the canonical issue and pull-request contract.
 - `.github/ISSUE_STANDARD.md` — how an issue is written.
 - `.github/labels.yml` — the label manifest.
 - `.github/ISSUE_TEMPLATE/` — the issue forms.
 - `.github/PULL_REQUEST_TEMPLATE/` — the pull-request forms.
+- `.github/workflows/policy.yml` — the gate, with its inputs reconciled.
 - `.github/CODEOWNERS` — who reviews what.
 
 Copy this file to `.agents/organization-conventions.md`, and `templates/AGENTS.md`
@@ -25,7 +26,8 @@ from the origin to the repository root as `AGENTS.md`.
 
 There is no sync mechanism. Editing the origin changes nothing elsewhere, and
 copies drift by default. A change to a shared artifact is finished only when it
-has been mirrored into every adopting repository by hand.
+has been mirrored by hand into every adopting repository its author knows of. No
+registry of adopters exists, so finding them is part of the change.
 
 ## Issues
 
@@ -43,20 +45,23 @@ in `.github/ISSUE_TEMPLATE/`. The standard's `config.yml` disables blank issues.
 
 - Titles follow Conventional Commits. The allowed types are the filenames of
   `.github/PULL_REQUEST_TEMPLATE/`, minus the default form.
-- Branches are `<github-username>/<type>/<description>`, all lowercase. The type
-  is the title type, except `breaking-change`, which is a commit marker and not a
-  branch type.
+- Branches are `<github-username>:<type>/<description>`, all lowercase. The type
+  is the title type, except `breaking-change`, which is a pull request title type and
+  a commit marker, not a branch type.
 - The body follows the template for the title's type. Common headings are:
   `## Linked issue`, `## Summary`, `## Changes`, `## Verification`,
-  `## Risk / compatibility` (optional), `## Migration` (optional).
+  `## Risk / compatibility` (optional), `## Migration` (optional). Optional means the
+  template may leave the section out; a heading the template carries is required in the
+  body.
 - Link the issue with a closing keyword (`Closes #N`); the issue must carry
   `status:ready`.
 - Apply exactly one `type:*` label. The title type and the label differ: several
   title types share a label.
-- `## Verification` asks for evidence, not commands. Do not name commands CI
-  already runs.
-- Update documentation where public behavior or configuration changed.
-- All CI checks pass.
+- `## Verification` asks for evidence. Name only checks CI does not already run,
+  and never a command the repository cannot run.
+- Update documentation where public behavior or configuration changed. All CI checks
+  pass. Conventional Commits: the title check reads the type, and the body check
+  resolves the template from it.
 
 ## Labels
 
@@ -66,7 +71,7 @@ does not read it, and editing it changes no remote.
 - Every label is `family:name`: a single `:` separates the family from the
   member. A `/` in a label name is a leftover from the retired separator and is
   a defect, not a customization.
-- Seven families: `type:`, `status:`, `complexity:`, `scope:`, `priority:`,
+- The families: `type:`, `status:`, `complexity:`, `scope:`, `priority:`,
   `ai:`, and `release:`.
 - `type:` is frozen at five members. A repository-specific concern uses an
   existing `type:*` label plus an `extensions` entry in its customization record;
@@ -84,22 +89,16 @@ does not read it, and editing it changes no remote.
   automation alone. An issue carries at most one `ai:` label at a time.
 - Never name a label the manifest does not declare.
 
-## Commits
-
-Conventional Commits. The type is not decoration: the pull-request title check
-reads it, and the body check resolves the template from it.
-
 ## Review
 
 Changes land through a pull request, not a direct push to the default branch.
 `.github/CODEOWNERS` assigns reviewers.
 
 - The **last** matching pattern wins; ownership is not additive.
-- Keep a catch-all rule: an unowned path skips the code-owner gate.
-- CODEOWNERS binds only through branch protection or rulesets. GitHub silently
-  skips a line it cannot parse and an owner without write access.
-- Configured is not enforced. Verify against the specific repository and branch
-  through the GitHub API before calling a rule binding.
+- Keep a catch-all: an unowned path skips the code-owner gate.
+- CODEOWNERS binds only through branch protection or rulesets; GitHub silently skips a
+  line it cannot parse and an owner without write access.
+- Configured is not enforced: verify the repository and branch through the API.
 
 ## Customization
 

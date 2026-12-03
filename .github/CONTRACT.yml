@@ -1,7 +1,10 @@
 ---
 # Canonical issue and PR contract for ailuracollective repositories.
 #
-# This file is the source of truth. Templates are validated against it by CI.
+# This file is the source of truth. In the standards source repository, CI checks
+# the templates against it; that validator is not copied, so a copy of this file is
+# reference, not a check. What enforces anything in a repository is its installed
+# workflow (`policy.yml` and the actions it calls).
 # Architecture: CONTRACT.yml → issue/PR templates → policy/validation → GitHub
 # workflow
 #

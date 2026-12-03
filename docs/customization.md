@@ -6,14 +6,14 @@ standard, and what each level of deviation costs.
 ## The problem
 
 Nothing records which differences between copies are intentional, so
-these four cases look identical:
+these cases look identical:
 
-| What a repository did   | What it must also remember         | What goes wrong                              |
-| ----------------------- | ---------------------------------- | -------------------------------------------- |
-| added `area:auth`       | nothing                            | looks like drift forever                     |
-| added `type:chore`      | edit `type-labels` in `policy.yml` | the second record is in no file anyone reads |
-| recolored a core label  | the reason                         | invisible, and reverted by the next copy     |
-| dropped `scope:testing` | whether that was a decision        | cannot be told from an incomplete copy       |
+| What a repository did   | What it must also remember            | What goes wrong                          |
+| ----------------------- | ------------------------------------- | ---------------------------------------- |
+| added `area:auth`       | nothing                               | looks like drift forever                 |
+| tuned a gate input      | the value in `policy.yml`, the reason | the reason is in no file anyone reads    |
+| recolored a core label  | the reason                            | invisible, and reverted by the next copy |
+| dropped `scope:testing` | whether that was a decision           | cannot be told from an incomplete copy   |
 
 ## The answer: an opt-in delta file
 
@@ -26,7 +26,7 @@ the gate.** A value written there changes nothing; the gate reads the
 repository's own `policy.yml`. Keep this sentence through every future
 edit — the failure it prevents is silent.
 
-## The four levels
+## The deviation levels
 
 | Level | Deviation                                                                     | Process                                      |
 | ----- | ----------------------------------------------------------------------------- | -------------------------------------------- |

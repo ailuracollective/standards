@@ -6,18 +6,17 @@ name: release-please
 #
 # - `cancel-in-progress: false`: a new push must wait for a release in flight,
 #   not interrupt it halfway.
-# - A dedicated PAT (`AILURA_RELEASE_TOKEN`), not the workflow's `GITHUB_TOKEN`:
+# - A dedicated PAT (a repository secret, not the workflow's `GITHUB_TOKEN`):
 #   the token's holder becomes the author of release commits. Keep it separate
-#   from `AILURA_PR_COMPLIANCE_TOKEN`, which writes the policy status comment.
+#   from the token that writes the policy status comment.
 # - Release pull requests are exempt from the policy gate by head ref
 #   (`release-please--branches--*`), never by actor. See policy.yml.
 #
-# REPO OWNER: add the release step (see ailuracollective/standards
-# docs/releases.md) once this repository has something to release.
+# REPO OWNER: add the release step (see the origin repository's `docs/releases.md`)
+# once this repository has something to release.
 #
-# Copy this file to `.github/workflows/release.yml` in the adopting repository
-# and replace the placeholder step with that repository's own release step. The
-# real workflow this repository runs lives at `.github/workflows/release.yml`.
+# Copy this file to `.github/workflows/release.yml` in the adopting repository and
+# replace the placeholder step with that repository's own release step.
 
 "on":
   push:
@@ -37,9 +36,9 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-      # REPO OWNER: replace with the release step
-      # (see ailuracollective/standards docs/releases.md) once this repository
-      # has something to release. The step is a visible placeholder on purpose:
-      # an empty `steps` fails workflow validation.
+      # REPO OWNER: replace with the release step (see the origin repository's
+      # `docs/releases.md`) once this repository has something to release. The
+      # step is a visible placeholder on purpose: an empty `steps` fails workflow
+      # validation.
       - name: Release
         run: 'echo "TODO: the release automation step"'

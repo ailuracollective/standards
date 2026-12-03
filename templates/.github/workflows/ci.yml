@@ -11,8 +11,7 @@ name: CI
 # stopping at the first. Never name a command the repository cannot run.
 #
 # Copy this file to `.github/workflows/ci.yml` in the adopting repository and add
-# that repository's own checks. The real workflow this repository runs lives at
-# `.github/workflows/ci.yml`.
+# that repository's own checks.
 
 "on":
   pull_request:

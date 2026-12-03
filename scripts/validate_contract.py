@@ -8,6 +8,10 @@ This script checks:
 4. Taxonomy mappings are consistent
 5. Complexity label policy and manifest entries match CONTRACT.yml
 6. Every manifest description carries the `[Ailura] ` provenance prefix
+7. Label families keep the canonical order, the frozen `type:*` and `priority:*`
+   sets, and the `family:name` separator
+8. Pull request template coverage: no template without a contract type, the default
+   form aside, and the default form carries the required common headings
 
 Exit code 0 means all validations passed. Exit code 1 means at least one validation failed.
 """
@@ -22,6 +26,34 @@ REPO_ROOT = Path(__file__).parent.parent
 
 # Provenance marker: it tells a standard label apart from a repository's own.
 LABEL_DESCRIPTION_PREFIX = "[Ailura] "
+
+# The label contract. Prose states the family rules; these sets are where a change
+# to the manifest is caught, so a count in the docs cannot rot silently.
+CANONICAL_FAMILIES = [
+    "type",
+    "status",
+    "complexity",
+    "scope",
+    "priority",
+    "ai",
+    "release",
+]
+CANONICAL_TYPE_LABELS = [
+    "type:bug",
+    "type:feature",
+    "type:improvement",
+    "type:task",
+    "type:documentation",
+]
+CANONICAL_PRIORITY_LABELS = [
+    "priority:critical",
+    "priority:high",
+    "priority:medium",
+    "priority:low",
+]
+
+# The default form is not a title type; it is resolved by the gate fallback.
+DEFAULT_PR_TEMPLATE_STEM = "PULL_REQUEST_TEMPLATE"
 
 
 def load_yaml(path: Path):
@@ -230,6 +262,34 @@ def validate_pr_templates(contract, templates):
                 f"PR type '{type_name}': type-specific headings {extra_in_template} != expected {extra_labels}"
             )
 
+    # A template without a contract type is never resolved by the gate, so it would
+    # sit in the directory looking authoritative while checking nothing.
+    orphans = set(templates) - set(pr_contract["types"]) - {DEFAULT_PR_TEMPLATE_STEM}
+    if orphans:
+        errors.append(
+            f"Unmatched pull request templates (no contract type): {sorted(orphans)}"
+        )
+
+    # The default form is the fallback body, so it carries the required common
+    # headings and nothing outside the common contract.
+    default_template = templates.get(DEFAULT_PR_TEMPLATE_STEM)
+    if default_template is None:
+        errors.append("PR default: no PULL_REQUEST_TEMPLATE.md found")
+    else:
+        default_headings = [
+            re.sub(r"\s*\(required\)\s*$", "", line[3:].strip())
+            for line in default_template.split("\n")
+            if line.startswith("## ")
+        ]
+        missing = set(required_labels) - set(default_headings)
+        if missing:
+            errors.append(f"PR default: missing required headings {sorted(missing)}")
+        unexpected = set(default_headings) - set(common_labels)
+        if unexpected:
+            errors.append(
+                f"PR default: headings outside the common contract {sorted(unexpected)}"
+            )
+
     return errors
 
 
@@ -280,6 +340,42 @@ def validate_taxonomy(contract, templates, labels):
     if missing_branch_types:
         errors.append(
             f"Taxonomy: pr_title_to_branch missing PR types: {sorted(missing_branch_types)}"
+        )
+
+    return errors
+
+
+def validate_label_families(labels):
+    errors = []
+    names = list(labels)
+
+    families = []
+    for name in names:
+        if "/" in name:
+            errors.append(f"Label '{name}': use the ':' family separator, not '/'")
+        if ":" not in name:
+            errors.append(f"Label '{name}': must be 'family:name'")
+            continue
+        family = name.split(":", 1)[0]
+        if not families or families[-1] != family:
+            families.append(family)
+
+    if families != CANONICAL_FAMILIES:
+        errors.append(
+            f"Labels: families {families} != expected {CANONICAL_FAMILIES}"
+        )
+
+    type_labels = [name for name in names if name.startswith("type:")]
+    if type_labels != CANONICAL_TYPE_LABELS:
+        errors.append(
+            f"Labels: type:* {type_labels} != expected {CANONICAL_TYPE_LABELS}"
+        )
+
+    priority_labels = [name for name in names if name.startswith("priority:")]
+    if priority_labels != CANONICAL_PRIORITY_LABELS:
+        errors.append(
+            f"Labels: priority:* {priority_labels} != expected "
+            f"{CANONICAL_PRIORITY_LABELS}"
         )
 
     return errors
@@ -381,6 +477,7 @@ def main():
     errors.extend(validate_issue_templates(contract, issue_templates, labels))
     errors.extend(validate_pr_templates(contract, pr_templates))
     errors.extend(validate_taxonomy(contract, issue_templates, labels))
+    errors.extend(validate_label_families(labels))
     errors.extend(validate_manifest_descriptions(labels))
     errors.extend(validate_complexity(contract, labels))
 

@@ -8,14 +8,14 @@ until someone remembers it. The issue is where that cross-repository impact gets
 written down, before the change exists.
 
 Say what has to happen outside this repository. Adding one label to
-`.github/labels.yml` is four changes, none of them automatic: the manifest here, the
-manifest in each adopting repository, the relevant policy/input or contract
-validation in each affected repository, and the label on each remote. For
+`.github/labels.yml` is a change in several places, none of them automatic: the
+manifest here, the manifest in each adopting repository, the relevant policy/input or
+contract validation in each affected repository, and the label on each remote. For
 `type:*` labels, `type-labels` must also change; for `complexity:*` labels, the
 contract, validator, docs, and readiness migration guidance must change together.
 
 File issues with the forms in `.github/ISSUE_TEMPLATE/` (blank issues are disabled).
-If none of the seven fits, that is a finding about the templates: open it as a
+If none of the forms fits, that is a finding about the templates: open it as a
 `docs:` or `improvement:` issue.
 
 **A need that belongs to one repository is not a change to the standard.** An extra
@@ -27,14 +27,15 @@ docs/customization.md.
 ## Branches
 
 `main` is the only branch, and it is protected. Name branches
-`<github-username>/<type>/<description>`, lowercased, where `<type>` is one of the
-eleven types `policy.yml` accepts: `build`, `chore`, `ci`, `docs`, `feat`, `fix`,
+`<github-username>:<type>/<description>`, lowercased, where `<type>` is the pull
+request title type of the change: `build`, `chore`, `ci`, `docs`, `feat`, `fix`,
 `perf`, `refactor`, `revert`, `style`, `test`. `breaking-change` is not a branch
-type; use the type of the underlying change.
+type; use the type of the underlying change. This is a convention: no gate here
+checks the branch name.
 
 ```bash
 OWNER=$(gh api user -q .login | tr '[:upper:]' '[:lower:]')
-git checkout -b "$OWNER/fix/template-label-gap" main
+git checkout -b "$OWNER:fix/template-label-gap" main
 ```
 
 ## Commits and pull request titles
@@ -51,9 +52,9 @@ URL. Squash-merge, and use the pull request title as the commit message.
 
 ## Before opening a pull request
 
-`policy.yml` checks five things: the branch name, the linked issue, the type label,
-the title, and the body's sections. Nothing else is checked for you. Run the linters. Linters only look at one file at a
-time, so passing them does not mean the change is verified.
+`policy.yml` checks the linked issue, the type label, the title, and the body's
+sections. Nothing else is checked for you. Run the linters. Linters only look at one
+file at a time, so passing them does not mean the change is verified.
 
 At minimum, confirm `CODEOWNERS` still works. GitHub skips any line it cannot parse,
 and silently drops any owner without write access:
@@ -64,8 +65,9 @@ gh api /repos/ailuracollective/standards/collaborators --jq '.[] | select(.permi
 ```
 
 If you edit a pull request template, say which ones in the pull request, and confirm
-the common headings are unchanged. They are identical across all files,
-so any difference makes the gate demand different bodies in different repositories.
+the common headings are unchanged. The required four appear in every file and are
+identical across them; the optional ones appear only where they apply. An unintended
+difference makes the gate demand different bodies in different repositories.
 
 If you edit an issue template or the canonical contract, run the drift check:
 
@@ -77,18 +79,18 @@ uv run python scripts/validate_contract.py
 
 Merging here is the midpoint. A change is finished when:
 
-1. Every adopting repository has the same content. Check, do not assume:
+1. Every adopting repository you know of has the same content. Check, do not assume:
    `gh api /repos/ailuracollective/REPO/contents/.github/labels.yml`
 2. Every `policy.yml` agrees, if labels or types changed.
 3. Every changed label has been applied to each remote with
    `gh label create --force`. Editing `labels.yml` changes no remote.
-4. Every adopting repository has been audited for `status:ready` issues missing
-   a complexity label or carrying conflicting `complexity:*` labels, and any
-   issues found have been remediated or recorded.
+4. Every adopting repository you know of has been audited for `status:ready` issues
+   missing a complexity label or carrying conflicting `complexity:*` labels, and
+   any issues found have been remediated or recorded.
 
-Steps 1–3 cannot be verified from here, because this repository does not track who
-adopted it (see *Sync model* in docs/architecture.md). Finishing a change means
-asking.
+None of these steps can be verified from here, because this repository does not
+track who adopted it (see [docs/background.md](docs/background.md)). Finishing a change
+means asking.
 
 ## Review
 
