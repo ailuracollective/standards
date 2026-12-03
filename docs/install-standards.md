@@ -19,6 +19,12 @@ This guide is for agents adopting the shared standards from
 
 ## Apply the standard
 
+If the `ailura` CLI is available, run `ailura standards init` in the target first: it
+copies the canonical artifacts, patches the gate with the recorded answers, and writes the
+adoption record. It then prints [agent-handoff.md](agent-handoff.md), the prompt to paste
+into an agent for the part a literal copy cannot do. The rest of this guide is that work,
+written for a human.
+
 Work in the target repository. Paths below are relative to the source unless stated.
 
 ### 1. Compare and copy the canonical artifacts
