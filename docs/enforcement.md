@@ -88,6 +88,23 @@ issues — especially `status:ready` issues — and reconcile their complexity
 labels manually. Record any repository-specific enforcement automation as a
 deviation or local extension, not as part of the canonical shared standard.
 
+## Priority and ai label enforcement
+
+Neither family is enforced by anything here, and the gap is wider than the
+complexity one:
+
+- **`priority:`** is a convention, not a gate. No workflow reads it, and
+  nothing rejects an issue carrying two priority labels. `docs/customization.md`
+  and the organization conventions define the axis; a reviewer is the only
+  enforcement.
+- **`ai:`** belongs to the automation that owns the lane. No workflow in this
+  repository applies `ai:trigger` or advances a run state, and none validates
+  it: an adopting repository supplies its own automation or the family stays
+  inert. Do not read a missing `ai:` label as "no automated work".
+
+Treat both as labels a human chose to keep honest, exactly like the complexity
+labels and unlike `type:` and `status:ready`, which the gate does read.
+
 ## How to tell, for any repository
 
 Check **both** APIs:
