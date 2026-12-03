@@ -37,11 +37,11 @@ The CLI wrote exactly one record. Read whichever exists, preferring the first:
 | `version` | the pinned revision every copy came from |
 | `repo` | the repository holding the standard |
 | `codeowners.mode` | `keep` the existing file, `skip` it, or `owners` generated it |
-| `codeowners.owners` | the owners written into `CODEOWNERS`, when generated |
+| `codeowners.owners` | the owners written into `CODEOWNERS`; present only when `mode = owners` |
 | `policy.enabled` | whether the gate at `.github/workflows/policy.yml` was installed |
 | `policy.status_comment` | whether the pull-request status comment is on |
-| `policy.comment_author` | the login allowed to post that comment |
-| `policy.comment_token` | the name of the repository secret holding its token |
+| `policy.comment_author` | the login allowed to post that comment; present only when `status_comment = true` |
+| `policy.comment_token` | the name of the repository secret holding its token; present only when `status_comment = true` |
 | `release.tool` | `none`, or `release-please` |
 | `deploy.enabled` | whether this repository deploys |
 | `conventions.organization` | whether `.agents/organization-conventions.md` was copied |

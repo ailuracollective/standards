@@ -32,9 +32,9 @@ checks anything. [docs/background.md](docs/background.md) explains why.
 ## Adopting it
 
 Follow the [installation guide](docs/install-standards.md). With the `ailura` CLI,
-`ailura standards init` copies the canonical artifacts and records the adoption, then
-prints [docs/agent-handoff.md](docs/agent-handoff.md) — the prompt that finishes the
-stack-specific, owner-specific, and remote work. The non-negotiables:
+`ailura standards init` copies the canonical artifacts and records the adoption, then offers
+[docs/agent-handoff.md](docs/agent-handoff.md) to show, copy, or skip — the prompt that
+finishes the stack-specific, owner-specific, and remote work. The non-negotiables:
 
 1. Replace `## Verification` in every PR template with evidence that fits the target.
 2. Reconcile the label vocabulary; never copy `labels.yml` over an existing manifest.

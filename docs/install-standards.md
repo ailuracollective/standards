@@ -21,9 +21,15 @@ This guide is for agents adopting the shared standards from
 
 If the `ailura` CLI is available, run `ailura standards init` in the target first: it
 copies the canonical artifacts, patches the gate with the recorded answers, and writes the
-adoption record. It then prints [agent-handoff.md](agent-handoff.md), the prompt to paste
-into an agent for the part a literal copy cannot do. The rest of this guide is that work,
-written for a human.
+adoption record. It then offers [agent-handoff.md](agent-handoff.md), the prompt for the
+part a literal copy cannot do: show it in the console, copy it to the clipboard, or leave
+it. `--clipboard` and `--no-handoff` answer that question without asking it, for a scripted
+run. Hand the prompt to an agent; the rest of this guide is the same work, written for a
+human.
+
+A revision that ships no handoff prompt says so and stops there. A tag this repository
+deleted and recreated still resolves to the old commit in a local store; refresh it with
+`ailura standards versions --download <tag> --refresh` before adopting again.
 
 Work in the target repository. Paths below are relative to the source unless stated.
 
