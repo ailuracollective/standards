@@ -32,6 +32,7 @@
 
 # --- Level 2 ---
 # `field` is `color` or `description`; `value` is the literal string, so numbers stay quoted.
+# A `description` override replaces the whole string: keep the `[Ailura]` prefix.
 #
 # label-overrides:
 #   - name: "type:bug"

@@ -7,6 +7,7 @@ This script checks:
 3. Labels named in templates exist in labels.yml
 4. Taxonomy mappings are consistent
 5. Complexity label policy and manifest entries match CONTRACT.yml
+6. Every manifest description carries the `[Ailura] ` provenance prefix
 
 Exit code 0 means all validations passed. Exit code 1 means at least one validation failed.
 """
@@ -18,6 +19,9 @@ from pathlib import Path
 import yaml
 
 REPO_ROOT = Path(__file__).parent.parent
+
+# Provenance marker: it tells a standard label apart from a repository's own.
+LABEL_DESCRIPTION_PREFIX = "[Ailura] "
 
 
 def load_yaml(path: Path):
@@ -281,6 +285,17 @@ def validate_taxonomy(contract, templates, labels):
     return errors
 
 
+def validate_manifest_descriptions(labels):
+    errors = []
+    for name, description in labels.items():
+        if not description.startswith(LABEL_DESCRIPTION_PREFIX):
+            errors.append(
+                f"Label '{name}': description must start with "
+                f"'{LABEL_DESCRIPTION_PREFIX}'"
+            )
+    return errors
+
+
 def validate_complexity(contract, labels):
     errors = []
     issue_contract = contract.get("issue", {})
@@ -366,6 +381,7 @@ def main():
     errors.extend(validate_issue_templates(contract, issue_templates, labels))
     errors.extend(validate_pr_templates(contract, pr_templates))
     errors.extend(validate_taxonomy(contract, issue_templates, labels))
+    errors.extend(validate_manifest_descriptions(labels))
     errors.extend(validate_complexity(contract, labels))
 
     if errors:

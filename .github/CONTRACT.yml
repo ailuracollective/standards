@@ -140,19 +140,19 @@ issue:
     labels:
       - name: complexity:low
         description: >-
-          Scope and approach are clear; implementation risk is low with no
+          [Ailura] Scope and approach are clear; implementation risk is low with no
           significant unknowns.
       - name: complexity:medium
         description: >-
-          Scope is understood, but work involves bounded design choices or
+          [Ailura] Scope is understood, but work involves bounded design choices or
           limited coordination.
       - name: complexity:high
         description: >-
-          Scope or approach has significant unknowns, cross-cutting impact, or
+          [Ailura] Scope or approach has significant unknowns, cross-cutting impact, or
           elevated risk.
       - name: complexity:unknown
         description: >-
-          Evidence is insufficient to classify; use until evidence supports low,
+          [Ailura] Evidence is insufficient to classify; use until evidence supports low,
           medium, or high.
 
 pr:

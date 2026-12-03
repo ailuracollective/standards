@@ -45,6 +45,10 @@ edit — the failure it prevents is silent.
 - `complexity:` is canonical at four members: `low`, `medium`, `high`, and
   `unknown`. A project-specific complexity scheme is a level-3 deviation; do
   not add or replace canonical `complexity:*` labels as extensions.
+- Every core description begins with the `[Ailura]` prefix, followed by one
+  space; that marker is what tells a standard label apart from a repository's
+  own. A level-2 `description` override replaces the whole string, so it keeps
+  the prefix.
 - `reason` is **required** wherever a deviation is recorded. It is what
   separates a decision from rot.
 
