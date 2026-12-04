@@ -156,3 +156,81 @@ A source validator must reject, at minimum:
 
 These are schema checks only. They do not resolve modules, inspect remote state, or
 generate or apply artifacts.
+
+## Lock schema version 1
+
+`.ailura/standards/manifest.lock` records the exact source identity and resolved module
+IDs from a completed adoption. It deliberately does not repeat the desired project
+layout, capability choices, or module options from the manifest.
+
+A released source resolution has this shape:
+
+```toml
+schema-version = 1
+modules = ["github-policy"]
+
+[source]
+version = "1.2.3"
+revision = "0123456789abcdef0123456789abcdef01234567"
+```
+
+A rolling source resolution omits `source.version`:
+
+```toml
+schema-version = 1
+modules = ["github-policy"]
+
+[source]
+revision = "89abcdef0123456789abcdef0123456789abcdef"
+```
+
+| Key | Required | Rule |
+| --- | --- | --- |
+| `schema-version` | yes | The integer `1`; no other version is supported. |
+| `modules` | yes | A non-empty array of unique, lexicographically sorted resolved module identifiers. |
+| `source.revision` | yes | The exact immutable Git commit as 40 lowercase hexadecimal characters. |
+| `source.version` | released sources only | The exact resolved semantic version, without a constraint operator. Its absence represents a rolling resolution. |
+
+Unknown keys are invalid. In particular, the lock has no artifact inventory, hashes,
+timestamps, engine version, verification status, CI result, remote state, label
+definitions, or synchronization status.
+
+### Deterministic representation
+
+The future CLI must emit keys in the order shown above: `schema-version`, `modules`,
+then `[source]` with optional `version` before `revision`. Module IDs use bytewise
+lexicographic order. Generated locks contain no comments, use LF line endings, and end
+with one newline. Sorting and formatting happen before writing; no generated content
+depends on the time, local filesystem, or remote state after resolution.
+
+### Lock lifecycle
+
+The future CLI creates or updates the lock only after the adoption implementation has
+completed successfully. A failed or partial adoption does not leave a new lock claiming
+completion. The adopter commits the lock together with the adopted artifacts.
+
+Checks, validation, `overrides.toml`, local label extensions, and changes to remote
+labels do not modify the lock. It is neither a CI-success claim nor evidence that remote
+labels were synchronized. An actual installed lock is generated, not hand-authored;
+manual adopters can read the examples below but must not copy them as an installation
+record.
+
+Valid complete-file examples:
+
+- [Released source](../examples/adoption/lock/release.toml)
+- [Rolling source](../examples/adoption/lock/rolling.toml)
+
+## Responsibilities of the four records
+
+| Record | Responsibility | Explicitly not responsible for |
+| --- | --- | --- |
+| `manifest.toml` | Desired source selection, project roots, modules/options, and capabilities | Installed revisions, local deviation reasons, or label definitions |
+| `manifest.lock` | Exact resolved source version when applicable, immutable commit, and resolved module IDs | Desired configuration, artifacts, verification, timestamps, or remote state |
+| `overrides.toml` | Optional record of approved local deviations and their reasons | Configuring workflows, selecting source/modules, or replacing local `labels.yml` |
+| `labels.yml` | Consolidated YAML label record, reconciled with permitted local extensions | Source selection, adoption state, module resolution, or remote synchronization proof |
+
+The [existing override policy](customization.md) is unchanged: `overrides.toml` declares
+deviations but configures nothing. Neither the manifest nor the lock duplicates label
+definitions. Local label extensions keep their current representation and reconciliation
+semantics in `labels.yml`; writing or checking either adoption file does not rewrite
+them.
