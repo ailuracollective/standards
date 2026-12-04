@@ -103,7 +103,7 @@ Changes land through a pull request, not a direct push to the default branch.
 ## Customization
 
 A repository that changes nothing is an exact copy. To deviate, copy
-`.ailura/standards/overrides.example.toml` to `.github/standards.local.yml` and declare
+`.ailura/standards/overrides.example.toml` to `.ailura/standards/overrides.toml` and declare
 each change. A `reason` is required on every override, drop and structural entry;
 a level-3 deviation also records the issue that approved it. The example file's
 header is the reference for the sections.

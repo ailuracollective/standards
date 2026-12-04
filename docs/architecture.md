@@ -173,7 +173,7 @@ either direction:
 4. For `complexity:*`, update CONTRACT.yml, labels.yml, docs, and validation together.
 5. Removing an entry does not remove the remote label; the apply recipe is in
    `labels.yml`, and the target's own copy is read before overwriting it.
-6. A change for one repository belongs in that repository's `standards.local.yml`.
+6. A change for one repository belongs in that repository's `overrides.toml`.
 
 ### `labels.yml`
 

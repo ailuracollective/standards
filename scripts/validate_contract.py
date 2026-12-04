@@ -304,6 +304,11 @@ def validate_taxonomy(contract, templates, labels):
     # Check that all labels in taxonomy mappings exist in labels.yml
     pr_title_to_label = taxonomy.get("pr_title_to_label", {})
     for pr_type, label in pr_title_to_label.items():
+        if not isinstance(label, str):
+            errors.append(
+                f"Taxonomy: label for PR type '{pr_type}' must be a string or \"\", got {label!r}"
+            )
+            continue
         if label and label not in labels:
             errors.append(
                 f"Taxonomy: label '{label}' for PR type '{pr_type}' not found in labels.yml"
@@ -330,6 +335,11 @@ def validate_taxonomy(contract, templates, labels):
 
     # Check that issue_to_pr_title values are valid PR types or None
     for issue_type, pr_type in issue_to_pr_title.items():
+        if not isinstance(pr_type, str):
+            errors.append(
+                f"Taxonomy: issue_to_pr_title['{issue_type}'] must be a string or \"\", got {pr_type!r}"
+            )
+            continue
         if pr_type and pr_type not in pr_types_in_contract:
             errors.append(
                 f"Taxonomy: issue_to_pr_title['{issue_type}'] = '{pr_type}' "

@@ -167,7 +167,7 @@ Read `.github/workflows/policy.yml` and check it against reality:
 
 If this repository deviates from the standard — a different label color or description, a
 changed gate input, a dropped label, a reorganized manifest — declare it in
-`.github/standards.local.yml`, using `.ailura/standards/overrides.example.toml` as the schema.
+`.ailura/standards/overrides.toml`, using `.ailura/standards/overrides.example.toml` as the schema.
 Every override, drop, and structural entry needs a `reason`; a level 3 entry also needs the
 approving issue. The file declares; it configures nothing. To change behaviour, edit
 `policy.yml`.

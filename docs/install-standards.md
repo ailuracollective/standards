@@ -48,10 +48,17 @@ These files are declarative: copying them enforces nothing. The only enforcing
 artifact is `policy.yml`, and only because it calls the `ailuracollective/actions`
 workflows.
 
+**Migrating from an older copy.** If the target already has
+`.github/CONTRACT.yml`, `.github/ISSUE_STANDARD.md`, `.github/labels.yml`, or
+`.agents/organization-conventions.md`, compare each old artifact with its new
+destination, move approved customizations into the new path, update every
+reference to the old paths in the target repository, and remove the old copies
+in the same pull request. Record the reason for any old copy that is retained.
+
 Copy the organization's [conventions](../.ailura/agents/organization-conventions.md) to
 `.ailura/agents/organization-conventions.md` if the target lacks them, reconciling an existing
 copy. The source's `.ailura/standards/overrides.example.toml` is an optional schema example,
-not configuration; record deviations in the target's `.github/standards.local.yml`
+not configuration; record deviations in the target's `.ailura/standards/overrides.toml`
 ([customization](customization.md)). Preserve approved deviations and ask a maintainer
 about unresolved conflicts. Do not overwrite files or remove remote labels by default.
 

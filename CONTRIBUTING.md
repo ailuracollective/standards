@@ -20,7 +20,7 @@ If none of the forms fits, that is a finding about the templates: open it as a
 
 **A need that belongs to one repository is not a change to the standard.** An extra
 label, a house colour, a stricter title length or a dropped scope goes in that
-repository's own `standards.local.yml`. Promoting it into the core is a separate
+repository's own `overrides.toml`. Promoting it into the core is a separate
 decision, taken in an issue once several repositories want the same thing. See
 docs/customization.md.
 

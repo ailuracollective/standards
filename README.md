@@ -48,7 +48,7 @@ is a common option for GitHub releases, not a requirement.
 ## If the repository deviates from the standard
 
 A repository that changes nothing is done. To deviate, copy
-`.ailura/standards/overrides.example.toml` to `.github/standards.local.yml` and declare what
+`.ailura/standards/overrides.example.toml` to `.ailura/standards/overrides.toml` and declare what
 changed and why. It declares; it does not configure — nothing reads it, including the
 gate. See docs/customization.md for the levels and what each costs.
 
