@@ -77,8 +77,8 @@ reviews:
         instructions: |
           Warn when a change edits one side of a documented cross-file invariant without the
           other. The invariants are: CONTRACT.yml <-> the issue and pull-request templates;
-          template labels <-> labels.yml; pull-request title types <-> PULL_REQUEST_TEMPLATE
-          files; release-please-config.json <-> .release-please-manifest.json; CODEOWNERS <->
+          pull-request title types <-> PULL_REQUEST_TEMPLATE files;
+          release-please-config.json <-> .release-please-manifest.json; CODEOWNERS <->
           repository permissions; required status checks <-> workflow job names. A green
           linter is not verification.
 

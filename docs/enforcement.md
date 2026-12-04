@@ -74,9 +74,11 @@ even though they could.
 
 ## Complexity classification enforcement
 
-- **Static (source only):** `scripts/validate_contract.py` checks the complexity labels
-  and readiness rule, the label families and frozen `type:*`/`priority:*` sets, template
-  coverage, and the default PR form's headings. Here, CI runs it on pull requests.
+- **Static (source only):** `scripts/validate_contract.py` checks contract complexity
+  labels and readiness rules, template coverage, and the default PR form's headings.
+  When a label manifest is present, it also checks label families and frozen
+  `type:*`/`priority:*` sets; without a manifest, those manifest-dependent checks are
+  skipped. Here, CI runs it on pull requests.
 - **Not enforced by workflow:** nothing enforces at-most-one complexity label or
   exactly-one for `status:ready` on live issues. Triage only applies
   `status:needs-review` on `issues.opened`.

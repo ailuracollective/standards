@@ -87,7 +87,8 @@ not AI-managed.
 - `ai:` is the automated-execution lane, not a human status. `ai:trigger` starts a
   run; the other members are the run's states, applied and advanced by the
   automation alone. An issue carries at most one `ai:` label at a time.
-- Never name a label the manifest does not declare.
+- Name only labels declared in the repository's label vocabulary and reconciled with
+  the remote label set. GitHub drops an unknown label silently, without an error.
 
 ## Review
 

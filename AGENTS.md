@@ -43,9 +43,9 @@ minimal lock schema definitions. Automatic adoption and lock generation are futu
 ### Enforcement lives in the installed workflow
 
 The published files are declarative. `CONTRACT.yml`, `ISSUE_STANDARD.md`, the
-templates, `labels.yml` and the conventions check nothing by themselves; the validator
-is internal and not copied. In an adopting repository, the only enforcement is its
-installed `policy.yml` and the `ailuracollective/actions` workflows it calls.
+templates, and the conventions check nothing by themselves; the validator is internal
+and not copied. In an adopting repository, the only enforcement is its installed
+`policy.yml` and the `ailuracollective/actions` workflows it calls.
 
 ### Issues
 
@@ -103,9 +103,8 @@ taplo fmt
 ```
 
 A green linter is not cross-file verification. The invariants that cross files:
-contract ↔ templates, template labels ↔ `labels.yml`, title types ↔ PR templates,
-`type-labels` ↔ remote labels, release config ↔ manifest, CODEOWNERS ↔ permissions,
-required checks ↔ job names.
+contract ↔ templates, title types ↔ PR templates, `type-labels` ↔ remote labels,
+release config ↔ manifest, CODEOWNERS ↔ permissions, required checks ↔ job names.
 
 ## Before changing the standard
 

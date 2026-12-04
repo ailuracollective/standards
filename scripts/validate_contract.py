@@ -313,7 +313,11 @@ def validate_taxonomy(contract, templates, labels):
                 f"Taxonomy: label for PR type '{pr_type}' must be a string or \"\", got {label!r}"
             )
             continue
-        if labels is not None and label and label not in labels:
+        if label and label not in CANONICAL_TYPE_LABELS:
+            errors.append(
+                f"Taxonomy: label '{label}' for PR type '{pr_type}' is not in the canonical type:* set"
+            )
+        elif labels is not None and label and label not in labels:
             errors.append(
                 f"Taxonomy: label '{label}' for PR type '{pr_type}' not found in labels.yml"
             )

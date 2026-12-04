@@ -12,9 +12,9 @@ An adopting repository stores these files as:
 
 ## Manifest schema version 1
 
-A manifest has two required top-level keys, `schema-version` and `modules`, plus the
-optional tables below. `schema-version` is the integer `1`; no other version is
-supported.
+A manifest has two required top-level keys, `schema-version` and `modules`, the
+required `[source]` and `[project]` tables, and the optional tables below.
+`schema-version` is the integer `1`; no other version is supported.
 
 ```toml
 schema-version = 1
@@ -143,6 +143,10 @@ depends on the time, local filesystem, or remote state after resolution.
 The future CLI creates or updates the lock only after the adoption implementation has
 completed successfully. A failed or partial adoption does not leave a new lock claiming
 completion. The adopter commits the lock together with the adopted artifacts.
+
+A partial adoption that has already changed artifacts must not leave the previous lock
+naming its source. Before the failure is reported, the adoption must either restore those
+artifacts to the locked state or remove the previous lock.
 
 Checks, local overrides, and changes to remote labels do not modify the lock. It is
 neither a CI-success claim nor evidence that remote labels were synchronized. An actual

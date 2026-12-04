@@ -30,13 +30,12 @@ Three layers drift independently:
 | Layer                    | What it is                      | How it goes stale                        |
 | ------------------------ | ------------------------------- | ---------------------------------------- |
 | The remote label set     | what GitHub actually has        | a label renamed or deleted by hand       |
-| The manifest file        | the reviewed record             | edited here, never copied out            |
 | The gate's `type-labels` | what the check compares against | a rename, or a scheme replaced wholesale |
 
-All three must agree for a label check to be passable. The remote set and the manifest
-drift silently; the gate's input turns any disagreement into a check nobody can pass,
-which reads as the contributor's mistake. Reconcile them in one change, against the
-remote.
+Both must agree for a label check to be passable. The remote set drifts silently; the
+gate's input turns any disagreement into a check nobody can pass, which reads as the
+contributor's mistake. Reconcile them in one change, against the remote. Label state is
+CLI-generated, not AI-managed.
 
 ## Why `type:` is frozen at five
 

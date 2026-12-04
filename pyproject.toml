@@ -51,3 +51,4 @@ code_blocks = false
 
 [tool.taplo]
 include = [".ailura/**/*.toml"]
+exclude = [".ailura/standards/overrides.example.toml"]

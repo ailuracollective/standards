@@ -63,11 +63,12 @@ uv run python scripts/validate_contract.py
 
 ### Contract validation
 
-`scripts/validate_contract.py` checks templates, taxonomy, label families, and
-complexity **in this source repository only**. Do not copy it or add it to a target's
-CI. It cannot verify live issue labels, so complexity readiness stays procedural.
-Adopters verify templates, policy inputs, and remote labels by hand against their pinned
-revision.
+`scripts/validate_contract.py` checks templates, taxonomy, and contract complexity
+policy **in this source repository only**. When a label manifest is present, it also
+checks label families and frozen label sets; without a manifest, those manifest-dependent
+checks are skipped. It cannot verify live issue labels, so complexity readiness stays
+procedural. Adopters verify templates, policy inputs, and remote labels by hand against
+their pinned revision.
 
 Automated releases and deployment are independent opt-in choices for the target.
 

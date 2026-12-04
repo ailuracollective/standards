@@ -7,12 +7,12 @@ into other repositories, so a change that lands here stays unmirrored everywhere
 until someone remembers it. The issue is where that cross-repository impact gets
 written down, before the change exists.
 
-Say what has to happen outside this repository. Adding one label to
-Label vocabulary changes are changes in several places, none of them automatic: the
-manifest here, the manifest in each adopting repository, the relevant policy/input or
-contract validation in each affected repository, and the label on each remote. For
-`type:*` labels, `type-labels` must also change; for `complexity:*` labels, the
-contract, validator, docs, and readiness migration guidance must change together.
+Say what has to happen outside this repository. Label vocabulary changes are changes in
+several places, none of them automatic: the contract and validation here, the relevant
+policy/input or contract validation in each affected repository, and the label on each
+remote. For `type:*` labels, `type-labels` must also change; for `complexity:*` labels,
+the contract, validator, docs, and readiness migration guidance must change together.
+Label state is CLI-generated, not AI-managed.
 
 File issues with the forms in `.github/ISSUE_TEMPLATE/` (blank issues are disabled).
 If none of the forms fits, that is a finding about the templates: open it as a
