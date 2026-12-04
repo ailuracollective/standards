@@ -77,5 +77,5 @@ jobs:
           tool: taplo
         if: ${{ !cancelled() }}
       - name: TOML format
-        run: taplo fmt --check .ailura/**/*.toml
+        run: taplo fmt --check
         if: ${{ !cancelled() }}

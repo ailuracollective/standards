@@ -15,7 +15,7 @@ each repository's `.github/`:
 
 - `.ailura/standards/contract.toml` — the canonical issue and pull-request contract.
 - `.ailura/standards/guides/issues.md` — how an issue is written.
-- `.ailura/standards/labels.yml` — the label manifest.
+- `.ailura/standards/labels.yml` — removed from this repository; label state is CLI-generated, not AI-managed.
 - `.github/ISSUE_TEMPLATE/` — the issue forms.
 - `.github/PULL_REQUEST_TEMPLATE/` — the pull-request forms.
 - `.github/workflows/policy.yml` — the gate, with its inputs reconciled.
@@ -38,8 +38,8 @@ in `.github/ISSUE_TEMPLATE/`. The standard's `config.yml` disables blank issues.
 - One type per issue, matching the template's `title:` prefix.
 - Every template applies `status:needs-review` itself, so an issue is never
   briefly unlabelled.
-- Name only labels declared in `.ailura/standards/labels.yml`. GitHub drops an unknown
-  label silently, without an error.
+- Label state is CLI-generated, not AI-managed. Do not hand-edit or AI-generate label
+  manifests as source-of-truth artifacts in this repository.
 
 ## Pull requests
 
@@ -65,8 +65,8 @@ in `.github/ISSUE_TEMPLATE/`. The standard's `config.yml` disables blank issues.
 
 ## Labels
 
-`.ailura/standards/labels.yml` is the manifest. It is a record, not configuration: GitHub
-does not read it, and editing it changes no remote.
+`.ailura/standards/labels.yml` is not part of this repository. Label state is CLI-generated,
+not AI-managed.
 
 - Every label is `family:name`: a single `:` separates the family from the
   member. A `/` in a label name is a leftover from the retired separator and is
@@ -87,7 +87,8 @@ does not read it, and editing it changes no remote.
 - `ai:` is the automated-execution lane, not a human status. `ai:trigger` starts a
   run; the other members are the run's states, applied and advanced by the
   automation alone. An issue carries at most one `ai:` label at a time.
-- Never name a label the manifest does not declare.
+- Name only labels declared in the repository's label vocabulary and reconciled with
+  the remote label set. GitHub drops an unknown label silently, without an error.
 
 ## Review
 

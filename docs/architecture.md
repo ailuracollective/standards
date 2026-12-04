@@ -6,31 +6,33 @@ this file holds the reference. Why it is shaped this way: [background.md](backgr
 ## What this repository is
 
 The origin of the GitHub issue and pull request standards shared across
-`ailuracollective`. There is no application code, no build, and no test suite.
+`ailuracollective`. There is no application code or build; validation and unit tests are
+source-only Python.
 
-| File                                                           | Owns                                      | Read by                                                                |
-| -------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------- |
-| `.ailura/standards/contract.toml`                              | the canonical issue and PR contract       | humans, agents, and CI (`scripts/validate_contract.py`)                |
-| `.ailura/standards/guides/issues.md`                           | how an issue is written                   | humans and agents drafting issues                                      |
-| `.ailura/standards/labels.yml`                                 | the label set                             | anything that reads or applies labels                                  |
-| `.github/ISSUE_TEMPLATE/*.yml`                                 | the forms in the issue chooser            | GitHub                                                                 |
-| `.github/PULL_REQUEST_TEMPLATE/*.md`                           | the form per pull request type            | GitHub                                                                 |
-| `.github/CODEOWNERS`                                           | who reviews a change                      | GitHub, via branch protection                                          |
-| `scripts/validate_contract.py`                                 | contract drift detection                  | GitHub Actions, on every pull request                                  |
-| `.ailura/standards/overrides.example.toml`                     | the shape of a customization record       | a reader — or a checker, once one exists                               |
-| `.github/workflows/policy.yml`                                 | the standard applied to this repository   | GitHub Actions, on every non-draft pull request and every opened issue |
-| `.github/workflows/ci.yml`                                     | lint and format checks                    | GitHub Actions, on every pull request that is not a draft              |
-| `.github/workflows/release.yml`                                | when a release is cut                     | GitHub Actions, on every push to `main`                                |
-| `release-please-config.json` + `.release-please-manifest.json` | the release type, and the current version | release-please                                                         |
-| `.coderabbit.yaml`                                             | the advisory review bot                   | CodeRabbit                                                             |
+| File                                                           | Owns                                           | Read by                                                                |
+| -------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| `.ailura/standards/contract.toml`                              | the canonical issue and PR contract            | humans, agents, and CI (`scripts/validate_contract.py`)                |
+| `.ailura/standards/guides/issues.md`                           | how an issue is written                        | humans and agents drafting issues                                      |
+| `.github/ISSUE_TEMPLATE/*.yml`                                 | the forms in the issue chooser                 | GitHub                                                                 |
+| `.github/PULL_REQUEST_TEMPLATE/*.md`                           | the form per pull request type                 | GitHub                                                                 |
+| `.github/CODEOWNERS`                                           | who reviews a change                           | GitHub, via branch protection                                          |
+| `scripts/validate_contract.py`                                 | contract drift detection                       | GitHub Actions, on every pull request                                  |
+| `docs/adoption-manifest.md`                                    | manifest and minimal lock contract definitions | humans and future adoption tooling                                     |
+| `.ailura/standards/overrides.example.toml`                     | the shape of a customization record            | a reader — or a checker, once one exists                               |
+| `.github/workflows/policy.yml`                                 | the standard applied to this repository        | GitHub Actions, on every non-draft pull request and every opened issue |
+| `.github/workflows/ci.yml`                                     | lint and format checks                         | GitHub Actions, on every pull request that is not a draft              |
+| `.github/workflows/release.yml`                                | when a release is cut                          | GitHub Actions, on every push to `main`                                |
+| `release-please-config.json` + `.release-please-manifest.json` | the release type, and the current version      | release-please                                                         |
+| `.coderabbit.yaml`                                             | the advisory review bot                        | CodeRabbit                                                             |
 
-An adopting repository copies `CONTRACT.yml`, `ISSUE_STANDARD.md`, `labels.yml`, the
-issue and pull request templates, and `policy.yml` (inputs reconciled). It copies the
-`CODEOWNERS` **structure** and replaces every owner line. The validator is internal and
-not copied; `ci.yml`, `release.yml`, the release files and `.coderabbit.yaml` serve this
-repository only. `templates/` holds adoption skeletons: `AGENTS.md`, `ci.yml`,
-`release.yml`. Copies are declarative: enforcement is the installed `policy.yml` and the
-actions it calls.
+An adopting repository copies `.ailura/standards/contract.toml`,
+`.ailura/standards/guides/issues.md`, the issue and pull request templates, and
+`policy.yml` (inputs reconciled). It copies the `CODEOWNERS` **structure** and replaces
+every owner line. `.ailura/standards/labels.yml` is not part of this repository; label
+state is CLI-generated, not AI-managed. The validator is internal and not copied;
+`ci.yml`, `release.yml`, the release files and `.coderabbit.yaml` serve this repository
+only. `templates/` holds adoption skeletons: `AGENTS.md`, `ci.yml`, `release.yml`. Copies
+are declarative: enforcement is the installed `policy.yml` and the actions it calls.
 
 "Here" means this repository. "An adopting repository" means any repository that copied
 these files — there may be none, one, or many. No adopter list is kept, on purpose; a
@@ -42,8 +44,8 @@ Facts that are easy to get wrong:
 - **`CONTRACT.yml` is the source of truth.** Here, CI checks the templates against it; a
   disagreeing template is wrong.
 - **`ISSUE_STANDARD.md` is documentation, not data.** It is not parsed by any tool.
-- **`labels.yml` is a reviewed record.** Here, CI checks it against CONTRACT.yml; editing
-  it changes no remote.
+- **`.ailura/standards/labels.yml` is not part of this repository.** Label state is
+  CLI-generated, not AI-managed.
 - **`policy.yml` never runs code under review.** The action checks out the base branch,
   so nothing from the head reaches a runner holding a token.
 - **`release.yml` is the only workflow that writes**, and the release files are the only
@@ -61,14 +63,14 @@ uv run python scripts/validate_contract.py
 
 ### Contract validation
 
-`scripts/validate_contract.py` checks templates, taxonomy, label families, and
-complexity **in this source repository only**. Do not copy it or add it to a target's
-CI. It cannot verify live issue labels, so complexity readiness stays procedural.
-Adopters verify templates, policy inputs, and remote labels by hand against their pinned
-revision.
+`scripts/validate_contract.py` checks templates, taxonomy, and contract complexity
+policy **in this source repository only**. When a label manifest is present, it also
+checks label families and frozen label sets; without a manifest, those manifest-dependent
+checks are skipped. It cannot verify live issue labels, so complexity readiness stays
+procedural. Adopters verify templates, policy inputs, and remote labels by hand against
+their pinned revision.
 
-Automated releases and deployment are independent opt-in choices for the target; see
-[installation guidance](install-standards.md).
+Automated releases and deployment are independent opt-in choices for the target.
 
 ### One type, one template, one title prefix
 
@@ -163,26 +165,11 @@ either direction:
 5. Add it to `pr_title_to_branch`; leave it null when it is not a branch type.
 6. Run `uv run python scripts/validate_contract.py`.
 
-### Adding or changing a label
+### Labels
 
-1. Edit `.ailura/standards/labels.yml`, keeping the `name`, `color`, `description` shape and the
-   family order.
-2. Reuse a family color where the meaning matches (`type:feature` and
-   `type:documentation` share `0075CA`).
-3. For `type:*`, update every adopting repository's manifest and `type-labels`.
-4. For `complexity:*`, update CONTRACT.yml, labels.yml, docs, and validation together.
-5. Removing an entry does not remove the remote label; the apply recipe is in
-   `labels.yml`, and the target's own copy is read before overwriting it.
-6. A change for one repository belongs in that repository's `overrides.toml`.
-
-### `labels.yml`
-
-Each entry has exactly `name`, `color`, `description`, in that order. Colors are quoted
-six-digit hex without `#` (`"D73A4A"`), and descriptions are quoted and end with a
-period. One blank line between entries; families in the order `type`, `status`,
-`complexity`, `scope`, `priority`, `ai`, `release`; within `type`: bug, feature,
-improvement, task, documentation; within `complexity`: low, medium, high, unknown. Match
-the file; do not re-sort.
+`.ailura/standards/labels.yml` is not part of this repository. Label state is CLI-generated,
+not AI-managed. Label-related contract changes must be reflected in `contract.toml`,
+templates, docs, and validation together.
 
 ### Issue templates
 

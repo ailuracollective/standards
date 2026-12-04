@@ -26,6 +26,17 @@ the gate.** A value written there changes nothing; the gate reads the
 repository's own `policy.yml`. Keep this sentence through every future
 edit — the failure it prevents is silent.
 
+## Separate records, separate decisions
+
+`.ailura/standards/manifest.toml` records desired source, project, module, and capability
+choices; it is not a customization record. `.ailura/standards/manifest.lock` records the
+future CLI's completed source resolution, not a deviation, check result, or remote label
+state. See [the adoption file contracts](adoption-manifest.md).
+
+Neither adoption file changes the override rules below or duplicates label definitions.
+Label state is CLI-generated, not AI-managed. Checking adoption files or editing
+`overrides.toml` does not regenerate or modify the lock.
+
 ## The deviation levels
 
 | Level | Deviation                                                                     | Process                                      |

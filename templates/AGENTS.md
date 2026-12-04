@@ -36,7 +36,6 @@ Link these; do not restate them:
 - [.ailura/standards/guides/issues.md](.ailura/standards/guides/issues.md),
   [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/),
   [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/),
-  [.ailura/standards/labels.yml](.ailura/standards/labels.yml),
   [.github/CODEOWNERS](.github/CODEOWNERS) — the standard artifacts.
 
 No language or toolchain is fixed; the stack that fills `ci.yml` and `release.yml` is

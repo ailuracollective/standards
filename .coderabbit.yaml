@@ -13,7 +13,7 @@ reviews:
   # No diagrams on a standards repository.
   sequence_diagrams: false
 
-  # CODEOWNERS assigns reviewers; the label set is `.ailura/standards/labels.yml`.
+  # CODEOWNERS assigns reviewers.
   suggested_reviewers: false
   suggested_labels: false
 
@@ -38,14 +38,6 @@ reviews:
     - "!uv.lock"
 
   path_instructions:
-    - path: ".ailura/standards/labels.yml"
-      instructions: |
-        Each entry has exactly `name`, `color`, `description`, in that order. Colors are
-        quoted six-digit hex without `#`. Every description starts with `[Ailura] `, the
-        provenance marker that separates a standard label from a repository's own.
-        Families follow the order type, status, complexity, scope, priority, ai,
-        release; `type:` is frozen at five members. Flag an invented
-        or renamed label, an unquoted color, or a re-sorted family.
     - path: ".github/workflows/**"
       instructions: |
         Every job sets `timeout-minutes: 10` and declares only the permissions it needs.
@@ -85,8 +77,8 @@ reviews:
         instructions: |
           Warn when a change edits one side of a documented cross-file invariant without the
           other. The invariants are: CONTRACT.yml <-> the issue and pull-request templates;
-          template labels <-> labels.yml; pull-request title types <-> PULL_REQUEST_TEMPLATE
-          files; release-please-config.json <-> .release-please-manifest.json; CODEOWNERS <->
+          pull-request title types <-> PULL_REQUEST_TEMPLATE files;
+          release-please-config.json <-> .release-please-manifest.json; CODEOWNERS <->
           repository permissions; required status checks <-> workflow job names. A green
           linter is not verification.
 

@@ -10,13 +10,15 @@ copies the artifacts by hand.
 | `.ailura/standards/guides/issues.md` | how an issue is written                               |
 | `.github/ISSUE_TEMPLATE/*.yml`       | the forms in the issue chooser, plus `config.yml`     |
 | `.github/PULL_REQUEST_TEMPLATE/`     | one form per title type, plus a default               |
-| `.ailura/standards/labels.yml`       | the label manifest                                    |
+| `.ailura/standards/labels.yml`       | removed; label state is CLI-generated, not AI-managed |
 | `.github/CODEOWNERS`                 | who reviews a change                                  |
 
 `.ailura/standards/overrides.example.toml` is the optional shape of a customization record
-(see [below](#if-the-repository-deviates-from-the-standard)). [`AGENTS.md`](AGENTS.md)
-holds the repository invariants and the commands to check a change. Why the standard is
-shaped this way: [docs/background.md](docs/background.md).
+(see [below](#if-the-repository-deviates-from-the-standard)). The desired-adoption and
+completed-source contracts for `.ailura/standards/manifest.toml` and
+`.ailura/standards/manifest.lock` are in [docs/adoption-manifest.md](docs/adoption-manifest.md).
+[`AGENTS.md`](AGENTS.md) holds the repository invariants and the commands to check a
+change. Why the standard is shaped this way: [docs/background.md](docs/background.md).
 
 ## What this repository does not do
 
@@ -31,16 +33,13 @@ checks anything. [docs/background.md](docs/background.md) explains why.
 
 ## Adopting it
 
-Follow the [installation guide](docs/install-standards.md). With the `ailura` CLI,
-`ailura standards init` copies the canonical artifacts and records the adoption, then offers
-[docs/agent-handoff.md](docs/agent-handoff.md) to show, copy, or skip — the prompt that
-finishes the stack-specific, owner-specific, and remote work. The non-negotiables:
+Adoption is currently manual and the manifest/lock contracts are defined for future CLI
+work; automatic adoption and lock generation are not implemented. The non-negotiables:
 
 1. Replace `## Verification` in every PR template with evidence that fits the target.
-2. Reconcile the label vocabulary; never copy `labels.yml` over an existing manifest.
-3. Create the labels on the remote and audit `status:ready` issues.
-4. Set `default-template` when the default form lives inside the directory.
-5. Verify the copies against one pinned source revision.
+2. Reconcile label vocabulary and policy inputs with the target repository.
+3. Set `default-template` when the default form lives inside the directory.
+4. Verify the copies against one pinned source revision.
 
 Release automation and deployment are separate opt-in decisions. Google Release Please
 is a common option for GitHub releases, not a requirement.
@@ -54,18 +53,15 @@ gate. See docs/customization.md for the levels and what each costs.
 
 ## Verifying an adoption
 
-Checks are manual. Start with the defect that fails silently: a gate naming a label
-that does not exist. The commands live in
-[docs/install-standards.md](docs/install-standards.md#verify-the-adoption).
-
-Whether the gate is *enforced* is a separate question; docs/enforcement.md has the
-commands and the trap.
+Checks are manual. Compare the copied artifacts against the pinned source revision and
+verify templates, policy inputs, and remote labels by hand. Whether the gate is
+*enforced* is a separate question; docs/enforcement.md has the commands and the trap.
 
 ## Changing the standard
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first: open an issue before a pull request. A
-change to `labels.yml` or a template is finished only when it is mirrored, by hand,
-into the adopting repositories you know of.
+change to a shared artifact is finished only when it is mirrored, by hand, into the
+adopting repositories you know of.
 
 ## Drift prevention
 

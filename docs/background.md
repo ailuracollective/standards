@@ -8,7 +8,7 @@ the reasoning: it lives here.
 ## Copies are declarations; the gate is installed
 
 An adopting repository copies `CONTRACT.yml`, `ISSUE_STANDARD.md`, the templates,
-`labels.yml` and the `CODEOWNERS` structure. None of them checks anything: they describe a
+the `CODEOWNERS` structure and label vocabulary. None of them checks anything: they describe a
 shape. The source validator is deliberately not copied.
 
 Enforcement is the repository's own `.github/workflows/policy.yml` and the
@@ -30,13 +30,12 @@ Three layers drift independently:
 | Layer                    | What it is                      | How it goes stale                        |
 | ------------------------ | ------------------------------- | ---------------------------------------- |
 | The remote label set     | what GitHub actually has        | a label renamed or deleted by hand       |
-| The manifest file        | the reviewed record             | edited here, never copied out            |
 | The gate's `type-labels` | what the check compares against | a rename, or a scheme replaced wholesale |
 
-All three must agree for a label check to be passable. The remote set and the manifest
-drift silently; the gate's input turns any disagreement into a check nobody can pass,
-which reads as the contributor's mistake. Reconcile them in one change, against the
-remote.
+Both must agree for a label check to be passable. The remote set drifts silently; the
+gate's input turns any disagreement into a check nobody can pass, which reads as the
+contributor's mistake. Reconcile them in one change, against the remote. Label state is
+CLI-generated, not AI-managed.
 
 ## Why `type:` is frozen at five
 
@@ -48,7 +47,7 @@ an existing `type:*` label plus an `extensions` entry.
 ## Why several issue types share `type:task`
 
 GitHub drops a label that does not exist **without an error**, so every `labels:` value a
-template names must exist in `labels.yml`. `chore` and `test` have no label of their own:
+template names must exist in the remote label vocabulary. `chore` and `test` have no label of their own:
 `test` names a scope (`scope:testing`), and a scope is not a type. `spike` shares the label
 too, and is the weakest of the three mappings — the first to revisit if the family grows.
 

@@ -4,12 +4,12 @@
 This script checks:
 1. Issue templates have the correct sections (matching CONTRACT.yml)
 2. PR templates have the correct headings (matching CONTRACT.yml)
-3. Labels named in templates exist in labels.yml
+3. Labels named in templates exist in the label manifest when present
 4. Taxonomy mappings are consistent
-5. Complexity label policy and manifest entries match CONTRACT.yml
-6. Every manifest description carries the `[Ailura] ` provenance prefix
+5. Complexity label policy and manifest entries match CONTRACT.yml when present
+6. Every manifest description carries the `[Ailura] ` provenance prefix when present
 7. Label families keep the canonical order, the frozen `type:*` and `priority:*`
-   sets, and the `family:name` separator
+   sets, and the `family:name` separator when present
 8. Pull request template coverage: no template without a contract type, the default
    form aside, and the default form carries the required common headings
 
@@ -88,7 +88,10 @@ def load_pr_templates():
 
 
 def load_labels():
-    labels = load_yaml(REPO_ROOT / ".ailura" / "standards" / "labels.yml")
+    path = REPO_ROOT / ".ailura" / "standards" / "labels.yml"
+    if not path.exists():
+        return None
+    labels = load_yaml(path)
     return {label["name"]: label.get("description", "") for label in labels}
 
 
@@ -131,12 +134,13 @@ def validate_issue_templates(contract, templates, labels):
                 f"Issue type '{type_name}': labels {sorted(template_labels)} != expected {sorted(expected_labels)}"
             )
 
-        # Check that all labels exist in labels.yml
-        for label in template_labels:
-            if label not in labels:
-                errors.append(
-                    f"Issue type '{type_name}': label '{label}' not found in labels.yml"
-                )
+        # Check that all labels exist in labels.yml when a manifest is present.
+        if labels is not None:
+            for label in template_labels:
+                if label not in labels:
+                    errors.append(
+                        f"Issue type '{type_name}': label '{label}' not found in labels.yml"
+                    )
 
         # Collect input fields. `markdown` elements have no id; every other
         # element must carry one, or the template is malformed.
@@ -301,7 +305,7 @@ def validate_taxonomy(contract, templates, labels):
     issue_contract = contract.get("issue", {})
     pr_contract = contract.get("pr", {})
 
-    # Check that all labels in taxonomy mappings exist in labels.yml
+    # Check that all labels in taxonomy mappings exist in labels.yml when present.
     pr_title_to_label = taxonomy.get("pr_title_to_label", {})
     for pr_type, label in pr_title_to_label.items():
         if not isinstance(label, str):
@@ -309,7 +313,11 @@ def validate_taxonomy(contract, templates, labels):
                 f"Taxonomy: label for PR type '{pr_type}' must be a string or \"\", got {label!r}"
             )
             continue
-        if label and label not in labels:
+        if label and label not in CANONICAL_TYPE_LABELS:
+            errors.append(
+                f"Taxonomy: label '{label}' for PR type '{pr_type}' is not in the canonical type:* set"
+            )
+        elif labels is not None and label and label not in labels:
             errors.append(
                 f"Taxonomy: label '{label}' for PR type '{pr_type}' not found in labels.yml"
             )
@@ -429,7 +437,7 @@ def validate_complexity(contract, labels):
         )
 
     for required_label in required_for or []:
-        if required_label not in labels:
+        if labels is not None and required_label not in labels:
             errors.append(
                 f"Complexity: required_for label '{required_label}' not found in labels.yml"
             )
@@ -458,9 +466,9 @@ def validate_complexity(contract, labels):
         actual_names.append(name)
         if not isinstance(description, str) or not description.strip():
             errors.append(f"Complexity: label '{name}' missing description")
-        if name not in labels:
+        if labels is not None and name not in labels:
             errors.append(f"Complexity: label '{name}' not found in labels.yml")
-        elif description != labels.get(name):
+        elif labels is not None and description != labels.get(name):
             errors.append(
                 f"Complexity: label '{name}' description in labels.yml does not match CONTRACT.yml"
             )
@@ -470,11 +478,12 @@ def validate_complexity(contract, labels):
             f"Complexity: labels {actual_names} != expected {expected_names}"
         )
 
-    manifest_complexity = sorted(label for label in labels if label.startswith("complexity:"))
-    if manifest_complexity != sorted(expected_names):
-        errors.append(
-            f"Complexity: labels.yml complexity labels {manifest_complexity} != expected {sorted(expected_names)}"
-        )
+    if labels is not None:
+        manifest_complexity = sorted(label for label in labels if label.startswith("complexity:"))
+        if manifest_complexity != sorted(expected_names):
+            errors.append(
+                f"Complexity: labels.yml complexity labels {manifest_complexity} != expected {sorted(expected_names)}"
+            )
 
     return errors
 
@@ -489,8 +498,9 @@ def main():
     errors.extend(validate_issue_templates(contract, issue_templates, labels))
     errors.extend(validate_pr_templates(contract, pr_templates))
     errors.extend(validate_taxonomy(contract, issue_templates, labels))
-    errors.extend(validate_label_families(labels))
-    errors.extend(validate_manifest_descriptions(labels))
+    if labels is not None:
+        errors.extend(validate_label_families(labels))
+        errors.extend(validate_manifest_descriptions(labels))
     errors.extend(validate_complexity(contract, labels))
 
     if errors:

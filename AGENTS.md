@@ -6,8 +6,9 @@ point; the shared rulebook is
 
 ## Repository
 
-This repository is the source of the GitHub issue and pull-request standards shared
-across `ailuracollective`. There is no application code, build, or test suite.
+This repository is the source of the GitHub issue and pull request standards shared
+across `ailuracollective`. There is no application code or build; validation and unit
+tests are source-only Python.
 
 It owns the shared standard — the `.github/` artifacts listed in the organisation
 conventions — and its own infrastructure: `ci.yml`, `release.yml`, the release files,
@@ -19,9 +20,8 @@ release-please).
 
 ## Installing the standards in another repository
 
-Read [docs/install-standards.md](docs/install-standards.md) before changing a target.
-Follow the target's own agent instructions, preserve approved local customizations, and
-do not copy the internal contract validator.
+Follow the target repository's own agent instructions and preserve approved local
+customizations. Do not copy the internal contract validator into adopting repositories.
 
 ## Invariants
 
@@ -35,12 +35,17 @@ the templates against it; if they disagree, the template is wrong.
 CONTRACT.yml → issue/PR templates → policy/validation → GitHub workflow
 ```
 
+### Adoption file contracts
+
+[docs/adoption-manifest.md](docs/adoption-manifest.md) is the source of the manifest and
+minimal lock schema definitions. Automatic adoption and lock generation are future work.
+
 ### Enforcement lives in the installed workflow
 
 The published files are declarative. `CONTRACT.yml`, `ISSUE_STANDARD.md`, the
-templates, `labels.yml` and the conventions check nothing by themselves; the validator
-is internal and not copied. In an adopting repository, the only enforcement is its
-installed `policy.yml` and the `ailuracollective/actions` workflows it calls.
+templates, and the conventions check nothing by themselves; the validator is internal
+and not copied. In an adopting repository, the only enforcement is its installed
+`policy.yml` and the `ailuracollective/actions` workflows it calls.
 
 ### Issues
 
@@ -94,13 +99,12 @@ The organisation's workflow rules are in the conventions; every job here sets
 ```sh
 uv run yamlfix -i '*.yml' -e '.cache/**' -e '.ailura/standards/overrides.example.toml' .
 uv run mdlint check --fix --select MD060 . .github
-taplo fmt .ailura/**/*.toml
+taplo fmt
 ```
 
 A green linter is not cross-file verification. The invariants that cross files:
-contract ↔ templates, template labels ↔ `labels.yml`, title types ↔ PR templates,
-`type-labels` ↔ remote labels, release config ↔ manifest, CODEOWNERS ↔ permissions,
-required checks ↔ job names.
+contract ↔ templates, title types ↔ PR templates, `type-labels` ↔ remote labels,
+release config ↔ manifest, CODEOWNERS ↔ permissions, required checks ↔ job names.
 
 ## Before changing the standard
 
