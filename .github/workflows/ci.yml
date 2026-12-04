@@ -52,6 +52,12 @@ jobs:
         # Validates that issue and PR templates match the canonical contract (CONTRACT.yml).
         run: uv run python scripts/validate_contract.py
         if: ${{ !cancelled() }}
+      - name: Adoption schema validation
+        run: uv run python scripts/validate_adoption.py
+        if: ${{ !cancelled() }}
+      - name: Adoption validator tests
+        run: uv run python -m unittest discover -s tests -v
+        if: ${{ !cancelled() }}
       - name: release-please schema
         # Pinned to a tag: `main` changes under the repository and fails it for no change of its own.
         run: |
@@ -77,5 +83,5 @@ jobs:
           tool: taplo
         if: ${{ !cancelled() }}
       - name: TOML format
-        run: taplo fmt --check .ailura/**/*.toml
+        run: taplo fmt --check
         if: ${{ !cancelled() }}

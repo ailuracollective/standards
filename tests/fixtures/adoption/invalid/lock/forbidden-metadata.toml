@@ -1,0 +1,5 @@
+schema-version = 1
+modules = ["github-policy"]
+verified = true
+[source]
+revision = "0123456789abcdef0123456789abcdef01234567"

@@ -1,0 +1,10 @@
+schema-version = 1
+modules = ["github-policy"]
+[source]
+channel = "rolling"
+[project]
+type = "workspace"
+[[project.roots]]
+path = "."
+language = "node"
+structure = "workspace"

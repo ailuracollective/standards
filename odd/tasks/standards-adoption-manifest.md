@@ -40,8 +40,8 @@ S14. Non-goals, quoted verbatim:
 ## Tasks
 
 T1 | S1-S2, S7-S9 | parent | done | Defined manifest schema v1 and valid Rust, Node.js, Python, workspace, mixed-language, release, publish and deploy examples; commit 495dcf7.
-T2 | S3-S4, S6-S7, S10-S11 | parent | in_progress | Define the minimal lock schema, deterministic representation, artifact responsibilities and lock lifecycle with valid release and rolling examples; commit pending.
-T3 | S5, S12 | parent | pending | Add source-only example validation, representative invalid fixtures and CI/formatting integration; commit pending.
+T2 | S3-S4, S6-S7, S10-S11 | parent | done | Defined the minimal lock schema, deterministic representation, artifact responsibilities and lock lifecycle with valid release and rolling examples; commit 2140198.
+T3 | S5, S12 | parent | in_progress | Add source-only example validation, representative invalid fixtures and CI/formatting integration; commit pending.
 T4 | S4, S6, S11, S13 | parent | pending | Reconcile architecture, customization, installation and handoff guidance with the new paths and future-CLI status, then run all applicable checks; commit pending.
 
 ## Log
@@ -53,3 +53,5 @@ L2. The user selected "Implement the issue". Issue #44 is OPEN, titled "feat: de
 L3. Repository exploration found source-only Python validation, no application test runner, an existing internal contract validator that must not be distributed, optional override semantics to preserve, and stale CLI/adoption-record guidance requiring reconciliation. The work will remain inline because the tasks are dependent deliveries rather than independent writer units.
 
 L4. T1 passed TOML parsing for all seven examples, `uv run mdlint check docs/adoption-manifest.md`, `uv run taplo fmt --check examples/adoption/manifest/*.toml`, and `git diff --check`. Commit 495dcf7 contains 389 authored lines. Native assessment: medium risk, `reviewDue: false`, reason `under_budget`; the pending assessment base remains ab49034. The commit hook warned that the pre-existing branch name does not match the organization convention but accepted the commit.
+
+L5. T2 passed TOML parsing for all nine examples, Markdown lint, TOML formatting checks, and `git diff --check`. Commit 2140198 brings the pending slice to 480 authored lines across 495dcf7 and 2140198; this is the first recorded slice boundary for the default `ask-on-risk` delivery strategy, which applies only if publishing is requested. Native assessment again returned medium risk with `reviewDue: false`, reason `under_budget`; base ab49034 remains pending.

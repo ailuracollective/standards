@@ -1,0 +1,10 @@
+schema-version = 1
+modules = ["github-policy"]
+[source]
+channel = "rolling"
+[project]
+type = "single"
+[[project.roots]]
+path = "/src"
+language = "rust"
+structure = "single"
