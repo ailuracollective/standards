@@ -1,4 +1,0 @@
-schema-version = 2
-modules = ["github-policy"]
-[source]
-revision = "0123456789abcdef0123456789abcdef01234567"

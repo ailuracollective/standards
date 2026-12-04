@@ -8,7 +8,7 @@ the reasoning: it lives here.
 ## Copies are declarations; the gate is installed
 
 An adopting repository copies `CONTRACT.yml`, `ISSUE_STANDARD.md`, the templates,
-`labels.yml` and the `CODEOWNERS` structure. None of them checks anything: they describe a
+the `CODEOWNERS` structure and label vocabulary. None of them checks anything: they describe a
 shape. The source validator is deliberately not copied.
 
 Enforcement is the repository's own `.github/workflows/policy.yml` and the
@@ -48,7 +48,7 @@ an existing `type:*` label plus an `extensions` entry.
 ## Why several issue types share `type:task`
 
 GitHub drops a label that does not exist **without an error**, so every `labels:` value a
-template names must exist in `labels.yml`. `chore` and `test` have no label of their own:
+template names must exist in the remote label vocabulary. `chore` and `test` have no label of their own:
 `test` names a scope (`scope:testing`), and a scope is not a type. `spike` shares the label
 too, and is the weakest of the three mappings — the first to revisit if the family grows.
 

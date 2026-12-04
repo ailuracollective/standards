@@ -32,7 +32,7 @@ pattern wins and replaces earlier owners: rules are not cumulative.
 
 The catch-all (`*`) is load-bearing. It is the only owner of `README.md`,
 `CONTRIBUTING.md`, `LICENSE`, `CHANGELOG.md`, `policy.yml` and the lint files, and an
-unowned path skips the code-owner gate. `.ailura/standards/labels.yml @alice` *replaces*
+unowned path skips the code-owner gate. `a label manifest path @alice` *replaces*
 `@SiddharthaGF` on that path; ownership is never additive.
 
 GitHub silently skips a line it cannot parse and an owner without write access.

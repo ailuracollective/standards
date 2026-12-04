@@ -51,8 +51,8 @@
 # name = "scope:testing"
 # reason = "Test-only work is already classified by `type:task`; the scope adds a second axis for the same fact."
 #
-# `kind: input` changes a gate input's set; `kind: manifest` is a labels.yml shaped
-# differently from the core's.
+# `kind: input` changes a gate input's set; `kind: manifest` captures a manifest shape
+# deviation from the core.
 #
 # [[structural]]
 # kind = "input"
@@ -64,5 +64,5 @@
 # [[structural]]
 # kind = "manifest"
 # manifest = "nested"
-# reason = "Our labels.yml nests under a `labels:` key; the header and the reconciliation recipe are ours."
+# reason = "Our label manifest nests under a `labels:` key; the header and the reconciliation recipe are ours."
 # issue = 13

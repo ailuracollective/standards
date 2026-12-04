@@ -34,9 +34,8 @@ future CLI's completed source resolution, not a deviation, check result, or remo
 state. See [the adoption file contracts](adoption-manifest.md).
 
 Neither adoption file changes the override rules below or duplicates label definitions.
-The consolidated `.ailura/standards/labels.yml` keeps its local extensions and
-reconciliation semantics. Checking adoption files, editing `overrides.toml`, or extending
-local labels does not regenerate or modify the lock.
+Label state is CLI-generated, not AI-managed. Checking adoption files or editing
+`overrides.toml` does not regenerate or modify the lock.
 
 ## The deviation levels
 

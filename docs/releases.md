@@ -22,9 +22,9 @@ flight.
 - **`packages: { ".": … }`** — required: `parseConfig` builds `repositoryConfig` from it
   and `manifest.ts` dereferences it. Omitting it crashes on the first push.
 - **`label: release:pending`** and **`release-label: release:tagged`** — override
-  release-please's defaults, which are not in `labels.yml` and would be dropped
-  silently. A remote still using `/` must rename both in the same change, or the open
-  release pull request keeps a stale marker nothing relabels.
+  release-please's defaults and would be dropped silently if a remote copies the
+  workflow without reconciling them. A remote still using `/` must rename both in the
+  same change, or the open release pull request keeps a stale marker nothing relabels.
 
 ## The release pull request is exempt by head ref
 

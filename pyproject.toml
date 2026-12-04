@@ -50,8 +50,4 @@ tables = false
 code_blocks = false
 
 [tool.taplo]
-include = [
-  ".ailura/**/*.toml",
-  "examples/adoption/**/*.toml",
-  "tests/fixtures/adoption/**/*.toml",
-]
+include = [".ailura/**/*.toml"]

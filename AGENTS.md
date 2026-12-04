@@ -20,9 +20,8 @@ release-please).
 
 ## Installing the standards in another repository
 
-Read [docs/install-standards.md](docs/install-standards.md) before changing a target.
-Follow the target's own agent instructions, preserve approved local customizations, and
-do not copy the internal contract or adoption validators.
+Follow the target repository's own agent instructions and preserve approved local
+customizations. Do not copy the internal contract validator into adopting repositories.
 
 ## Invariants
 
@@ -39,9 +38,7 @@ CONTRACT.yml → issue/PR templates → policy/validation → GitHub workflow
 ### Adoption file contracts
 
 [docs/adoption-manifest.md](docs/adoption-manifest.md) is the source of the manifest and
-minimal lock schemas; valid examples live under `examples/adoption/`. Automatic adoption
-and lock generation are future work. The adoption validator and its fixtures are internal
-source-only checks and are not installed in adopters.
+minimal lock schema definitions. Automatic adoption and lock generation are future work.
 
 ### Enforcement lives in the installed workflow
 
@@ -102,8 +99,6 @@ The organisation's workflow rules are in the conventions; every job here sets
 ```sh
 uv run yamlfix -i '*.yml' -e '.cache/**' -e '.ailura/standards/overrides.example.toml' .
 uv run mdlint check --fix --select MD060 . .github
-uv run python scripts/validate_adoption.py
-uv run python -m unittest discover -s tests -v
 taplo fmt
 ```
 
