@@ -192,7 +192,7 @@ or context, mark it `not verified`.
 End with a short report:
 
 - the pinned revision and the repository it came from;
-- what the CLI installed, unchanged;
+- what was already copied, unchanged;
 - what you completed, per section above;
 - every remote change, with its rollback;
 - every deviation, with its reason;
