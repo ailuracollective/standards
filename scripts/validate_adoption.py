@@ -155,10 +155,10 @@ def _validate_roots(roots, path, errors):
                 _error(errors, f"{root_path}.path", "duplicate project root")
             seen_paths.add(portable)
         language = root.get("language")
-        if language not in {"rust", "node", "python"}:
+        if not isinstance(language, str) or language not in {"rust", "node", "python"}:
             _error(errors, f"{root_path}.language", "must be rust, node, or python")
         structure = root.get("structure")
-        if structure not in {"single", "workspace"}:
+        if not isinstance(structure, str) or structure not in {"single", "workspace"}:
             _error(errors, f"{root_path}.structure", "must be single or workspace")
         members = root.get("members")
         if structure == "workspace":
@@ -176,14 +176,18 @@ def _validate_roots(roots, path, errors):
 
 
 def _validate_project_type(project_type, roots, path, errors):
-    if project_type not in {"single", "workspace", "mixed"}:
+    if not isinstance(project_type, str) or project_type not in {"single", "workspace", "mixed"}:
         _error(errors, f"{path}.type", "must be single, workspace, or mixed")
         return
     if not roots:
         return
-    languages = {root["language"] for root in roots}
+    language_values = [root["language"] for root in roots]
     structures = [root["structure"] for root in roots]
-    is_workspace = len(languages) == 1 and "workspace" in structures
+    is_workspace = (
+        all(isinstance(language, str) for language in language_values)
+        and len(set(language_values)) == 1
+        and "workspace" in structures
+    )
     if project_type == "single" and not (len(roots) == 1 and structures[0] == "single"):
         _error(errors, f"{path}.type", "single requires exactly one single root")
     elif project_type == "workspace" and not is_workspace:
@@ -219,7 +223,7 @@ def validate_manifest(document, path="manifest.toml"):
     source = document.get("source")
     if _check_keys(source, {"channel", "version"}, {"channel"}, f"{path}.source", errors):
         channel = source.get("channel")
-        if channel not in {"release", "rolling"}:
+        if not isinstance(channel, str) or channel not in {"release", "rolling"}:
             _error(errors, f"{path}.source.channel", "must be release or rolling")
         if channel == "release" and "version" not in source:
             _error(errors, f"{path}.source.version", "release sources require a version constraint")
@@ -236,8 +240,10 @@ def validate_manifest(document, path="manifest.toml"):
     _validate_module_options(document.get("module-options"), modules, f"{path}.module-options", errors)
     _validate_capability(document, "release", {"mode"}, set(), path, errors)
     release = document.get("release")
-    if isinstance(release, dict) and "mode" in release and release["mode"] not in {"disabled", "grouped", "independent"}:
-        _error(errors, f"{path}.release.mode", "must be disabled, grouped, or independent")
+    if isinstance(release, dict) and "mode" in release:
+        mode = release["mode"]
+        if not isinstance(mode, str) or mode not in {"disabled", "grouped", "independent"}:
+            _error(errors, f"{path}.release.mode", "must be disabled, grouped, or independent")
     for name in ("publish", "deploy"):
         _validate_capability(document, name, {"enabled"}, set(), path, errors)
         capability = document.get(name)
