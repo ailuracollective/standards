@@ -2,7 +2,7 @@
 
 Working instructions for agents and contributors. `README.md` is the human entry
 point; the shared rulebook is
-[.agents/organization-conventions.md](.agents/organization-conventions.md).
+[.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md).
 
 ## Repository
 
@@ -11,7 +11,7 @@ across `ailuracollective`. There is no application code, build, or test suite.
 
 It owns the shared standard — the `.github/` artifacts listed in the organisation
 conventions — and its own infrastructure: `ci.yml`, `release.yml`, the release files,
-`templates/`, and `.github/standards.local.example.yml`. File map and copy rules:
+`templates/`, and `.ailura/standards/overrides.example.toml`. File map and copy rules:
 docs/architecture.md; why it is shaped this way: docs/background.md.
 
 Root documents: `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md` (written by
@@ -27,7 +27,7 @@ do not copy the internal contract validator.
 
 ### The contract is the source
 
-[CONTRACT.yml](.github/CONTRACT.yml) is the source of truth for the issue and PR
+[contract.toml](.ailura/standards/contract.toml) is the source of truth for the issue and PR
 contract: sections, type-specific deltas, and taxonomy. In this repository, CI checks
 the templates against it; if they disagree, the template is wrong.
 
@@ -80,8 +80,8 @@ The organisation's workflow rules are in the conventions; every job here sets
 
 - YAML: two spaces, no tabs, no CRLF, `---` at the top, `"on":`, quoted six-digit hex
   colors without `#`, and the established family and field order. Do not let formatting
-  tools rewrite `.github/standards.local.example.yml`.
-- `.github/standards.local.example.yml` is the schema of a customization record; it
+  tools rewrite `.ailura/standards/overrides.example.toml`.
+- `.ailura/standards/overrides.example.toml` is the schema of a customization record; it
   declares and configures nothing.
 - Issue templates: preserve top-level key order, unique kebab-case field IDs,
   required/optional semantics, and the contract's section order. A field ID is a URL
@@ -92,8 +92,9 @@ The organisation's workflow rules are in the conventions; every job here sets
 - CODEOWNERS: keep the catch-all; it owns every path nothing else names.
 
 ```sh
-uv run yamlfix -i '*.yml' -e '.cache/**' -e '.github/standards.local.example.yml' .
+uv run yamlfix -i '*.yml' -e '.cache/**' -e '.ailura/standards/overrides.example.toml' .
 uv run mdlint check --fix --select MD060 . .github
+taplo fmt .ailura/**/*.toml
 ```
 
 A green linter is not cross-file verification. The invariants that cross files:

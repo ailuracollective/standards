@@ -44,7 +44,7 @@ The CLI wrote exactly one record. Read whichever exists, preferring the first:
 | `policy.comment_token` | the name of the repository secret holding its token; present only when `status_comment = true` |
 | `release.tool` | `none`, or `release-please` |
 | `deploy.enabled` | whether this repository deploys |
-| `conventions.organization` | whether `.agents/organization-conventions.md` was copied |
+| `conventions.organization` | whether `.ailura/agents/organization-conventions.md` was copied |
 
 `git status` and `git diff` show what the CLI wrote. If the CLI reported conflicts, it
 wrote nothing and recorded nothing: resolve those files by hand first, then re-run
@@ -57,13 +57,13 @@ Tell the user in one short paragraph what the record decided and what remains.
 
 | Path | What the CLI did |
 | --- | --- |
-| `.github/CONTRACT.yml` | copied verbatim |
-| `.github/ISSUE_STANDARD.md` | copied verbatim |
+| `.ailura/standards/contract.toml` | copied verbatim |
+| `.ailura/standards/guides/issues.md` | copied verbatim |
 | `.github/ISSUE_TEMPLATE/` | copied verbatim, recursively |
 | `.github/PULL_REQUEST_TEMPLATE/` | copied verbatim, recursively |
-| `.github/labels.yml` | copied verbatim, as a manifest only |
+| `.ailura/standards/labels.yml` | copied verbatim, as a manifest only |
 | `.github/workflows/policy.yml` | installed and patched with the record's status-comment answers; only when `policy.enabled` |
-| `.agents/organization-conventions.md` | copied when absent, and only when `conventions.organization` |
+| `.ailura/agents/organization-conventions.md` | copied when absent, and only when `conventions.organization` |
 
 The CLI never installs `.github/CODEOWNERS` from the source's owners, never installs
 `ci.yml`, `release.yml`, or release configuration, and never touches remote labels,
@@ -75,7 +75,7 @@ Read the templates at the pinned revision instead of inventing a file:
 ailura standards show templates/AGENTS.md --rev <version>
 ailura standards show templates/.github/workflows/ci.yml --rev <version>
 ailura standards show templates/.github/workflows/release.yml --rev <version>
-ailura standards show .github/standards.local.example.yml --rev <version>
+ailura standards show .ailura/standards/overrides.example.toml --rev <version>
 ```
 
 ## 3. Complete the adoption
@@ -137,7 +137,7 @@ The manifest is declarative; nothing on the remote changed.
      --jq '[.[][] | .name] | sort | .[]'
    ```
 
-2. Compare it with `.github/labels.yml`, including every `complexity:*` label, not only
+2. Compare it with `.ailura/standards/labels.yml`, including every `complexity:*` label, not only
    the ones a form or workflow names.
 3. With authorization, create what is missing and fix what mismatches. Rename labels that
    carry `/` to the colon form; never recreate and delete them. Record each rename with its
@@ -167,7 +167,7 @@ Read `.github/workflows/policy.yml` and check it against reality:
 
 If this repository deviates from the standard — a different label color or description, a
 changed gate input, a dropped label, a reorganized manifest — declare it in
-`.github/standards.local.yml`, using `.github/standards.local.example.yml` as the schema.
+`.github/standards.local.yml`, using `.ailura/standards/overrides.example.toml` as the schema.
 Every override, drop, and structural entry needs a `reason`; a level 3 entry also needs the
 approving issue. The file declares; it configures nothing. To change behaviour, edit
 `policy.yml`.

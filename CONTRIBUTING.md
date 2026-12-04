@@ -8,7 +8,7 @@ until someone remembers it. The issue is where that cross-repository impact gets
 written down, before the change exists.
 
 Say what has to happen outside this repository. Adding one label to
-`.github/labels.yml` is a change in several places, none of them automatic: the
+`.ailura/standards/labels.yml` is a change in several places, none of them automatic: the
 manifest here, the manifest in each adopting repository, the relevant policy/input or
 contract validation in each affected repository, and the label on each remote. For
 `type:*` labels, `type-labels` must also change; for `complexity:*` labels, the
@@ -80,7 +80,7 @@ uv run python scripts/validate_contract.py
 Merging here is the midpoint. A change is finished when:
 
 1. Every adopting repository you know of has the same content. Check, do not assume:
-   `gh api /repos/ailuracollective/REPO/contents/.github/labels.yml`
+   `gh api /repos/ailuracollective/REPO/contents/.ailura/standards/labels.yml`
 2. Every `policy.yml` agrees, if labels or types changed.
 3. Every changed label has been applied to each remote with
    `gh label create --force`. Editing `labels.yml` changes no remote.

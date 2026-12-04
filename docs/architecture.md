@@ -10,14 +10,14 @@ The origin of the GitHub issue and pull request standards shared across
 
 | File                                                           | Owns                                      | Read by                                                                |
 | -------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------- |
-| `.github/CONTRACT.yml`                                         | the canonical issue and PR contract       | humans, agents, and CI (`scripts/validate_contract.py`)                |
-| `.github/ISSUE_STANDARD.md`                                    | how an issue is written                   | humans and agents drafting issues                                      |
-| `.github/labels.yml`                                           | the label set                             | anything that reads or applies labels                                  |
+| `.ailura/standards/contract.toml`                              | the canonical issue and PR contract       | humans, agents, and CI (`scripts/validate_contract.py`)                |
+| `.ailura/standards/guides/issues.md`                           | how an issue is written                   | humans and agents drafting issues                                      |
+| `.ailura/standards/labels.yml`                                 | the label set                             | anything that reads or applies labels                                  |
 | `.github/ISSUE_TEMPLATE/*.yml`                                 | the forms in the issue chooser            | GitHub                                                                 |
 | `.github/PULL_REQUEST_TEMPLATE/*.md`                           | the form per pull request type            | GitHub                                                                 |
 | `.github/CODEOWNERS`                                           | who reviews a change                      | GitHub, via branch protection                                          |
 | `scripts/validate_contract.py`                                 | contract drift detection                  | GitHub Actions, on every pull request                                  |
-| `.github/standards.local.example.yml`                          | the shape of a customization record       | a reader — or a checker, once one exists                               |
+| `.ailura/standards/overrides.example.toml`                     | the shape of a customization record       | a reader — or a checker, once one exists                               |
 | `.github/workflows/policy.yml`                                 | the standard applied to this repository   | GitHub Actions, on every non-draft pull request and every opened issue |
 | `.github/workflows/ci.yml`                                     | lint and format checks                    | GitHub Actions, on every pull request that is not a draft              |
 | `.github/workflows/release.yml`                                | when a release is cut                     | GitHub Actions, on every push to `main`                                |
@@ -51,7 +51,7 @@ Facts that are easy to get wrong:
 
 ## The canonical contract
 
-[CONTRACT.yml](../.github/CONTRACT.yml) defines the issue sections and type deltas, the
+[CONTRACT.yml](../.ailura/standards/contract.toml) defines the issue sections and type deltas, the
 `complexity:*` policy, the PR sections and type deltas, the taxonomy between issue types,
 PR title types, branch types and labels, and the AI-agent contract.
 
@@ -165,7 +165,7 @@ either direction:
 
 ### Adding or changing a label
 
-1. Edit `.github/labels.yml`, keeping the `name`, `color`, `description` shape and the
+1. Edit `.ailura/standards/labels.yml`, keeping the `name`, `color`, `description` shape and the
    family order.
 2. Reuse a family color where the meaning matches (`type:feature` and
    `type:documentation` share `0075CA`).

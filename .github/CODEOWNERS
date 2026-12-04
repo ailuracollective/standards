@@ -12,14 +12,17 @@
 # Headings here are required in every adopting repository's pull requests.
 .github/PULL_REQUEST_TEMPLATE/*   @SiddharthaGF
 
+# The canonical contract; CI checks templates against it.
+.ailura/standards/contract.toml  @SiddharthaGF
+
 # Mirrored by hand into each adopting repository's manifest and `policy.yml`.
-.github/labels.yml     @SiddharthaGF
+.ailura/standards/labels.yml     @SiddharthaGF
 
 # A renamed field id breaks links; an unknown label is dropped silently.
 .github/ISSUE_TEMPLATE/*          @SiddharthaGF
 
 # Prose, read by no tool.
-.github/ISSUE_STANDARD.md         @SiddharthaGF
+.ailura/standards/guides/issues.md         @SiddharthaGF
 
 # Rewritten by a machine, and the only workflow with a write grant.
 release-please-config.json          @SiddharthaGF
@@ -33,4 +36,4 @@ release-please-config.json          @SiddharthaGF
 /templates/              @SiddharthaGF
 
 # A schema that adopting repositories copy and checkers read.
-.github/standards.local.example.yml   @SiddharthaGF
+.ailura/standards/overrides.example.toml   @SiddharthaGF
