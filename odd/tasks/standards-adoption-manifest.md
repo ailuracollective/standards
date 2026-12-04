@@ -41,8 +41,8 @@ S14. Non-goals, quoted verbatim:
 
 T1 | S1-S2, S7-S9 | parent | done | Defined manifest schema v1 and valid Rust, Node.js, Python, workspace, mixed-language, release, publish and deploy examples; commit 495dcf7.
 T2 | S3-S4, S6-S7, S10-S11 | parent | done | Defined the minimal lock schema, deterministic representation, artifact responsibilities and lock lifecycle with valid release and rolling examples; commit 2140198.
-T3 | S5, S12 | parent | in_progress | Add source-only example validation, representative invalid fixtures and CI/formatting integration; commit pending.
-T4 | S4, S6, S11, S13 | parent | pending | Reconcile architecture, customization, installation and handoff guidance with the new paths and future-CLI status, then run all applicable checks; commit pending.
+T3 | S5, S12 | parent | done | Added source-only validation, representative invalid fixtures and CI/formatting integration; commits 4e64be1, 181152d and 293d45f; independent verifier passed after one bounded correction.
+T4 | S4, S6, S11, S13 | parent | in_progress | Reconcile architecture, customization, installation and handoff guidance with the new paths and future-CLI status, then run all applicable checks; commit pending.
 
 ## Log
 
@@ -55,3 +55,7 @@ L3. Repository exploration found source-only Python validation, no application t
 L4. T1 passed TOML parsing for all seven examples, `uv run mdlint check docs/adoption-manifest.md`, `uv run taplo fmt --check examples/adoption/manifest/*.toml`, and `git diff --check`. Commit 495dcf7 contains 389 authored lines. Native assessment: medium risk, `reviewDue: false`, reason `under_budget`; the pending assessment base remains ab49034. The commit hook warned that the pre-existing branch name does not match the organization convention but accepted the commit.
 
 L5. T2 passed TOML parsing for all nine examples, Markdown lint, TOML formatting checks, and `git diff --check`. Commit 2140198 brings the pending slice to 480 authored lines across 495dcf7 and 2140198; this is the first recorded slice boundary for the default `ask-on-risk` delivery strategy, which applies only if publishing is requested. Native assessment again returned medium risk with `reviewDue: false`, reason `under_budget`; base ab49034 remains pending.
+
+L6. T3 observed RED because the validator was absent, then GREEN with five tests. Focused checks passed except TOML formatting, which normalized a pre-existing `pyproject.toml` array and then passed. A generated `__pycache__` file was removed and ignored in 181152d. Independent verification found wrong-TOML-type enum values raising `TypeError`; regression tests reproduced five errors, 293d45f fixed all guards, and the limited re-verification passed all seven tests, all five wrong-type probes and the aggregate negative CLI probe with no remaining blocker. S5 and S12 are met. The high-risk validation/CI slice is commits 4e64be1 through 293d45f; the branch has 1,098 authored lines.
+
+L7. Native assessment escalated item 5 for the CI workflow and formatting command: high risk, `reviewDue: true`, independent verifier required and completed. The first review inspection rejected the abbreviated base ref; using the full SHA resolved that input error. The candidate-scoped native review consent was declined, with `lineage_created: false` and no reviewer runs. No native review was completed and no further consent prompt will be made for this candidate.

@@ -67,6 +67,18 @@ CI. It cannot verify live issue labels, so complexity readiness stays procedural
 Adopters verify templates, policy inputs, and remote labels by hand against their pinned
 revision.
 
+### Adoption schema validation
+
+```sh
+uv run python scripts/validate_adoption.py
+uv run python -m unittest discover -s tests -v
+```
+
+The checker accepts every documented manifest and lock example and requires every
+invalid fixture to produce a diagnostic. The unit tests also exercise wrong TOML types
+and aggregate CLI failure. These checks validate schemas only; they do not resolve
+modules, generate locks, inspect remotes, or run in an adopting repository.
+
 Automated releases and deployment are independent opt-in choices for the target; see
 [installation guidance](install-standards.md).
 

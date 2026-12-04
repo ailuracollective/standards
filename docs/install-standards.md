@@ -19,17 +19,17 @@ This guide is for agents adopting the shared standards from
 
 ## Apply the standard
 
-If the `ailura` CLI is available, run `ailura standards init` in the target first: it
-copies the canonical artifacts, patches the gate with the recorded answers, and writes the
-adoption record. It then offers [agent-handoff.md](agent-handoff.md), the prompt for the
-part a literal copy cannot do: show it in the console, copy it to the clipboard, or leave
-it. `--clipboard` and `--no-handoff` answer that question without asking it, for a scripted
-run. Hand the prompt to an agent; the rest of this guide is the same work, written for a
-human.
+Automatic adoption and lock generation are not implemented. Follow the manual steps
+below and record the pinned source revision in the adoption pull request.
+[agent-handoff.md](agent-handoff.md) is the contract for a future CLI handoff, not a
+command currently available to run.
 
-A revision that ships no handoff prompt says so and stops there. A tag this repository
-deleted and recreated still resolves to the old commit in a local store; refresh it with
-`ailura standards versions --download <tag> --refresh` before adopting again.
+An adopting repository may record its desired configuration in
+`.ailura/standards/manifest.toml`, using the [schema and examples](adoption-manifest.md).
+This file is declarative: no current workflow or CLI reads it. Do not copy an example
+`.ailura/standards/manifest.lock` or hand-write one as proof of installation. The future
+CLI will generate an actual lock only after adoption completes; a manual adoption keeps
+its source-revision evidence in the pull request instead.
 
 Work in the target repository. Paths below are relative to the source unless stated.
 

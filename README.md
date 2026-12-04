@@ -14,9 +14,11 @@ copies the artifacts by hand.
 | `.github/CODEOWNERS`                 | who reviews a change                                  |
 
 `.ailura/standards/overrides.example.toml` is the optional shape of a customization record
-(see [below](#if-the-repository-deviates-from-the-standard)). [`AGENTS.md`](AGENTS.md)
-holds the repository invariants and the commands to check a change. Why the standard is
-shaped this way: [docs/background.md](docs/background.md).
+(see [below](#if-the-repository-deviates-from-the-standard)). The desired-adoption and
+completed-source contracts for `.ailura/standards/manifest.toml` and
+`.ailura/standards/manifest.lock` are in [docs/adoption-manifest.md](docs/adoption-manifest.md).
+[`AGENTS.md`](AGENTS.md) holds the repository invariants and the commands to check a
+change. Why the standard is shaped this way: [docs/background.md](docs/background.md).
 
 ## What this repository does not do
 
@@ -31,10 +33,9 @@ checks anything. [docs/background.md](docs/background.md) explains why.
 
 ## Adopting it
 
-Follow the [installation guide](docs/install-standards.md). With the `ailura` CLI,
-`ailura standards init` copies the canonical artifacts and records the adoption, then offers
-[docs/agent-handoff.md](docs/agent-handoff.md) to show, copy, or skip — the prompt that
-finishes the stack-specific, owner-specific, and remote work. The non-negotiables:
+Follow the [installation guide](docs/install-standards.md); adoption is currently manual.
+The manifest and minimal lock contracts are defined for a future CLI, but automatic
+adoption and lock generation are not implemented. The non-negotiables:
 
 1. Replace `## Verification` in every PR template with evidence that fits the target.
 2. Reconcile the label vocabulary; never copy `labels.yml` over an existing manifest.
@@ -74,7 +75,12 @@ templates match it:
 
 ```sh
 uv run python scripts/validate_contract.py
+uv run python scripts/validate_adoption.py
+uv run python -m unittest discover -s tests -v
 ```
+
+The adoption checker and tests are also internal to this source repository; do not copy
+them into an adopting repository.
 
 A green linter is not enough: several invariants cross file boundaries, and
 `AGENTS.md` lists them.

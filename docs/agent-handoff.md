@@ -1,81 +1,68 @@
 # Finish the Ailura standards adoption
 
-You are an agent working inside a repository that has already run
-`ailura standards init`. The CLI copied the declarative standard and recorded the
-adoption. It cannot finish it, because what remains depends on this repository's stack,
-owners, remote labels, permissions, and release and deployment decisions.
+You are an agent working inside a repository where the declarative Ailura standard has
+been copied manually. Automatic adoption, CLI generation, and handoff automation are not
+implemented yet; this document is the contract a future CLI handoff must satisfy.
 
 Complete the adoption. Work on a branch; open one pull request that a maintainer reviews.
 
 ## Ground rules
 
-- **One pinned revision.** Every file you copy, read, or quote comes from the revision
-  recorded below. Never assemble a mixed-version standard.
-- **What the CLI installed is the standard, not a draft.** Do not restyle, reformat, or
-  rewrite those files.
+- **One pinned revision.** Every file you copy, read, or quote comes from the pinned
+  standards revision recorded in the adoption pull request. Never assemble a mixed-version
+  standard.
+- **What the copied files define is the standard, not a draft.** Do not restyle, reformat,
+  or rewrite those files unless reconciling an approved customization.
 - **Never overwrite a differing file to make the adoption look clean.** Reconcile it, and
   record the deviation.
 - **Never delete a remote label.** Rename it instead: a delete silently drops the label
   from every issue and pull request that carried it.
 - **Never copy a secret value between repositories** and never print one.
-- **Do not copy the standard repository's validator**, and do not introduce Python or `uv`
-  here. It is internal and not part of an adoption.
+- **Do not copy the standard repository's internal validators or tests**, and do not
+  introduce Python or `uv` here. They are internal and not part of an adoption.
 - **Ask only what belongs to the maintainers:** release, deployment, owners, permissions,
   and destructive remote changes. Batch the questions; do not ask one at a time.
 - **Report anything you could not verify as `not verified`.** A green lint run is not
   installation success.
 
-## 1. Read the adoption record
+## 1. Read the adoption evidence
 
-The CLI wrote exactly one record. Read whichever exists, preferring the first:
+Identify the pinned revision from the adoption pull request or the maintainer who prepared
+the copy. Confirm the current branch, `git status`, and `git diff` so you know what has
+already been copied or locally changed.
 
-- `.alu.standards.toml`
-- `ailura.standards.toml`
+If `.ailura/standards/manifest.toml` exists, read it as desired adoption configuration.
+Use [adoption-manifest.md](adoption-manifest.md) as the schema reference. Do not treat the
+manifest as proof that adoption ran, and do not treat an example
+`.ailura/standards/manifest.lock` as an installed state. A real lock is future CLI output
+generated only after a completed adoption.
 
-| Key | Meaning |
+Tell the user in one short paragraph what is already present, what the pinned revision is,
+and what remains.
+
+## 2. Already copied declarative artifacts
+
+| Path | Expected state |
 | --- | --- |
-| `version` | the pinned revision every copy came from |
-| `repo` | the repository holding the standard |
-| `codeowners.mode` | `keep` the existing file, `skip` it, or `owners` generated it |
-| `codeowners.owners` | the owners written into `CODEOWNERS`; present only when `mode = owners` |
-| `policy.enabled` | whether the gate at `.github/workflows/policy.yml` was installed |
-| `policy.status_comment` | whether the pull-request status comment is on |
-| `policy.comment_author` | the login allowed to post that comment; present only when `status_comment = true` |
-| `policy.comment_token` | the name of the repository secret holding its token; present only when `status_comment = true` |
-| `release.tool` | `none`, or `release-please` |
-| `deploy.enabled` | whether this repository deploys |
-| `conventions.organization` | whether `.ailura/agents/organization-conventions.md` was copied |
-
-`git status` and `git diff` show what the CLI wrote. If the CLI reported conflicts, it
-wrote nothing and recorded nothing: resolve those files by hand first, then re-run
-`ailura standards init`. Never use `--force` to get past a conflict, because force
-destroys an approved local customization.
-
-Tell the user in one short paragraph what the record decided and what remains.
-
-## 2. Already done — do not redo
-
-| Path | What the CLI did |
-| --- | --- |
-| `.ailura/standards/contract.toml` | copied verbatim |
-| `.ailura/standards/guides/issues.md` | copied verbatim |
+| `.ailura/standards/contract.toml` | copied verbatim or reconciled |
+| `.ailura/standards/guides/issues.md` | copied verbatim or reconciled |
 | `.github/ISSUE_TEMPLATE/` | copied verbatim, recursively |
 | `.github/PULL_REQUEST_TEMPLATE/` | copied verbatim, recursively |
-| `.ailura/standards/labels.yml` | copied verbatim, as a manifest only |
-| `.github/workflows/policy.yml` | installed and patched with the record's status-comment answers; only when `policy.enabled` |
-| `.ailura/agents/organization-conventions.md` | copied when absent, and only when `conventions.organization` |
+| `.ailura/standards/labels.yml` | copied and reconciled as a manifest only |
+| `.github/workflows/policy.yml` | copied and inputs reconciled |
+| `.ailura/agents/organization-conventions.md` | copied when absent or reconciled |
 
-The CLI never installs `.github/CODEOWNERS` from the source's owners, never installs
-`ci.yml`, `release.yml`, or release configuration, and never touches remote labels,
-secrets, or settings. Those are yours.
+Manual adoption never installs `.github/CODEOWNERS` from the source's owners, never
+installs the internal validators, never generates an actual `manifest.lock`, and never
+touches remote labels, secrets, or settings. Those are yours.
 
-Read the templates at the pinned revision instead of inventing a file:
+Read the templates from the pinned revision instead of inventing a file:
 
 ```sh
-ailura standards show templates/AGENTS.md --rev <version>
-ailura standards show templates/.github/workflows/ci.yml --rev <version>
-ailura standards show templates/.github/workflows/release.yml --rev <version>
-ailura standards show .ailura/standards/overrides.example.toml --rev <version>
+git show <pinned-revision>:templates/AGENTS.md
+git show <pinned-revision>:templates/.github/workflows/ci.yml
+git show <pinned-revision>:templates/.github/workflows/release.yml
+git show <pinned-revision>:.ailura/standards/overrides.example.toml
 ```
 
 ## 3. Complete the adoption
@@ -106,25 +93,26 @@ standard's contract validator.
 
 ### 3.4 Release
 
-Read `release.tool`.
+Read the manifest's release capability if present; otherwise ask the maintainer.
 
-- `none`: install no release workflow, no release labels, no Release Please files, and no
+- Disabled: install no release workflow, no release labels, no Release Please files, and no
   release secrets. Nothing further here.
-- `release-please`: install `.github/workflows/release.yml` and configure
-  `release-please-config.json` and `.release-please-manifest.json` for this repository's
-  real package type and version. Do not assume the standard repository's `simple` type
-  applies. Decide and reconcile which release labels this repository uses; do not import
-  another repository's release labels blindly. Scope the release-PR exemption to release
-  branches, never to every bot-authored pull request. The target configures its own
-  credentials; record the token name separately from the policy comment token.
+- Grouped or independent Release Please: install `.github/workflows/release.yml` and
+  configure `release-please-config.json` and `.release-please-manifest.json` for this
+  repository's real package type and version. Do not assume the standard repository's
+  `simple` type applies. Decide and reconcile which release labels this repository uses;
+  do not import another repository's release labels blindly. Scope the release-PR exemption
+  to release branches, never to every bot-authored pull request. The target configures its
+  own credentials; record the token name separately from the policy comment token.
 
-If the maintainer has not chosen a release tool, ask once before installing anything.
+If the maintainer has not chosen a release approach, ask once before installing anything.
 
 ### 3.5 Deployment
 
-`deploy.enabled` records a decision, not a workflow. If it is true, there is no template:
-ask for the provider, environment, approvals, and rollback, then build the workflow. If it
-is false, create no workflow, environment, or credential.
+Read the manifest's deploy capability if present; otherwise ask the maintainer. A deploy
+decision is not a workflow. If deploy is enabled, there is no template: ask for the
+provider, environment, approvals, and rollback, then build the workflow. If it is disabled,
+create no workflow, environment, or credential.
 
 ### 3.6 Labels on the remote
 

@@ -6,8 +6,9 @@ point; the shared rulebook is
 
 ## Repository
 
-This repository is the source of the GitHub issue and pull-request standards shared
-across `ailuracollective`. There is no application code, build, or test suite.
+This repository is the source of the GitHub issue and pull request standards shared
+across `ailuracollective`. There is no application code or build; validation and unit
+tests are source-only Python.
 
 It owns the shared standard — the `.github/` artifacts listed in the organisation
 conventions — and its own infrastructure: `ci.yml`, `release.yml`, the release files,
@@ -21,7 +22,7 @@ release-please).
 
 Read [docs/install-standards.md](docs/install-standards.md) before changing a target.
 Follow the target's own agent instructions, preserve approved local customizations, and
-do not copy the internal contract validator.
+do not copy the internal contract or adoption validators.
 
 ## Invariants
 
@@ -34,6 +35,13 @@ the templates against it; if they disagree, the template is wrong.
 ```text
 CONTRACT.yml → issue/PR templates → policy/validation → GitHub workflow
 ```
+
+### Adoption file contracts
+
+[docs/adoption-manifest.md](docs/adoption-manifest.md) is the source of the manifest and
+minimal lock schemas; valid examples live under `examples/adoption/`. Automatic adoption
+and lock generation are future work. The adoption validator and its fixtures are internal
+source-only checks and are not installed in adopters.
 
 ### Enforcement lives in the installed workflow
 
@@ -94,7 +102,9 @@ The organisation's workflow rules are in the conventions; every job here sets
 ```sh
 uv run yamlfix -i '*.yml' -e '.cache/**' -e '.ailura/standards/overrides.example.toml' .
 uv run mdlint check --fix --select MD060 . .github
-taplo fmt .ailura/**/*.toml
+uv run python scripts/validate_adoption.py
+uv run python -m unittest discover -s tests -v
+taplo fmt
 ```
 
 A green linter is not cross-file verification. The invariants that cross files:
