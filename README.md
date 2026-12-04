@@ -1,19 +1,19 @@
 # GitHub standards
 
 The origin for how issues and pull requests are written across `ailuracollective`.
-The canonical contract is [CONTRACT.yml](.github/CONTRACT.yml); each repository
+The canonical contract is [CONTRACT.yml](.ailura/standards/contract.toml); each repository
 copies the artifacts by hand.
 
-| Artifact                         | What it decides                                       |
-| -------------------------------- | ----------------------------------------------------- |
-| `.github/CONTRACT.yml`           | the canonical issue and PR contract — source of truth |
-| `.github/ISSUE_STANDARD.md`      | how an issue is written                               |
-| `.github/ISSUE_TEMPLATE/*.yml`   | the forms in the issue chooser, plus `config.yml`     |
-| `.github/PULL_REQUEST_TEMPLATE/` | one form per title type, plus a default               |
-| `.github/labels.yml`             | the label manifest                                    |
-| `.github/CODEOWNERS`             | who reviews a change                                  |
+| Artifact                             | What it decides                                       |
+| ------------------------------------ | ----------------------------------------------------- |
+| `.ailura/standards/contract.toml`    | the canonical issue and PR contract — source of truth |
+| `.ailura/standards/guides/issues.md` | how an issue is written                               |
+| `.github/ISSUE_TEMPLATE/*.yml`       | the forms in the issue chooser, plus `config.yml`     |
+| `.github/PULL_REQUEST_TEMPLATE/`     | one form per title type, plus a default               |
+| `.ailura/standards/labels.yml`       | the label manifest                                    |
+| `.github/CODEOWNERS`                 | who reviews a change                                  |
 
-`.github/standards.local.example.yml` is the optional shape of a customization record
+`.ailura/standards/overrides.example.toml` is the optional shape of a customization record
 (see [below](#if-the-repository-deviates-from-the-standard)). [`AGENTS.md`](AGENTS.md)
 holds the repository invariants and the commands to check a change. Why the standard is
 shaped this way: [docs/background.md](docs/background.md).
@@ -48,7 +48,7 @@ is a common option for GitHub releases, not a requirement.
 ## If the repository deviates from the standard
 
 A repository that changes nothing is done. To deviate, copy
-`.github/standards.local.example.yml` to `.github/standards.local.yml` and declare what
+`.ailura/standards/overrides.example.toml` to `.ailura/standards/overrides.toml` and declare what
 changed and why. It declares; it does not configure — nothing reads it, including the
 gate. See docs/customization.md for the levels and what each costs.
 
@@ -69,7 +69,7 @@ into the adopting repositories you know of.
 
 ## Drift prevention
 
-[CONTRACT.yml](.github/CONTRACT.yml) is the source of truth. Here, CI checks that
+[CONTRACT.yml](.ailura/standards/contract.toml) is the source of truth. Here, CI checks that
 templates match it:
 
 ```sh

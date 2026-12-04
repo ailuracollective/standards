@@ -50,3 +50,6 @@ exclude = [
 line_length = 120
 tables = false
 code_blocks = false
+
+[tool.taplo]
+include = [".ailura/**/*.toml"]

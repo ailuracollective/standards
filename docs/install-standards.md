@@ -10,7 +10,7 @@ This guide is for agents adopting the shared standards from
   `.github/` contents. Work on a branch and open a pull request.
 - Get permission to change the repository and, separately, to create or update labels
   and configure secrets or branch protection.
-- Read the source [contract](../.github/CONTRACT.yml), the target's `AGENTS.md`, and its
+- Read the source [contract](../.ailura/standards/contract.toml), the target's `AGENTS.md`, and its
   conventions. Inspect the target's labels, templates, workflows, `CODEOWNERS`, remote
   labels, and customization record before copying. Missing files differ from
   intentionally customized ones.
@@ -37,21 +37,28 @@ Work in the target repository. Paths below are relative to the source unless sta
 
 | Source path | Target path |
 | --- | --- |
-| `.github/CONTRACT.yml` | `.github/CONTRACT.yml` |
-| `.github/ISSUE_STANDARD.md` | `.github/ISSUE_STANDARD.md` |
+| `.ailura/standards/contract.toml` | `.ailura/standards/contract.toml` |
+| `.ailura/standards/guides/issues.md` | `.ailura/standards/guides/issues.md` |
 | `.github/ISSUE_TEMPLATE/` | `.github/ISSUE_TEMPLATE/` |
 | `.github/PULL_REQUEST_TEMPLATE/` | `.github/PULL_REQUEST_TEMPLATE/` |
-| `.github/labels.yml` | `.github/labels.yml` |
+| `.ailura/standards/labels.yml` | `.ailura/standards/labels.yml` |
 | `.github/workflows/policy.yml` | `.github/workflows/policy.yml` |
 
 These files are declarative: copying them enforces nothing. The only enforcing
 artifact is `policy.yml`, and only because it calls the `ailuracollective/actions`
 workflows.
 
-Copy the organization's [conventions](../.agents/organization-conventions.md) to
-`.agents/organization-conventions.md` if the target lacks them, reconciling an existing
-copy. The source's `.github/standards.local.example.yml` is an optional schema example,
-not configuration; record deviations in the target's `.github/standards.local.yml`
+**Migrating from an older copy.** If the target already has
+`.github/CONTRACT.yml`, `.github/ISSUE_STANDARD.md`, `.github/labels.yml`, or
+`.agents/organization-conventions.md`, compare each old artifact with its new
+destination, move approved customizations into the new path, update every
+reference to the old paths in the target repository, and remove the old copies
+in the same pull request. Record the reason for any old copy that is retained.
+
+Copy the organization's [conventions](../.ailura/agents/organization-conventions.md) to
+`.ailura/agents/organization-conventions.md` if the target lacks them, reconciling an existing
+copy. The source's `.ailura/standards/overrides.example.toml` is an optional schema example,
+not configuration; record deviations in the target's `.ailura/standards/overrides.toml`
 ([customization](customization.md)). Preserve approved deviations and ask a maintainer
 about unresolved conflicts. Do not overwrite files or remove remote labels by default.
 
@@ -100,7 +107,7 @@ The target's remote labels, manifest, policy inputs, and live issue labels must 
      --jq '[.[][] | .name] | sort | .[]'
    ```
 
-2. Compare every remote label against `.github/labels.yml`, including every canonical
+2. Compare every remote label against `.ailura/standards/labels.yml`, including every canonical
    `complexity:*` label, not only those named by forms or workflows. Reconcile the
    manifest shape and its recipe before replacing it; preserve approved local
    customizations. Copying the manifest does not create labels.

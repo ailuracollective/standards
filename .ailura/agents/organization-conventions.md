@@ -1,7 +1,7 @@
 # Organization conventions
 
 Mandatory for every repository in `ailuracollective`. Each repository keeps a
-copy at `.agents/organization-conventions.md`, and its `AGENTS.md` links here
+copy at `.ailura/agents/organization-conventions.md`, and its `AGENTS.md` links here
 instead of restating any of it.
 
 These rules are shared across repositories. A repository's language, layout, build and
@@ -13,15 +13,15 @@ with its reason. An exception nobody wrote down is not an exception.
 The shared standard originates in `ailuracollective/standards` and is copied into
 each repository's `.github/`:
 
-- `.github/CONTRACT.yml` — the canonical issue and pull-request contract.
-- `.github/ISSUE_STANDARD.md` — how an issue is written.
-- `.github/labels.yml` — the label manifest.
+- `.ailura/standards/contract.toml` — the canonical issue and pull-request contract.
+- `.ailura/standards/guides/issues.md` — how an issue is written.
+- `.ailura/standards/labels.yml` — the label manifest.
 - `.github/ISSUE_TEMPLATE/` — the issue forms.
 - `.github/PULL_REQUEST_TEMPLATE/` — the pull-request forms.
 - `.github/workflows/policy.yml` — the gate, with its inputs reconciled.
 - `.github/CODEOWNERS` — who reviews what.
 
-Copy this file to `.agents/organization-conventions.md`, and `templates/AGENTS.md`
+Copy this file to `.ailura/agents/organization-conventions.md`, and `templates/AGENTS.md`
 from the origin to the repository root as `AGENTS.md`.
 
 There is no sync mechanism. Editing the origin changes nothing elsewhere, and
@@ -31,14 +31,14 @@ registry of adopters exists, so finding them is part of the change.
 
 ## Issues
 
-Issues follow `.github/ISSUE_STANDARD.md` — its types and title convention, its
+Issues follow `.ailura/standards/guides/issues.md` — its types and title convention, its
 core sections, and its writing principles — and are opened through the templates
 in `.github/ISSUE_TEMPLATE/`. The standard's `config.yml` disables blank issues.
 
 - One type per issue, matching the template's `title:` prefix.
 - Every template applies `status:needs-review` itself, so an issue is never
   briefly unlabelled.
-- Name only labels declared in `.github/labels.yml`. GitHub drops an unknown
+- Name only labels declared in `.ailura/standards/labels.yml`. GitHub drops an unknown
   label silently, without an error.
 
 ## Pull requests
@@ -65,7 +65,7 @@ in `.github/ISSUE_TEMPLATE/`. The standard's `config.yml` disables blank issues.
 
 ## Labels
 
-`.github/labels.yml` is the manifest. It is a record, not configuration: GitHub
+`.ailura/standards/labels.yml` is the manifest. It is a record, not configuration: GitHub
 does not read it, and editing it changes no remote.
 
 - Every label is `family:name`: a single `:` separates the family from the
@@ -103,7 +103,7 @@ Changes land through a pull request, not a direct push to the default branch.
 ## Customization
 
 A repository that changes nothing is an exact copy. To deviate, copy
-`.github/standards.local.example.yml` to `.github/standards.local.yml` and declare
+`.ailura/standards/overrides.example.toml` to `.ailura/standards/overrides.toml` and declare
 each change. A `reason` is required on every override, drop and structural entry;
 a level-3 deviation also records the issue that approved it. The example file's
 header is the reference for the sections.

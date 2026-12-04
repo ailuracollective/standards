@@ -1,7 +1,7 @@
 # Background
 
 Why the standard is shaped this way. The rules are in
-[.agents/organization-conventions.md](../.agents/organization-conventions.md); the file
+[.ailura/agents/organization-conventions.md](../.ailura/agents/organization-conventions.md); the file
 map and the per-artifact rules are in [architecture.md](architecture.md). Neither carries
 the reasoning: it lives here.
 

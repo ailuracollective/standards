@@ -18,6 +18,7 @@ Exit code 0 means all validations passed. Exit code 1 means at least one validat
 
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 import yaml
@@ -62,7 +63,8 @@ def load_yaml(path: Path):
 
 
 def load_contract():
-    return load_yaml(REPO_ROOT / ".github" / "CONTRACT.yml")
+    with open(REPO_ROOT / ".ailura" / "standards" / "contract.toml", "rb") as f:
+        return tomllib.load(f)
 
 
 def load_issue_templates():
@@ -86,7 +88,7 @@ def load_pr_templates():
 
 
 def load_labels():
-    labels = load_yaml(REPO_ROOT / ".github" / "labels.yml")
+    labels = load_yaml(REPO_ROOT / ".ailura" / "standards" / "labels.yml")
     return {label["name"]: label.get("description", "") for label in labels}
 
 
@@ -302,7 +304,12 @@ def validate_taxonomy(contract, templates, labels):
     # Check that all labels in taxonomy mappings exist in labels.yml
     pr_title_to_label = taxonomy.get("pr_title_to_label", {})
     for pr_type, label in pr_title_to_label.items():
-        if label is not None and label not in labels:
+        if not isinstance(label, str):
+            errors.append(
+                f"Taxonomy: label for PR type '{pr_type}' must be a string or \"\", got {label!r}"
+            )
+            continue
+        if label and label not in labels:
             errors.append(
                 f"Taxonomy: label '{label}' for PR type '{pr_type}' not found in labels.yml"
             )
@@ -328,7 +335,12 @@ def validate_taxonomy(contract, templates, labels):
 
     # Check that issue_to_pr_title values are valid PR types or None
     for issue_type, pr_type in issue_to_pr_title.items():
-        if pr_type is not None and pr_type not in pr_types_in_contract:
+        if not isinstance(pr_type, str):
+            errors.append(
+                f"Taxonomy: issue_to_pr_title['{issue_type}'] must be a string or \"\", got {pr_type!r}"
+            )
+            continue
+        if pr_type and pr_type not in pr_types_in_contract:
             errors.append(
                 f"Taxonomy: issue_to_pr_title['{issue_type}'] = '{pr_type}' "
                 f"is not a valid PR type"

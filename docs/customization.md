@@ -17,8 +17,8 @@ these cases look identical:
 
 ## The answer: an opt-in delta file
 
-`.github/standards.local.yml`, whose schema ships as
-`.github/standards.local.example.yml`. It records what a repository
+`.ailura/standards/overrides.toml`, whose schema ships as
+`.ailura/standards/overrides.example.toml`. It records what a repository
 changed and why.
 
 **It declares; it does not configure. No workflow reads it, including

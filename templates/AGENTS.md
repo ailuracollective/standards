@@ -16,7 +16,7 @@ TODO: one line saying what this repository is and who reads this file.
 **Mandatory; read before anything else.**
 
 The conventions live in
-[.agents/organization-conventions.md](.agents/organization-conventions.md), not here. Do
+[.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md), not here. Do
 not paste or restate them: if a rule is not in that file, it is not an organisation rule.
 If the file is missing, search the repository and record the path in § Additional
 references; if it is nowhere, stop and say so. Standards apply unless this repository
@@ -28,15 +28,15 @@ documents an exception in § Repository-specific conventions with its reason.
 
 Link these; do not restate them:
 
-- [.agents/organization-conventions.md](.agents/organization-conventions.md) — mandatory.
+- [.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md) — mandatory.
 - [.github/workflows/policy.yml](.github/workflows/policy.yml) — the gate; complete.
 - [.github/workflows/ci.yml](.github/workflows/ci.yml) — skeleton; no checks yet.
 - [.github/workflows/release.yml](.github/workflows/release.yml) — skeleton; placeholder.
-- [.github/CONTRACT.yml](.github/CONTRACT.yml) — the canonical issue and PR contract.
-- [.github/ISSUE_STANDARD.md](.github/ISSUE_STANDARD.md),
+- [.ailura/standards/contract.toml](.ailura/standards/contract.toml) — the canonical issue and PR contract.
+- [.ailura/standards/guides/issues.md](.ailura/standards/guides/issues.md),
   [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/),
   [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/),
-  [.github/labels.yml](.github/labels.yml),
+  [.ailura/standards/labels.yml](.ailura/standards/labels.yml),
   [.github/CODEOWNERS](.github/CODEOWNERS) — the standard artifacts.
 
 No language or toolchain is fixed; the stack that fills `ci.yml` and `release.yml` is
