@@ -1,0 +1,24 @@
+schema-version = 1
+modules = ["github-policy"]
+
+[source]
+channel = "release"
+version = "=1.0.0"
+
+[project]
+type = "workspace"
+
+[[project.roots]]
+path = "."
+language = "python"
+structure = "workspace"
+members = ["packages/*"]
+
+[release]
+mode = "independent"
+
+[publish]
+enabled = true
+
+[deploy]
+enabled = false

@@ -1,0 +1,38 @@
+schema-version = 1
+modules = ["github-policy"]
+
+[source]
+channel = "rolling"
+
+[project]
+type = "mixed"
+
+[[project.roots]]
+path = "web"
+language = "node"
+structure = "workspace"
+members = ["packages/*"]
+
+[[project.roots]]
+path = "services/api"
+language = "python"
+structure = "single"
+
+[[project.roots]]
+path = "services/worker"
+language = "rust"
+structure = "single"
+
+[[project.roots]]
+path = "tools/cli"
+language = "rust"
+structure = "single"
+
+[release]
+mode = "independent"
+
+[publish]
+enabled = true
+
+[deploy]
+enabled = true
