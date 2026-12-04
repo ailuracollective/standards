@@ -15,8 +15,6 @@
 # The canonical contract; CI checks templates against it.
 .ailura/standards/contract.toml  @SiddharthaGF
 
-# Mirrored by hand into each adopting repository's manifest and `policy.yml`.
-
 # A renamed field id breaks links; an unknown label is dropped silently.
 .github/ISSUE_TEMPLATE/*          @SiddharthaGF
 
