@@ -42,7 +42,7 @@ S14. Non-goals, quoted verbatim:
 T1 | S1-S2, S7-S9 | parent | done | Defined manifest schema v1 and valid Rust, Node.js, Python, workspace, mixed-language, release, publish and deploy examples; commit 495dcf7.
 T2 | S3-S4, S6-S7, S10-S11 | parent | done | Defined the minimal lock schema, deterministic representation, artifact responsibilities and lock lifecycle with valid release and rolling examples; commit 2140198.
 T3 | S5, S12 | parent | done | Added source-only validation, representative invalid fixtures and CI/formatting integration; commits 4e64be1, 181152d and 293d45f; independent verifier passed after one bounded correction.
-T4 | S4, S6, S11, S13 | parent | done | Reconciled architecture, customization, installation, handoff, README and AGENTS guidance with the new paths and future-CLI status; fixed independent-verifier S13 blockers; commit pending.
+T4 | S4, S6, S11, S13 | parent | done | Reconciled architecture, customization, installation, handoff, README and AGENTS guidance with the new paths and future-CLI status; fixed independent-verifier S13 blockers; commits e5def20, e9d48df.
 
 ## Log
 
