@@ -9,11 +9,13 @@ description: Deliver a GitHub issue through a pull request. Use before accepting
 
 Read only enough of the destination's trusted policy and issue metadata to
 identify the configured approval label and compare it with the current labels.
-If the issue is closed, is still in review, lacks approval, has contradictory
-statuses, or cannot be read, stop before opening references, inspecting code,
-planning, implementing, or opening a branch or PR. Report the issue and the
-missing or contradictory status. Do not apply a maintainer label on your own.
-Recheck if the task resumes after a pause or before publishing.
+If the trusted policy cannot be read or does not unambiguously identify the
+approval label, stop and report the missing configuration; never guess a label.
+Also stop if the issue is closed, is still in review, lacks approval, has
+contradictory statuses, or cannot be read. Report the blocker to a maintainer
+before opening references, inspecting code, planning, implementing, or opening a
+branch or PR. Do not apply a maintainer label on your own. Recheck if the task
+resumes after a pause or before publishing.
 
 ## Materialize the task and prepare a draft
 
@@ -32,10 +34,16 @@ Recheck if the task resumes after a pause or before publishing.
 
 ## Keep ownership until the current checks are resolved
 
-When authorized, mark the draft ready after metadata is verified. Use GitHub's
-current head SHA and the repository's required checks. Fix metadata failures in
-the PR, and fix code or test failures in scope. After another push, observe
-results on the new SHA. A success on a previous head, a missing or pending
-check, an inaccessible required set, or a skip without an explicit policy
-exception is not a pass. Report the PR, the exact checked revision and any
+When authorized, mark the draft ready only after verifying remote metadata,
+passing the preflight if one is provided, and passing applicable checks that
+run in draft. Do not wait in draft for checks that only run after the
+transition. Marking a PR ready starts review; it does not complete delivery.
+
+On GitHub's current head SHA, verify all checks that apply under the target
+policy and workflows, including policy jobs that branch protection does not
+require. Fix metadata failures in the PR and code or test failures in scope.
+After another push, verify the new SHA. Do not report completion with a failed,
+missing, pending, or inaccessible applicable check, an undetermined set of
+applicable checks, or a skip without an explicit policy exception. A pass on an
+older head does not count. Report the PR, the exact checked revision, and any
 blocker. Do not merge without explicit authorization.

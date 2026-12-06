@@ -14,4 +14,5 @@ Measure first-pass policy success and manual corrections per delivered PR.
 Track maintainer approval, access, infrastructure, and ordinary code or test
 failures separately. A blocked issue must not be counted as a successful
 implementation. Roll back the copy if the skill blurs ownership of approval or
-encourages agents to advance a PR with incomplete checks.
+encourages agents to report completion with incomplete applicable checks.
+Checks that only run out of draft must still pass before delivery is complete.
