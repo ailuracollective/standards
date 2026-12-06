@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/ailuracollective/standards/compare/v1.0.0...v1.1.0) (2026-12-06)
+
+
+### Features
+
+* define standards adoption manifest and minimal lockfile ([#45](https://github.com/ailuracollective/standards/issues/45)) ([58c7f4b](https://github.com/ailuracollective/standards/commit/58c7f4bf8ed4aaac74ccae0611fa871a33120019))
+
 ## [1.0.0](https://github.com/ailuracollective/standards/releases/tag/v1.0.0) (2026-12-03)
 
 
