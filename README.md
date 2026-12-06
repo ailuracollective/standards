@@ -32,6 +32,7 @@ Copying is not enforcement: the files are declarative, and only the installed wo
 checks anything. [docs/background.md](docs/background.md) explains why.
 
 ## Adopting it
+
 Agent workflows can opt into the [PR delivery skill](docs/pr-delivery-skill.md).
 
 Adoption is currently manual and the manifest/lock contracts are defined for future CLI
