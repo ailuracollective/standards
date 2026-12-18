@@ -13,7 +13,7 @@ Changes land through a pull request, not a direct push to the default branch.
   never use `breaking-change` as a branch type, use the type of the underlying change.
 - Title: Conventional Commits, `<type>: <summary>`. The allowed types are the
   template filenames in `.github/PULL_REQUEST_TEMPLATE/`, minus the default form.
-- Link the issue this closes; it must carry `status:ready`.
+- Reference the issue with `Closes #N` or `Refs #N`; it must carry `status:ready`.
 
 ## 2. Resolve the template from the title
 
@@ -22,15 +22,15 @@ The body template comes from the title type, not from the label:
 `PULL_REQUEST_TEMPLATE.md` as the fallback.
 
 Keep every `##` heading of that template in the body. The common headings are
-`## Linked issue`, `## Summary`, `## Changes` and `## Verification`;
+`## Summary`, `## Changes` and `## Verification`;
 `## Risk / compatibility` and `## Migration` appear only when the template carries
 them. A heading the template carries is required even when the contract marks the
 section optional.
 
 ## 3. Fill the body
 
-- `## Linked issue`: `Closes #N`.
-- `## Summary`: what changed and why.
+- `## Summary`: what changed and why. Reference the issue with `Closes #N` or
+  `Refs #N`; there is no separate linked-issue heading.
 - `## Changes`: the relevant implementation changes.
 - `## Verification`: evidence that the acceptance criteria hold. Name only checks
   CI does not already run, and never a command the repository cannot run.

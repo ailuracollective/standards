@@ -219,12 +219,14 @@ same thing everywhere.
 
 - **Structure is universal; commands are not.** `## Verification` asks for evidence;
   name only checks CI does not already run. Each adopter replaces it when wiring CI.
-- **The required common headings appear in every file**: `## Linked issue`,
-  `## Summary`, `## Changes`, `## Verification`. `## Risk / compatibility` and
-  `## Migration` are optional and appear only where they apply. Any heading present in
-  more than one file is identical across them. A heading a template carries is required
-  in the body even when contract.toml marks the section optional; leaving it out of the
-  template is what makes it optional.
+- **The required common headings appear in every file**: `## Summary`, `## Changes`,
+  `## Verification`. `## Risk / compatibility` and `## Migration` are optional and
+  appear only where they apply. Any heading present in more than one file is identical
+  across them. A heading a template carries is required in the body even when
+  contract.toml marks the section optional; leaving it out of the template is what makes
+  it optional.
+- **The issue reference has no heading.** The summary asks for `Closes #N` or
+  `Refs #N`; only a closing keyword closes the issue.
 - **Each pull request carries exactly one `type:*` label**, decided by the title type:
   `feat`, `fix` and `docs` have their own; the rest map to `type:task`;
   `breaking-change` maps to none. The mapping lives in contract.toml

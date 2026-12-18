@@ -1,14 +1,8 @@
 # Style
 
-## Linked issue
-
-<!-- The issue must carry `status:ready`. Use a closing keyword on its own line; `Refs #N` does not close it. -->
-
-Closes #
-
 ## Summary
 
-<!-- What changed and why, in concise terms. -->
+<!-- What changed and why, in concise terms. Reference the issue with `Closes #N` or `Refs #N`. -->
 
 ## Changes
 

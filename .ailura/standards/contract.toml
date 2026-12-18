@@ -161,12 +161,6 @@ types = [
 ]
 
 [[pr.common]]
-id = "linked-issue"
-label = "Linked issue"
-description = "A direct reference to the governing issue."
-required = true
-
-[[pr.common]]
 id = "summary"
 label = "Summary"
 description = "What changed and why, in concise terms."
