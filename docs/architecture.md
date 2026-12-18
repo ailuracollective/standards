@@ -32,8 +32,7 @@ internal to the standards source, and pull-request validation runs in the instal
 `ailuracollective/actions` workflow, not from a copy in the target.
 
 Agent skills are opt-in: copy `.agents/skills/<name>/SKILL.md` by hand when the
-destination's agent supports project-local skills
-([docs/writing-skills.md](writing-skills.md)). Labels are different:
+destination's agent supports project-local skills. Labels are different:
 `.ailura/standards/labels.yml` stays here and the labels workflow reads it by URL; an
 adopting repository keeps only its optional `.github/labels.yml` overrides.
 

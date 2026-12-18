@@ -12,7 +12,6 @@ from here.
 - [docs/customization.md](docs/customization.md) — label additions and deviation levels.
 - [docs/enforcement.md](docs/enforcement.md) — whether a rule is actually enforced.
 - [docs/background.md](docs/background.md) — why the standard is shaped this way.
-- [docs/writing-skills.md](docs/writing-skills.md) — opt-in issue and PR writing skills.
 - [docs/releases.md](docs/releases.md) — releases and the tokens they use.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to change the standard.
 - [AGENTS.md](AGENTS.md) — repository invariants and the commands to check a change.
