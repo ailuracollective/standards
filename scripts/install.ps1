@@ -4,9 +4,12 @@
 Install the shared ailuracollective standard into a repository without GitHub Actions.
 
 .DESCRIPTION
-The copy itself is scripts/adopt.py, the same one the sync workflow calls; this wrapper
+The copy itself is the cli.adoption CLI, the same one the sync workflow calls; this wrapper
 only resolves the standards source and the Python interpreter. Without a local checkout
 it downloads the standards archive at -Ref.
+
+Uses uv when available; otherwise it installs pydantic and cyclopts with pip
+if the chosen Python lacks them.
 
 .PARAMETER Target
 Repository to copy into. Defaults to the current directory.
@@ -54,6 +57,8 @@ param(
 $ErrorActionPreference = "Stop"
 $Repository = "ailuracollective/standards"
 $Temp = $null
+$Deps = $null
+$previousPythonPath = $env:PYTHONPATH
 
 function Get-PythonCandidate {
   $candidates = @()
@@ -99,7 +104,9 @@ if ($adoptArgs.Count -eq 0) { $adoptArgs += "--write" }
 $code = 0
 try {
   if (-not $Source) {
-    $localAdopt = if ($PSScriptRoot) { Join-Path $PSScriptRoot "adopt.py" } else { "" }
+    $localAdopt = if ($PSScriptRoot) {
+      Join-Path (Split-Path $PSScriptRoot -Parent) "cli/adoption/cli.py"
+    } else { "" }
     $localManifest = if ($PSScriptRoot) {
       Join-Path (Split-Path $PSScriptRoot -Parent) ".ailura/standards/adoption.toml"
     } else { "" }
@@ -121,15 +128,47 @@ try {
     }
   }
 
-  $adoptScript = Join-Path $Source "scripts/adopt.py"
-  if (-not (Test-Path $adoptScript)) {
-    throw "$Source is not a standards checkout (scripts/adopt.py missing)"
+  $adoptModule = Join-Path $Source "cli/adoption/cli.py"
+  if (-not (Test-Path $adoptModule)) {
+    throw "$Source is not a standards checkout (cli/adoption/cli.py missing)"
   }
 
-  $python = Get-PythonCandidate
-  Invoke-Adopt -Python $python -Arguments (@($adoptScript, $Target) + $adoptArgs)
+  # The package lives at the standards checkout root; run it as a module.
+  $env:PYTHONPATH = $Source
+  if (Get-Command uv -ErrorAction SilentlyContinue) {
+    # --no-project keeps the checkout's own .venv untouched; the versions match
+    # the `scripts` group in pyproject.toml.
+    & uv run --no-project --with "pydantic==2.13.5" --with "cyclopts==5.8.0" `
+      python -m cli.adoption.cli $Target @adoptArgs
+  } else {
+    $python = Get-PythonCandidate
+    $probe = @($python.Args) + @("-c", "import pydantic, cyclopts")
+    & $python.Exe @probe 2>$null
+    if ($LASTEXITCODE -ne 0) {
+      $Deps = Join-Path ([System.IO.Path]::GetTempPath()) (
+        "adopt-deps-" + [guid]::NewGuid().ToString("N")
+      )
+      Write-Host "Installing pydantic and cyclopts..."
+      $pipArgs = @($python.Args) + @(
+        "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
+        "--target", $Deps, "pydantic==2.13.5", "cyclopts==5.8.0"
+      )
+      & $python.Exe @pipArgs
+      if ($LASTEXITCODE -ne 0) {
+        throw "Could not install pydantic and cyclopts; install them yourself or install uv."
+      }
+      $env:PYTHONPATH = "$Deps$([System.IO.Path]::PathSeparator)$Source"
+    }
+    Invoke-Adopt -Python $python -Arguments (@("-m", "cli.adoption.cli", $Target) + $adoptArgs)
+  }
   $code = $LASTEXITCODE
 } finally {
+  if ($null -eq $previousPythonPath) {
+    Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+  } else {
+    $env:PYTHONPATH = $previousPythonPath
+  }
+  if ($Deps) { Remove-Item -Path $Deps -Recurse -Force -ErrorAction SilentlyContinue }
   if ($Temp) { Remove-Item -Path $Temp -Recurse -Force -ErrorAction SilentlyContinue }
 }
 exit $code

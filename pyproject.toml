@@ -9,29 +9,59 @@ dependencies = []
 lint = [
   "actionlint-py==1.7.12.25",
   "check-jsonschema==0.38.2",
-  "pyflakes==4.0.2",
+  "pylint==4.2.0",
   "pyyaml==6.0.3",
   "rumdl==0.4.2",
   "shellcheck-py==0.11.0.1",
   "yamllint==1.38.0",
 ]
 
-format = ["yamlfix==1.19.1"]
+format = [
+  "black==26.12.0",
+  "yamlfix==1.19.1",
+]
 
-# Git hooks and commit tooling; installed by default so `uv sync` keeps the hook binary.
 hooks = [
   "commitizen==4.20.1",
   "lefthook==2.3.3",
 ]
 
-# Commit messages only: `cz check` runs from the commit-msg hook. Releases stay
-# with release-please, so no version or changelog settings here.
+test = ["pytest==9.2.0"]
+
+# Script tooling; installed by default so `uv run` and CI have it.
+scripts = [
+  "cyclopts==5.8.0",
+  "pydantic==2.13.5",
+]
+
+[tool.black]
+# Same ceiling as the YAML and Markdown tooling.
+line-length = 120
+
+[tool.pylint.main]
+# Single files (as hooks pass them) need the repository root on sys.path to
+# import the `cli` package.
+init-hook = "import sys; sys.path.insert(0, '.')"
+
+[tool.pylint."messages control"]
+# Black owns formatting and the design limits are advisory here: keep the
+# errors and warnings, which is what pyflakes covered and more.
+disable = ["C", "R"]
+
+[tool.pylint.format]
+max-line-length = 120
+
 [tool.commitizen]
 name = "cz_conventional_commits"
 
 [tool.uv]
 package = false
-default-groups = ["lint", "format", "hooks"]
+default-groups = ["lint", "format", "hooks", "test", "scripts"]
+
+[tool.pytest.ini_options]
+# Tests import the `cli` package from the repository root.
+pythonpath = ["."]
+testpaths = ["cli/tests"]
 
 [tool.yamlfix]
 preserve_quotes = true

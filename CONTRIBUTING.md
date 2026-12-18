@@ -36,7 +36,7 @@ If you edit a pull request template, say which ones in the pull request. If you 
 issue or PR template, the contract, or the label file, run the drift check:
 
 ```sh
-uv run python scripts/validate_contract.py
+uv run python -m cli.contract.cli
 ```
 
 Confirm `CODEOWNERS` still resolves: GitHub skips unparseable lines and owners without
@@ -71,7 +71,7 @@ gh api /repos/ailuracollective/REPO/labels?per_page=100
 
 When a shared artifact is added, renamed or moved, update
 `.ailura/standards/adoption.toml` in the same change: it is the record of what adopters
-must copy. `uv run python scripts/adopt.py --check-source` verifies it against the tree.
+must copy. `uv run python -m cli.adoption.cli --check-source` verifies it against the tree.
 
 An adopter reaches a change only through its `STANDARDS_REF`: `latest-release` picks up
 a new release, a pinned tag or SHA stays until it is bumped, and a branch moves.

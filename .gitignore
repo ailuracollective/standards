@@ -3,3 +3,4 @@ __pycache__/
 .rumdl_cache/
 .venv/
 *.egg-info/
+.pytest_cache/

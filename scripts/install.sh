@@ -2,9 +2,13 @@
 # Install the shared ailuracollective standard into a repository without
 # GitHub Actions.
 #
-# The copy itself is scripts/adopt.py, the same one the sync workflow calls.
+# The copy itself is the cli.adoption CLI, the same one the sync workflow calls.
 # This wrapper only resolves the standards source and the Python interpreter,
 # so the manifest stays the single source of truth.
+#
+# Uses uv when available: it runs the CLI in a cached ephemeral environment
+# with pydantic and cyclopts. Otherwise it installs them into a temporary
+# directory with pip when the chosen Python lacks them.
 #
 # Works on any POSIX shell, including Git Bash, WSL and MSYS2 on Windows.
 
@@ -15,6 +19,7 @@ REF=main
 SOURCE=
 TARGET=.
 TMP=
+DEPS=
 
 usage() {
   cat <<'EOF'
@@ -22,11 +27,14 @@ usage: install.sh [TARGET] [--ref REF | --source DIR] [--] [ADOPT OPTIONS]
 
 Copy the shared ailuracollective standard into TARGET (default: .).
 
+Uses uv when available; otherwise installs pydantic and cyclopts with pip
+if they are missing.
+
   --ref REF      standards revision to download (default: main)
   --source DIR   use a local standards checkout instead of downloading
   -h, --help     show this help
 
-ADOPT OPTIONS are passed to scripts/adopt.py; with none, --write is used.
+ADOPT OPTIONS are passed to the adoption CLI; with none, --write is used.
 Common ones: --check, --write, --opt-in NAME, --apply-reconciled, --diff.
 EOF
 }
@@ -35,6 +43,7 @@ EOF
 # shellcheck disable=SC2329
 cleanup() {
   [ -z "$TMP" ] || rm -rf "$TMP"
+  [ -z "$DEPS" ] || rm -rf "$DEPS"
 }
 trap cleanup EXIT HUP INT TERM
 
@@ -87,7 +96,7 @@ if [ -z "$SOURCE" ]; then
   # CDPATH= keeps a user CDPATH from polluting the command substitution.
   # shellcheck disable=SC1007
   script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-  if [ -f "$script_dir/adopt.py" ] && [ -f "$script_dir/../.ailura/standards/adoption.toml" ]; then
+  if [ -f "$script_dir/../cli/adoption/cli.py" ] && [ -f "$script_dir/../.ailura/standards/adoption.toml" ]; then
     # shellcheck disable=SC1007
     SOURCE=$(CDPATH= cd -- "$script_dir/.." && pwd)
   else
@@ -103,8 +112,8 @@ if [ -z "$SOURCE" ]; then
   fi
 fi
 
-if [ ! -f "$SOURCE/scripts/adopt.py" ]; then
-  echo "error: $SOURCE is not a standards checkout (scripts/adopt.py missing)" >&2
+if [ ! -f "$SOURCE/cli/adoption/cli.py" ]; then
+  echo "error: $SOURCE is not a standards checkout (cli/adoption/cli.py missing)" >&2
   exit 1
 fi
 
@@ -124,5 +133,25 @@ if [ -z "$PYTHON" ]; then
 fi
 
 status=0
-"$PYTHON" "$SOURCE/scripts/adopt.py" "$TARGET" "$@" || status=$?
+if command -v uv >/dev/null 2>&1; then
+  # --no-project keeps the checkout's own .venv untouched; the versions match
+  # the `scripts` group in pyproject.toml.
+  PYTHONPATH="$SOURCE${PYTHONPATH:+:$PYTHONPATH}" \
+    uv run --no-project --with 'pydantic==2.13.5' --with 'cyclopts==5.8.0' \
+    python -m cli.adoption.cli "$TARGET" "$@" || status=$?
+else
+  # The package lives at the standards checkout root; run it as a module.
+  if ! "$PYTHON" -c 'import pydantic, cyclopts' >/dev/null 2>&1; then
+    DEPS=$(mktemp -d)
+    echo "Installing pydantic and cyclopts into $DEPS..."
+    if ! "$PYTHON" -m pip install --quiet --disable-pip-version-check \
+      --target "$DEPS" 'pydantic==2.13.5' 'cyclopts==5.8.0'; then
+      echo "error: could not install pydantic and cyclopts with $PYTHON" >&2
+      echo "       install them yourself or install uv and rerun" >&2
+      exit 1
+    fi
+  fi
+  PYTHONPATH="${DEPS:+$DEPS:}$SOURCE${PYTHONPATH:+:$PYTHONPATH}" \
+    "$PYTHON" -m cli.adoption.cli "$TARGET" "$@" || status=$?
+fi
 exit "$status"

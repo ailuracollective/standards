@@ -19,7 +19,7 @@ from here.
 
 ## What this repository does not do
 
-- It does not push the standard files: `scripts/adopt.py` copies them from a checkout,
+- It does not push the standard files: the adoption CLI copies them from a checkout,
   or an optional sync workflow in the adopter opens a pull request with the copy.
   Copies drift by default; labels are the exception, read from here by URL.
 - It does not track adopters; a list would go stale.
@@ -28,8 +28,10 @@ from here.
 
 ## Adopting it
 
-Adoption is manual: run `scripts/adopt.py` from a checkout against the target
-repository. Copy rules are in docs/architecture.md.
+Adoption is manual: run `uv run python -m cli.adoption.cli` from a checkout against the target
+repository. Copy rules are in docs/architecture.md. `install.sh` uses `uv` when
+available, and otherwise installs `pydantic` and `cyclopts` with `pip` if the
+interpreter lacks them.
 
 ## License
 
