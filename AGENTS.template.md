@@ -13,6 +13,9 @@ TODO: one line saying what this repository is and who reads this file.
 
 - Every repository has an `AGENTS.md` at its root. Read the nearest one above the file
   you are editing; the deeper file wins for the paths it covers.
+- When unsure how to write something, consult the guidance in
+  <https://github.com/ailuracollective/standards/tree/main/todo>; it is advice, never
+  contract.
 - Open every pull request as a draft.
 - Record repository-specific rules, and every departure from the organization
   standards, in this file with a reason.

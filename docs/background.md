@@ -74,6 +74,17 @@ template.
 Each check owns its own failure. When the title type is not allowed, the body check
 reports `skip` and names the title check as the owner, so a red result points at one rule.
 
+## Why guidance is not part of the standard
+
+The standard is what a repository copies and what a gate can check. Guidance is advice:
+how to word a README, when to split a file, how to keep context small. It changes faster
+than the contract and is never enforceable, so copying it into every adopter would add
+text that no check holds them to and that drifts silently.
+
+Keeping it in the origin, under `todo/` and referenced from the templates and docs, gives
+every project one current copy. The cost is the same as the labels: a reader needs the
+URL, and an offline copy goes stale.
+
 ## Why the action is pinned to a tag
 
 Adopting workflows call `ailuracollective/actions/pull-request@v2`, which resolves the tag,

@@ -14,6 +14,8 @@ from here.
 - [docs/releases.md](docs/releases.md) — releases and the tokens they use.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to change the standard.
 - [AGENTS.md](AGENTS.md) — repository invariants and the commands to check a change.
+- [todo/](todo/README.md) — non-normative guidance to consult when unsure how to write
+  something; never copied into adopting repositories.
 
 ## What this repository does not do
 

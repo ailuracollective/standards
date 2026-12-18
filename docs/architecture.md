@@ -9,23 +9,24 @@ The origin of the GitHub issue and pull request standards shared across
 `ailuracollective`. There is no application code or build; validation is source-only
 Python.
 
-| File                                         | Owns                                |
-| -------------------------------------------- | ----------------------------------- |
-| `.ailura/standards/contract.toml`            | the canonical issue and PR contract |
-| `.ailura/standards/labels.yml`               | the canonical label set             |
-| `.github/ISSUE_TEMPLATE/*.yml`               | the issue forms                     |
-| `.github/PULL_REQUEST_TEMPLATE/*.md`         | the PR forms                        |
-| `.github/CODEOWNERS`                         | who reviews a change                |
-| `.github/workflows/policy.yml`               | the gate applied to this repository |
-| `.github/workflows/ci.yml`                   | lint and format checks              |
-| `.github/workflows/release.yml`              | when a release is cut               |
-| `.github/workflows/labels.yml`               | syncing this repository's labels    |
-| `release-please-config.json`                 | the release type                    |
-| `.release-please-manifest.json`              | the current version                 |
-| `.agents/skills/*/SKILL.md`                  | opt-in agent procedures             |
-| `.coderabbit.yaml`                           | the advisory review bot             |
-| `scripts/validate_contract.py`               | contract drift detection            |
-| `.ailura/standards/overrides.example.toml`   | the reference customization shape   |
+| File                                       | Owns                                |
+| ------------------------------------------ | ----------------------------------- |
+| `.ailura/standards/contract.toml`          | the canonical issue and PR contract |
+| `.ailura/standards/labels.yml`             | the canonical label set             |
+| `.github/ISSUE_TEMPLATE/*.yml`             | the issue forms                     |
+| `.github/PULL_REQUEST_TEMPLATE/*.md`       | the PR forms                        |
+| `.github/CODEOWNERS`                       | who reviews a change                |
+| `.github/workflows/policy.yml`             | the gate applied to this repository |
+| `.github/workflows/ci.yml`                 | lint and format checks              |
+| `.github/workflows/release.yml`            | when a release is cut               |
+| `.github/workflows/labels.yml`             | syncing this repository's labels    |
+| `release-please-config.json`               | the release type                    |
+| `.release-please-manifest.json`            | the current version                 |
+| `.agents/skills/*/SKILL.md`                | opt-in agent procedures             |
+| `.coderabbit.yaml`                         | the advisory review bot             |
+| `scripts/validate_contract.py`             | contract drift detection            |
+| `.ailura/standards/overrides.example.toml` | the reference customization shape   |
+| `todo/`                                    | non-normative writing guidance      |
 
 GitHub reads the templates and CODEOWNERS; CI reads the contract and the label set;
 release-please reads the release files; agents read the skills.
@@ -41,8 +42,9 @@ destination's agent supports project-local skills. Labels are different:
 `.ailura/standards/labels.yml` stays here and the labels workflow reads it by URL; an
 adopting repository keeps only its optional `.github/labels.yml` overrides.
 
-The validator is internal and not copied; `ci.yml`, `release.yml`, the release files,
-`.coderabbit.yaml` and `.github/CODEOWNERS` serve this repository only. CODEOWNERS is
+The validator is internal and not copied; `todo/` holds non-normative guidance, also not
+copied; `ci.yml`, `release.yml`, the release files, `.coderabbit.yaml` and
+`.github/CODEOWNERS` serve this repository only. CODEOWNERS is
 optional and repository-specific. `templates/` holds the workflow skeletons `ci.yml`,
 `release.yml` and `labels.yml`; `AGENTS.template.md` is the root `AGENTS.md` skeleton.
 Copies are declarative: enforcement is the
