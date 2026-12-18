@@ -61,9 +61,10 @@ or service. The integrations below are optional to that guidance and never prere
 - **Workflows** (`policy.yml` with `ailuracollective/actions`, `labels.yml`, and the
   opt-in `standard-sync.yml`): require GitHub Actions; the policy gate expects configured
   labels and `AILURA_PR_COMPLIANCE_TOKEN` for comments, label sync reads the standard
-  labels by URL, and standard sync expects `AILURA_SYNC_TOKEN` and `STANDARDS_REF` and
-  opens a draft pull request. When absent, rules remain conventions, labels are managed
-  by hand, and updates are copied with the adoption CLI.
+  labels by URL, and standard sync needs `AILURA_SYNC_TOKEN` and opens a draft pull
+  request (`STANDARDS_REF` defaults to `latest-release`; `STANDARDS_OPT_IN` is only
+  needed to list installed optional artifacts). When absent, rules remain conventions,
+  labels are managed by hand, and updates are copied with the adoption CLI.
 
 ## Defaults
 

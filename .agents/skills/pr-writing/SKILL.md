@@ -22,22 +22,24 @@ conventions.
 
 - Branch: `<type>/<description>`, all lowercase. The type is the PR title type;
   never use `breaking-change` as a branch type, use the type of the underlying change.
-- Title: Conventional Commits, `<type>: <summary>`, 15-72 characters. The allowed
-  types are the template filenames in `.github/PULL_REQUEST_TEMPLATE/`, minus the
-  default form.
+- Title: Conventional Commits, `<type>: <summary>`, 15-72 characters. With the
+  standard templates installed, the allowed types are the template filenames in
+  `.github/PULL_REQUEST_TEMPLATE/`, minus the default form; otherwise use the
+  repository's own title conventions.
 - Reference the primary issue with `Closes #N`; with the policy gate installed it must
   carry `status:ready`. Use `Refs #N` only for additional references.
 
 ## 2. Resolve the template from the title
 
-The body template comes from the title type, not from the label:
-`.github/PULL_REQUEST_TEMPLATE/<type>.md`, with
-`PULL_REQUEST_TEMPLATE.md` as the fallback.
+With the standard templates installed, the body template comes from the title type,
+not from the label: `.github/PULL_REQUEST_TEMPLATE/<type>.md`, with
+`PULL_REQUEST_TEMPLATE.md` as the fallback. Otherwise use the repository's own pull
+request template at its actual path.
 
-Keep every `##` heading of that template in the body. The common headings are
-`## Summary` and `## Verification`; `## Risk / compatibility` appears only when the
-template carries it. A heading the template carries is required even when the section
-is optional.
+Keep every `##` heading of that template in the body. With the standard templates, the
+common headings are `## Summary` and `## Verification`; `## Risk / compatibility`
+appears only when the template carries it. A heading the template carries is required
+even when the section is optional.
 
 ## 3. Fill the body
 
