@@ -25,8 +25,8 @@ The body template comes from the title type, not from the label:
 
 Keep every `##` heading of that template in the body. The common headings are
 `## Summary` and `## Verification`; `## Risk / compatibility` appears only when the
-template carries it. A heading the template carries is required even when the contract
-marks the section optional.
+template carries it. A heading the template carries is required even when the section
+is optional.
 
 ## 3. Fill the body
 

@@ -9,9 +9,8 @@ Every issue is the task contract: why the work exists, the observable outcome, w
 included, and how completion is recognized. Describe the desired result, not the
 implementation, unless the implementation itself is a requirement.
 
-The canonical contract is internal to `ailuracollective/standards`
-(`.ailura/standards/contract.toml`). The templates in `.github/ISSUE_TEMPLATE/` are the
-local reference.
+The templates in `.github/ISSUE_TEMPLATE/` are the reference for the exact fields each
+type uses.
 
 ## 1. Choose exactly one type
 
@@ -30,7 +29,7 @@ Do not derive a type from the filename: some are historical (`bug.yml`,
 
 ## 2. Write the body
 
-Common sections, in contract order. Each one answers a different question, so do not
+Common sections, in the order below. Each one answers a different question, so do not
 repeat the same sentence across them:
 
 - **Context** (required): what is true today and why the work exists, with evidence.
@@ -90,7 +89,7 @@ evidence changes, and never leave conflicting `complexity:*` labels.
 
 ## 5. Migrating existing issues
 
-Existing issue bodies are not rewritten; only new issues use the current contract, and
+Existing issue bodies are not rewritten; only new issues use the current standard, and
 old filenames stay as aliases. When adopting complexity labels, audit existing issues,
 especially `status:ready`, and add exactly one `complexity:*`; use `unknown` when
 evidence is thin and keep only the label the evidence supports.
