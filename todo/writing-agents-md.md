@@ -35,7 +35,10 @@ are contracts and are kept verbatim.
 - Commands must run as written in this repository. A command that does not run here does
   not belong.
 - Link, do not restate: `docs/architecture.md` for the map, `docs/background.md` for the why.
+- State only what an agent cannot find by looking. If a config file, a script or `rg`
+  answers it, link that instead.
 - List cross-file invariants so one change updates every file.
+- Name the high-risk areas: where a mistake is expensive and care pays.
 
 ## Where a fact belongs
 

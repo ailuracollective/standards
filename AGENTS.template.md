@@ -34,6 +34,8 @@ TODO: one line saying what this repository is and who reads this file.
   [how to do](https://github.com/ailuracollective/standards/tree/main/todo); it is advice,
   never contract.
 - Open every pull request as a draft.
+- Run the repository's checks before pushing, not only before opening a pull request.
+- Keep scratch files, logs and generated briefs outside the repository.
 - Record repository-specific rules, and every departure from the organization
   standards, in this file with a reason.
 
@@ -64,6 +66,8 @@ TODO: the repository-specific facts an agent needs, kept short:
 
 - Scope: what this file covers, and any directory an agent must not touch.
 - Stack: language, toolchain, entry points, and what each directory holds.
+- High-risk areas: where a mistake is expensive (irreversible actions, public
+  contracts, releases) and therefore gets the most care.
 - Commands: exact install, build, run and test invocations. A command that does not run
   here does not belong in this file.
 - Documentation: where it lives, and what "documented" means here.
