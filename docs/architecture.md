@@ -165,8 +165,9 @@ declares both, plus the status names:
 check owns its failure: when the title type is not allowed, `pr-body-structure` reports
 `skip` and names `pr-title-conventional` as the owner.
 
-Workflows pin the action to a tag, so a fix reaches adopters only when the tag moves;
-[docs/enforcement.md](enforcement.md) has the command that tells whether it has.
+Workflows pin the action to a major tag, so a fix reaches adopters only when the tag
+moves; [docs/enforcement.md](enforcement.md) defines the compatibility expectations and
+the command that resolves what the tag currently points to.
 
 ## Divergences between copies
 
