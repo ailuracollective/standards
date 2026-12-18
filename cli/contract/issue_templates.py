@@ -34,6 +34,12 @@ def validate_issue_templates(contract, templates, labels):
                 f"Issue type '{type_name}': labels {sorted(template_labels)} != expected {sorted(expected_labels)}"
             )
 
+        if template.get("description") != type_contract.get("description"):
+            errors.append(
+                f"Issue type '{type_name}': template description {template.get('description')!r} "
+                f"!= expected {type_contract.get('description')!r}"
+            )
+
         if labels is not None:
             for label in template_labels:
                 if label not in labels:
@@ -90,6 +96,13 @@ def validate_issue_templates(contract, templates, labels):
                 if is_required != expected_required:
                     errors.append(
                         f"Issue type '{type_name}' field '{field_id}': required={is_required} != expected {expected_required}"
+                    )
+                actual_label = (field.get("attributes") or {}).get("label")
+                expected_label = section_contract.get("label")
+                if actual_label != expected_label:
+                    errors.append(
+                        f"Issue type '{type_name}' field '{field_id}': label {actual_label!r} "
+                        f"!= expected {expected_label!r}"
                     )
 
     unmatched = set(templates.keys()) - matched_stems

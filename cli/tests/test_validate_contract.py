@@ -6,6 +6,9 @@
 
 import pytest
 
+from cli.contract.inventory import validate_contract_inventory
+from cli.contract.issue_templates import validate_issue_templates
+from cli.contract.loading import load_contract
 from cli.contract.policy_inputs import validate_policy_inputs
 
 CONTRACT = {
@@ -96,3 +99,77 @@ def test_missing_action_step_is_reported(root):
     policy = make_policy()
     policy["jobs"]["pull-request-policy"]["steps"] = []
     assert_error(root, policy, "no ailuracollective/actions/pull-request step")
+
+
+def test_inventory_covers_the_canonical_contract():
+    assert validate_contract_inventory(load_contract()) == []
+
+
+def test_undeclared_contract_entry_is_reported():
+    contract = load_contract()
+    contract["issue"]["types"]["bug"]["new_field"] = "value"
+    errors = validate_contract_inventory(contract)
+    assert any("issue.types.bug.new_field" in error and "no declared consumer" in error for error in errors)
+
+
+def test_stale_inventory_entry_is_reported():
+    contract = load_contract()
+    del contract["issue"]["complexity"]["cardinality"]
+    errors = validate_contract_inventory(contract)
+    assert any("issue.complexity.cardinality" in error and "no such entry" in error for error in errors)
+
+
+ISSUE_CONTRACT = {
+    "issue": {
+        "common": [
+            {
+                "id": "context",
+                "label": "Context",
+                "description": "Why the work exists.",
+                "required": True,
+            }
+        ],
+        "types": {
+            "feature": {
+                "title_prefix": "feat: ",
+                "label": "type:feature",
+                "description": "Add a new capability or behavior.",
+            }
+        },
+    }
+}
+
+
+def make_issue_template(**overrides):
+    template = {
+        "title": "feat: ",
+        "description": "Add a new capability or behavior.",
+        "labels": ["type:feature", "status:needs-review"],
+        "body": [
+            {
+                "type": "textarea",
+                "id": "context",
+                "attributes": {"label": "Context"},
+                "validations": {"required": True},
+            }
+        ],
+    }
+    template.update(overrides)
+    return {"feat": template}
+
+
+def test_matching_issue_template_passes():
+    assert validate_issue_templates(ISSUE_CONTRACT, make_issue_template(), None) == []
+
+
+def test_issue_template_description_mismatch_is_reported():
+    templates = make_issue_template(description="Something else.")
+    errors = validate_issue_templates(ISSUE_CONTRACT, templates, None)
+    assert any("template description" in error for error in errors)
+
+
+def test_issue_template_field_label_mismatch_is_reported():
+    templates = make_issue_template()
+    templates["feat"]["body"][0]["attributes"]["label"] = "Why"
+    errors = validate_issue_templates(ISSUE_CONTRACT, templates, None)
+    assert any("field 'context': label 'Why' != expected 'Context'" in error for error in errors)

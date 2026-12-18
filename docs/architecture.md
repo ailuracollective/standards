@@ -118,6 +118,40 @@ hand against their pinned revision, and remote labels against the merged label s
 
 Automated releases and deployment are independent opt-in choices for the target.
 
+### Contract review criteria
+
+An entry stays in `contract.toml` only with a named consumer. The inventory in
+`cli/contract/inventory.py` is the record: every leaf path maps to what reads it,
+and `cli.contract` fails both when the contract holds a path the inventory does
+not declare and when the inventory declares a path the contract no longer holds.
+Adding a field therefore starts by naming its consumer.
+
+The kinds of consumer:
+
+- **Checked**: `cli.contract` reads it: sections, order, required flags, labels,
+  title prefixes, type descriptions, complexity policy, and taxonomy
+  completeness.
+- **Gate input**: `policy.yml` passes the same value to
+  `ailuracollective/actions`, and `cli.contract` checks the two agree
+  (`title-types`, `type-labels`, `approved-label`, and the template paths).
+- **Procedural**: no workflow reads it, but a named reader does. The taxonomy
+  mappings guide the title, branch and label a person or agent chooses;
+  `agent_contract` is agent guidance. [enforcement.md](enforcement.md) lists
+  these alongside the other procedural rules.
+- **Metadata**: descriptions that document a section for template authors and
+  reviewers. They are not rules; a template carries its own wording, and the two
+  may differ.
+
+Rules for a change:
+
+- Add the consumer and the inventory entry in the same change as the contract
+  entry; a field nobody reads is noise, not configuration.
+- A value duplicated from another file is allowed only with a cross-check:
+  complexity label descriptions against `labels.yml`, PR types against
+  `policy.yml` `title-types`, issue type labels against `type-labels`, and
+  `complexity.required_for` against `approved-label`.
+- Remove the template field, validator use and inventory entry together.
+
 ### One type, one template, one title prefix
 
 Every type in contract.toml has exactly one template, whose `title:` is the type token
