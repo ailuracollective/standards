@@ -33,7 +33,6 @@ Python.
 | `cli/tests/test_adopt.py`                  | behavior of the adoption CLI        |
 | `cli/tests/test_validate_workflows.py`     | workflow validator behavior         |
 | `.ailura/standards/overrides.example.toml` | the reference customization shape   |
-| `SECURITY.md`                              | central security engineering requirements; not copied to adopters |
 | `todo/`                                    | non-normative writing guidance      |
 
 GitHub reads the templates and CODEOWNERS; CI reads the contract and the label set;
@@ -41,10 +40,9 @@ release-please reads the release files; agents read the skills.
 
 ## Normative and supplemental references
 
-Normative, repository-owned rules live here: `SECURITY.md`,
-`AGENTS.md`/`AGENTS.template.md`, the contract and templates,
-`.ailura/standards/labels.yml`, the skills, and `docs/`. External references are
-supplemental. `todo/` is optional advice, never contract, and third-party
+Normative, repository-owned rules live here: `AGENTS.md`/`AGENTS.template.md`, the
+contract and templates, `.ailura/standards/labels.yml`, the skills, and `docs/`.
+External references are supplemental. `todo/` is optional advice, never contract, and third-party
 projects such as `ailuracollective/actions` or release-please define their own behavior.
 The Ailura-side requirement this repository relies on is stated locally, with a link for
 deeper or authoritative detail, so an external page moving or disappearing cannot remove
@@ -280,12 +278,6 @@ uv run python -m cli.adoption.cli ../my-repo --check     # drift, no writes
 uv run python -m cli.adoption.cli ../my-repo --write     # apply
 uv run python -m cli.adoption.cli ../my-repo --write --apply-reconciled
 ```
-
-`SECURITY.md` is deliberately absent from the adoption manifest. It is a central
-engineering reference for this repository, not a file that adopters are required to
-create, copy, or reconcile. An adopting repository may keep its own `SECURITY.md` for
-vulnerability disclosure or use another location for security documentation; this
-standard does not replace or constrain that local policy.
 
 The script never deletes: a file in the target the manifest does not name is left alone.
 It copies from a local checkout, so the revision is whatever that checkout is at;
