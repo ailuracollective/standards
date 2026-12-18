@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Tests for the workflow validator, run against temporary workflow trees."""
 
+# Pytest injects fixtures as arguments with the same name.
+# pylint: disable=redefined-outer-name
+
 import textwrap
 
 import pytest

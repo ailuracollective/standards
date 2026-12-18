@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """End-to-end tests for the adoption CLI, run against temporary directories."""
 
+# Pytest injects fixtures as arguments with the same name.
+# pylint: disable=redefined-outer-name
+
 import subprocess
 import sys
 import textwrap

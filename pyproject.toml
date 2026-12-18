@@ -38,6 +38,11 @@ scripts = [
 # Same ceiling as the YAML and Markdown tooling.
 line-length = 120
 
+[tool.pylint.main]
+# Single files (as hooks pass them) need the repository root on sys.path to
+# import the `cli` package.
+init-hook = "import sys; sys.path.insert(0, '.')"
+
 [tool.pylint."messages control"]
 # Black owns formatting and the design limits are advisory here: keep the
 # errors and warnings, which is what pyflakes covered and more.
