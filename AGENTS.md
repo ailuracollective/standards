@@ -3,7 +3,7 @@
 Working instructions for agents and contributors. `README.md` is the human entry
 point; the shared rules are split between
 [.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md)
-(labels and customization), `templates/AGENTS.md` (agents and security), and the skills
+(labels and customization), `AGENTS.template.md` (agents and security), and the skills
 (issue and PR writing).
 
 ## Repository
@@ -73,7 +73,7 @@ use `GITHUB_TOKEN` for either. Details: docs/releases.md.
 ## Security and workflows
 
 `policy.yml` never executes code from the PR head. Organisation rules:
-`templates/AGENTS.md`. Every job here sets `timeout-minutes: 10`.
+`AGENTS.template.md`. Every job here sets `timeout-minutes: 10`.
 
 ## Editing conventions
 

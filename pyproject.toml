@@ -42,10 +42,6 @@ exclude = [
   "odd",
 ]
 
-[tool.rumdl.per-file-ignores]
-# The links resolve in the adopting repository, not in the template's location.
-"templates/AGENTS.md" = ["MD057"]
-
 [tool.taplo]
 include = [".ailura/**/*.toml"]
 exclude = [".ailura/standards/overrides.example.toml"]

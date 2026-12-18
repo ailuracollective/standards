@@ -32,7 +32,7 @@ release-please reads the release files; agents read the skills.
 
 An adopting repository copies the issue and pull request templates,
 `.ailura/agents/organization-conventions.md`, and `policy.yml` (inputs reconciled), and
-installs `templates/AGENTS.md` as its root `AGENTS.md`. `contract.toml` stays here: it is
+installs `AGENTS.template.md` as its root `AGENTS.md`. `contract.toml` stays here: it is
 internal to the standards source, and pull-request validation runs in the installed
 `ailuracollective/actions` workflow, not from a copy in the target.
 
@@ -43,8 +43,9 @@ adopting repository keeps only its optional `.github/labels.yml` overrides.
 
 The validator is internal and not copied; `ci.yml`, `release.yml`, the release files,
 `.coderabbit.yaml` and `.github/CODEOWNERS` serve this repository only. CODEOWNERS is
-optional and repository-specific. `templates/` holds adoption skeletons: `AGENTS.md`,
-`ci.yml`, `release.yml`, `labels.yml`. Copies are declarative: enforcement is the
+optional and repository-specific. `templates/` holds the workflow skeletons `ci.yml`,
+`release.yml` and `labels.yml`; `AGENTS.template.md` is the root `AGENTS.md` skeleton.
+Copies are declarative: enforcement is the
 installed `policy.yml`, the labels workflow, and the actions they call.
 
 "Here" means this repository. "An adopting repository" means any repository that copied
