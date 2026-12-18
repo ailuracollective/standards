@@ -1,0 +1,64 @@
+---
+# Git hooks for contributors. Install once:
+#   uv sync
+#   uv run lefthook install
+#
+# Each job runs only when a staged file matches its glob, and `stage_fixed`
+# re-stages a file a formatter rewrote. lefthook.yml is not part of the shared
+# standard: it belongs to this repository's checkout.
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: yaml
+      glob: "*.{yml,yaml}"
+      run: uv run yamllint {staged_files} && uv run yamlfix {staged_files}
+      stage_fixed: true
+
+    - name: markdown
+      glob: "*.md"
+      run: uv run rumdl check {staged_files}
+
+    - name: workflow schema
+      glob: ".github/workflows/*.yml"
+      run: >-
+        uv run check-jsonschema --builtin-schema vendor.github-workflows
+        {staged_files}
+
+    - name: actionlint
+      glob: ".github/workflows/*.yml"
+      run: uv run actionlint {staged_files}
+
+    - name: issue form schema
+      glob: ".github/ISSUE_TEMPLATE/*.yml"
+      exclude: ".github/ISSUE_TEMPLATE/config.yml"
+      run: >-
+        uv run check-jsonschema --builtin-schema vendor.github-issue-forms
+        {staged_files}
+
+    - name: issue chooser schema
+      glob: ".github/ISSUE_TEMPLATE/config.yml"
+      run: >-
+        uv run check-jsonschema --builtin-schema vendor.github-issue-config
+        {staged_files}
+
+    - name: python
+      glob: "*.py"
+      run: uv run pyflakes {staged_files}
+
+    - name: contract
+      glob: "{.github/**,.ailura/standards/**}"
+      run: uv run python scripts/validate_contract.py
+
+    - name: adoption manifest
+      glob: "{.ailura/standards/adoption.toml,templates/**}"
+      run: uv run python scripts/adopt.py --check-source
+
+    - name: adoption tests
+      glob: "{scripts/adopt.py,tests/**}"
+      run: uv run python -m unittest discover -s tests
+
+commit-msg:
+  jobs:
+    - name: commitizen
+      run: uv run cz check --commit-msg-file {1}

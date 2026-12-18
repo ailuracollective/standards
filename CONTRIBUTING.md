@@ -29,7 +29,8 @@ Squash-merge, and use the pull request title as the commit message.
 ## Before opening a pull request
 
 Run the linters and checks listed in [AGENTS.md](AGENTS.md); they only look at one file
-at a time, so passing them does not mean the change is verified.
+at a time, so passing them does not mean the change is verified. `make check` runs them
+all, and `make help` lists the shortcuts.
 
 If you edit a pull request template, say which ones in the pull request. If you edit an
 issue or PR template, the contract, or the label file, run the drift check:
@@ -44,6 +45,19 @@ write access.
 ```sh
 gh api repos/ailuracollective/standards/codeowners/errors --jq '.errors'   # expect []
 ```
+
+## Local hooks
+
+Optional git hooks run the same checks on staged files, with lefthook:
+
+```sh
+uv sync
+uv run lefthook install
+```
+
+`lefthook.yml` maps each check to the files it owns; a formatter that rewrites a file
+re-stages it. The `commit-msg` hook validates the message with Commitizen
+(`uv run cz commit` writes one interactively).
 
 ## What a finished change looks like
 
