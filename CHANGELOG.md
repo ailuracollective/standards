@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.1.0](https://github.com/ailuracollective/standards/compare/v1.0.0...v1.1.0) (2026-12-18)
+
+
+### Features
+
+* add adoption manifest and sync tooling ([6239b1f](https://github.com/ailuracollective/standards/commit/6239b1f70dceb4e7fc3f4130d83d5fdcf2adab97))
+* consolidate shared standard and sync labels from files ([#53](https://github.com/ailuracollective/standards/issues/53)) ([55ee2db](https://github.com/ailuracollective/standards/commit/55ee2db99a251210e6771de540984e21bfa6c626))
+* define standards adoption manifest and minimal lockfile ([#45](https://github.com/ailuracollective/standards/issues/45)) ([58c7f4b](https://github.com/ailuracollective/standards/commit/58c7f4bf8ed4aaac74ccae0611fa871a33120019))
+* install the standard without GitHub Actions ([#57](https://github.com/ailuracollective/standards/issues/57)) ([a99dc26](https://github.com/ailuracollective/standards/commit/a99dc26b670efa83abbbe6888f512025fc78ee7a))
+
+
+### Bug Fixes
+
+* emit JSON from the label merge ([674d2e7](https://github.com/ailuracollective/standards/commit/674d2e7f2a9d1bd14b86e29dc6ba69ad921370e4))
+* remove internal contract references from agent skills ([17e058d](https://github.com/ailuracollective/standards/commit/17e058dee27614d4c9b605dca456624fe9148fc1))
+
 ## [1.0.0](https://github.com/ailuracollective/standards/releases/tag/v1.0.0) (2026-12-03)
 
 
