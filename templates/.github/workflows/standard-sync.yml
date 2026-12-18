@@ -111,15 +111,16 @@ jobs:
       - name: Check drift
         run: |
           set -euo pipefail
-          # The standards checkout holds the `cli` package.
-          export PYTHONPATH="$PWD/.standards${PYTHONPATH:+:$PYTHONPATH}"
+          # The installer adds the standards checkout to PYTHONPATH and
+          # resolves the CLI's Python dependencies.
           opt_in_args=()
           if [ -n "$STANDARDS_OPT_IN" ]; then
             opt_in_args=(--opt-in "$STANDARDS_OPT_IN")
           fi
           # A missing file or a managed file that differs fails; a differing
           # reconciled file is only reported, with its diff. No secrets here.
-          python3 -m cli.adoption.cli . --check --diff "${opt_in_args[@]}"
+          .standards/scripts/install.sh . --source "$PWD/.standards" \
+            --check --diff "${opt_in_args[@]}"
 
   sync:
     name: Sync standards
@@ -148,8 +149,8 @@ jobs:
         id: apply
         run: |
           set -euo pipefail
-          # The standards checkout holds the `cli` package.
-          export PYTHONPATH="$PWD/.standards${PYTHONPATH:+:$PYTHONPATH}"
+          # The installer adds the standards checkout to PYTHONPATH and
+          # resolves the CLI's Python dependencies.
           standards_sha=$(git -C .standards rev-parse --short HEAD)
           echo "standards_sha=$standards_sha" >> "$GITHUB_OUTPUT"
 
@@ -160,7 +161,8 @@ jobs:
 
           # Reconcile list first: the copy below leaves those files untouched.
           # Each entry keeps its diff so the pull request body shows what differs.
-          python3 -m cli.adoption.cli . --check --diff "${opt_in_args[@]}" \
+          .standards/scripts/install.sh . --source "$PWD/.standards" \
+            --check --diff "${opt_in_args[@]}" \
             > "$RUNNER_TEMP/check.log" || true
           awk '
             /^reconcile / { capture = 1; print; next }
@@ -168,8 +170,8 @@ jobs:
             { capture = 0 }
           ' "$RUNNER_TEMP/check.log" > "$RUNNER_TEMP/reconcile.log"
 
-          python3 -m cli.adoption.cli . --write "${opt_in_args[@]}" \
-            > "$RUNNER_TEMP/adopt.log"
+          .standards/scripts/install.sh . --source "$PWD/.standards" \
+            --write "${opt_in_args[@]}" > "$RUNNER_TEMP/adopt.log"
           cat "$RUNNER_TEMP/adopt.log"
 
           rm -rf .standards
