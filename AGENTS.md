@@ -5,6 +5,12 @@ point; the shared rules are split between `AGENTS.template.md` (agents and secur
 `.ailura/standards/labels.yml` (labels and customization), and the skills (issue and PR
 writing).
 
+## Context
+
+This file is read on every task, so anything conditional belongs in `docs/`
+instead. Never read `uv.lock`, `.git/` or `.rumdl_cache/` as context; scope
+searches with `rg` instead of reading everything.
+
 ## Repository
 
 This repository is the source of the GitHub issue and pull request standards shared
@@ -110,13 +116,5 @@ the GitHub API (docs/enforcement.md).
 
 ## Do not
 
-- Edit contract.toml without updating the templates and documentation.
-- Introduce a second issue-title vocabulary.
 - Change issue template field IDs casually.
-- Let the shared PR headings drift.
 - Put repository-specific CI commands into shared templates.
-- Exempt release PRs by actor.
-- Merge the PR and release tokens.
-- Treat a green lint run as cross-file verification.
-- Overwrite an adopting repository's customized standard without reconciling it.
-- Copy `contract.toml` or `overrides.example.toml` into an adopting repository.
