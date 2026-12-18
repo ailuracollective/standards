@@ -29,8 +29,8 @@ from here.
 ## Adopting it
 
 Adoption is manual: run `uv run python -m cli.adoption.cli` from a checkout against the target
-repository. Copy rules are in docs/architecture.md. From a checkout, `uv` installs what
-the CLI needs; running it with a bare interpreter (as `install.sh` does) requires
+repository. Copy rules are in docs/architecture.md. `install.sh` uses `uv` when
+available (it provides the CLI dependencies); with a bare interpreter the CLI needs
 `pydantic` and `cyclopts` (`pip install pydantic cyclopts`).
 
 ## License

@@ -8,7 +8,7 @@ The copy itself is the cli.adoption CLI, the same one the sync workflow calls; t
 only resolves the standards source and the Python interpreter. Without a local checkout
 it downloads the standards archive at -Ref.
 
-Requires pydantic and cyclopts in the Python that runs it:
+Uses uv when available; otherwise the Python that runs it needs pydantic and cyclopts:
   pip install pydantic cyclopts
 
 .PARAMETER Target
@@ -132,10 +132,22 @@ try {
     throw "$Source is not a standards checkout (cli/adoption/cli.py missing)"
   }
 
-  $python = Get-PythonCandidate
   # The package lives at the standards checkout root; run it as a module.
   $env:PYTHONPATH = $Source
-  Invoke-Adopt -Python $python -Arguments (@("-m", "cli.adoption.cli", $Target) + $adoptArgs)
+  if (Get-Command uv -ErrorAction SilentlyContinue) {
+    # --no-project keeps the checkout's own .venv untouched; the versions match
+    # the `scripts` group in pyproject.toml.
+    & uv run --no-project --with "pydantic==2.13.5" --with "cyclopts==5.8.0" `
+      python -m cli.adoption.cli $Target @adoptArgs
+  } else {
+    $python = Get-PythonCandidate
+    $probe = @($python.Args) + @("-c", "import pydantic, cyclopts")
+    & $python.Exe @probe 2>$null
+    if ($LASTEXITCODE -ne 0) {
+      throw "The adoption CLI needs pydantic and cyclopts: pip install pydantic cyclopts, or install uv."
+    }
+    Invoke-Adopt -Python $python -Arguments (@("-m", "cli.adoption.cli", $Target) + $adoptArgs)
+  }
   $code = $LASTEXITCODE
 } finally {
   if ($null -eq $previousPythonPath) {

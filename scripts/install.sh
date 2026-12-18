@@ -6,9 +6,9 @@
 # This wrapper only resolves the standards source and the Python interpreter,
 # so the manifest stays the single source of truth.
 #
-# Requires pydantic and cyclopts in the Python that runs it:
+# Uses uv when available: it runs the CLI in a cached ephemeral environment
+# with pydantic and cyclopts. Otherwise the Python that runs it needs them:
 #   pip install pydantic cyclopts
-# (or run it from a standards checkout with `uv run`).
 #
 # Works on any POSIX shell, including Git Bash, WSL and MSYS2 on Windows.
 
@@ -26,7 +26,8 @@ usage: install.sh [TARGET] [--ref REF | --source DIR] [--] [ADOPT OPTIONS]
 
 Copy the shared ailuracollective standard into TARGET (default: .).
 
-Requires pydantic and cyclopts: pip install pydantic cyclopts
+Uses uv when available; otherwise requires pydantic and cyclopts:
+pip install pydantic cyclopts
 
   --ref REF      standards revision to download (default: main)
   --source DIR   use a local standards checkout instead of downloading
@@ -130,6 +131,19 @@ if [ -z "$PYTHON" ]; then
 fi
 
 status=0
-# The package lives at the standards checkout root; run it as a module.
-PYTHONPATH="$SOURCE${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON" -m cli.adoption.cli "$TARGET" "$@" || status=$?
+if command -v uv >/dev/null 2>&1; then
+  # --no-project keeps the checkout's own .venv untouched; the versions match
+  # the `scripts` group in pyproject.toml.
+  PYTHONPATH="$SOURCE${PYTHONPATH:+:$PYTHONPATH}" \
+    uv run --no-project --with 'pydantic==2.13.5' --with 'cyclopts==5.8.0' \
+    python -m cli.adoption.cli "$TARGET" "$@" || status=$?
+else
+  # The package lives at the standards checkout root; run it as a module.
+  if ! "$PYTHON" -c 'import pydantic, cyclopts' >/dev/null 2>&1; then
+    echo "error: the adoption CLI needs pydantic and cyclopts in $PYTHON" >&2
+    echo "       pip install pydantic cyclopts, or install uv and rerun" >&2
+    exit 1
+  fi
+  PYTHONPATH="$SOURCE${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON" -m cli.adoption.cli "$TARGET" "$@" || status=$?
+fi
 exit "$status"
