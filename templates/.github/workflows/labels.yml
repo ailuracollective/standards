@@ -52,7 +52,7 @@ jobs:
           # no setup step and no extra dependency. A project entry replaces
           # matching fields of the standard entry; entries are keyed by name,
           # case-insensitively, like GitHub.
-          ruby -ryaml - "$RUNNER_TEMP/standard-labels.yml" "$PROJECT_LABELS" "$RUNNER_TEMP/labels.yml" <<'RUBY'
+          ruby -rjson -ryaml - "$RUNNER_TEMP/standard-labels.yml" "$PROJECT_LABELS" "$RUNNER_TEMP/labels.yml" <<'RUBY'
           standard, project, output = ARGV
           load_labels = lambda do |path|
             next [] unless File.exist?(path)
@@ -73,7 +73,10 @@ jobs:
               merged[key] = (merged[key] || {}).merge(entry)
             end
           end
-          File.write(output, merged.values.to_yaml)
+          # JSON is valid YAML and always quotes strings. Psych would emit a
+          # color like 5319E7 unquoted (it parses as a string for Psych), and
+          # YAML 1.2 parsers such as label-sync's read that as a float.
+          File.write(output, JSON.pretty_generate(merged.values))
           RUBY
 
       - name: Preview the merged label set (dry run)
