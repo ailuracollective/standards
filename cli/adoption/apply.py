@@ -10,17 +10,22 @@ DIFF_LINE_LIMIT = 60
 
 
 def print_diff(copy: FileCopy, destination: Path) -> None:
+    """Print a unified diff of the standard against the installed file.
+
+    Both headers use the target-relative path, so the report is copy-pasteable
+    and a truncated diff still names the file to inspect.
+    """
     try:
-        before = destination.read_text().splitlines(keepends=True)
-        after = copy.source.read_text().splitlines(keepends=True)
+        installed = destination.read_text().splitlines(keepends=True)
+        standard = copy.source.read_text().splitlines(keepends=True)
     except UnicodeDecodeError:
         print("    (binary file; no diff)")
         return
     diff = list(
         difflib.unified_diff(
-            before,
-            after,
-            fromfile=f"{destination} (installed)",
+            installed,
+            standard,
+            fromfile=f"{copy.destination} (installed)",
             tofile=f"{copy.destination} (standard)",
             n=2,
         )
@@ -28,7 +33,7 @@ def print_diff(copy: FileCopy, destination: Path) -> None:
     for line in diff[:DIFF_LINE_LIMIT]:
         print(f"    {line.rstrip()}")
     if len(diff) > DIFF_LINE_LIMIT:
-        print(f"    ... {len(diff) - DIFF_LINE_LIMIT} more diff lines")
+        print(f"    ... {len(diff) - DIFF_LINE_LIMIT} more diff lines; inspect {copy.destination}")
 
 
 def run(
@@ -96,7 +101,8 @@ def run(
         else:
             counts["reconcile"] += 1
             reconciled_drift += 1
-            print(f"reconcile {copy.destination} (differs; merge by hand or use " "--apply-reconciled)")
+            hint = "" if diff else "rerun with --diff to inspect, "
+            print(f"reconcile {copy.destination} (differs; {hint}merge by hand or use --apply-reconciled)")
         if diff:
             print_diff(copy, destination)
 
@@ -116,7 +122,8 @@ def run(
             + (f", {counts['conflict']} conflicts" if counts["conflict"] else "")
         )
     if reconciled_drift and not apply_reconciled:
-        print(f"{reconciled_drift} reconciled files differ; they are reported, not drift.")
+        hint = "" if diff else "; rerun with --diff to see what differs"
+        print(f"{reconciled_drift} reconciled files differ; they are reported, not drift{hint}.")
     if not write:
         print("Dry run: nothing written. Use --write to apply.")
     if check:
