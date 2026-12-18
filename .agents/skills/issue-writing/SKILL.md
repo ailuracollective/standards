@@ -30,14 +30,19 @@ Do not derive a type from the filename: some are historical (`bug.yml`,
 
 ## 2. Write the body
 
-Common sections, in contract order:
+Common sections, in contract order. Each one answers a different question, so do not
+repeat the same sentence across them:
 
-- **Context** (required): why the work exists, with evidence when it matters.
-- **Goal** (required): the observable outcome.
-- **Scope** (required): what the issue includes.
-- **Acceptance criteria** (required): observable conditions that establish
-  completion, not implementation steps.
+- **Context** (required): what is true today and why the work exists, with evidence.
+  It describes the present, not the target.
+- **Goal** (required): the observable outcome, in one sentence. It describes the
+  target, not the implementation.
+- **Scope** (required): the boundary of what is included. It is not a second goal.
+- **Acceptance criteria** (required): verifiable conditions that show the goal is met.
+  Each one is checkable, and none is an implementation step.
 - **Non-goals**, **Constraints**, **References**: only when they prevent ambiguity.
+  Non-goals are explicit exclusions, constraints are limits that change the solution,
+  and references are authoritative links or paths (a path is a navigation hint).
 
 Type-specific sections:
 
