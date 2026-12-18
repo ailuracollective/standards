@@ -1,12 +1,9 @@
-# AGENTS.md — instructions for agents working in this repository
+# AGENTS.md
 
-> **Template, not a valid instruction set.** Replace every `TODO`; an incomplete
-> `AGENTS.md` must not be read as the whole truth. Delete this banner and every `TODO`
-> together, or do not copy the file. Everything outside them is a contract that survives
-> completion: § Agent instructions, § Security and workflows and § Completion
-> requirements are true of every adopting repository and are not yours to rewrite.
-> The one exception is the last line of § Completion requirements, which asks for
-> this repository's own definition of done.
+> **Template.** Replace every `TODO`, then delete this banner and the `TODO`s. An
+> incomplete `AGENTS.md` must not be read as the whole truth. § Agent instructions,
+> § Security and workflows and § Completion requirements are shared contracts; do not
+> rewrite them.
 
 TODO: one line saying what this repository is and who reads this file.
 
@@ -28,8 +25,6 @@ TODO: one line saying what this repository is and who reads this file.
 - Every workflow job sets `timeout-minutes`.
 - Checkout sets `persist-credentials: false` unless credentials are required.
 
----
-
 ## Defaults
 
 Link these; do not restate them:
@@ -43,45 +38,18 @@ Link these; do not restate them:
 No language or toolchain is fixed; the stack that fills `ci.yml` and `release.yml` is
 this repository's choice.
 
-## Repository scope
+## Repository conventions
 
-TODO: what this file covers, which directories are in scope, and any an agent must not
-touch. Agents read the nearest `AGENTS.md` above the file; say so if a subdirectory has
-one.
+TODO: the repository-specific facts an agent needs, kept short:
 
-## Repository context
-
-TODO: what the project is for, its stack (or that none is fixed), entry points, and what
-each directory holds.
-
-## Repository-specific conventions
-
-TODO: house rules that differ from the organisation standards, recorded as `<rule>` — we
-do `<what we do>` because `<reason>`. A rule that matches the standards does not belong
-here.
-
-## Development instructions
-
-TODO: fresh clone to running project — install, generate, build, run, with exact commands.
-
-## Testing and validation
-
-TODO: the checks this repository actually runs, as copy-pasteable commands, and what a
-failure looks like. They must be real commands.
-
-## Git and pull requests
-
-TODO: branch naming, commit convention, and what a pull request needs — title format,
-required sections, label, reviewer.
-
-## Documentation
-
-TODO: where documentation lives, what changes with the code, and what "documented" means
-here.
-
-## Additional references
-
-TODO: files to read before working, and why.
+- Scope: what this file covers, and any directory an agent must not touch.
+- Stack: language, toolchain, entry points, and what each directory holds.
+- Commands: exact install, build, run and test invocations. A command that does not run
+  here does not belong in this file.
+- Documentation: where it lives, and what "documented" means here.
+- Pull requests: branch naming, commit convention, title format, sections, label,
+  reviewer.
+- References: files to read before working, and why.
 
 ## Completion requirements
 
@@ -91,10 +59,10 @@ deleted when the file is completed.
 - [ ] No `TODO` marker remains anywhere in the file.
 - [ ] Every linked file exists at the path given.
 - [ ] Every section is true of this repository, with nothing left from the template.
-- [ ] Every departure from the standards appears in § Repository-specific conventions
-      with a reason.
-- [ ] The commands in § Development instructions and § Testing and validation run here as
-      written.
+- [ ] Every departure from the standards appears in § Repository conventions with a
+      reason.
+- [ ] Every command named in § Repository conventions runs here as written.
+- [ ] This repository's own definition of done is recorded, if it has one.
 
 Check them by hand:
 
@@ -104,5 +72,3 @@ grep -oE '\]\([^)]+\)' AGENTS.md | tr -d ']()' | while read -r p; do
   [ -e "${p%%#*}" ] || echo "MISSING: $p"
 done
 ```
-
-TODO: add this repository's own definition of done here, if it has one.
