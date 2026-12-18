@@ -1,43 +1,30 @@
-# `.ailura/standards/overrides.toml` — the opt-in customization record.
+# `.ailura/standards/overrides.toml` — the opt-in record of non-label deviations.
 #
 # It declares deviations; it configures nothing. No workflow reads it, so a value here
 # changes no behaviour. To change the gate, edit that repository's own `policy.yml`.
+# Label deviations are not recorded here: `.github/labels.yml` is both the record and
+# the configuration the labels workflow reads.
 #
-# `reason` is required on every override, drop and structural entry. Level 3 also needs
+# Reference only: this file stays in ailuracollective/standards. A repository that
+# deviates writes only the sections it uses into `.ailura/standards/overrides.toml`.
+#
+# `reason` is required on every override and structural entry. Level 3 also needs
 # `issue:`. Reserved families: type:, status:, complexity:, scope:, priority:, ai:, release:.
 # `type:` is frozen at five members; `complexity:` is canonical at four members.
 # Policy: docs/customization.md.
 #
 # Keep only the sections you use:
 #
-#   extensions        level 1  a label in a family the core does not use
-#   label-overrides   level 2  a core label's color or description
 #   input-overrides   level 2  a gate input's value
-#   drops             level 3  removing a core label
-#   structural        level 3  a gate input's set, or the manifest's shape
+#   structural        level 3  a gate input's set, or an adoption file's shape
 
 # An explicit empty mapping: a comments-only file parses to None, like a truncated one.
 
 # Informational only.
 # extends = "2026-01"
 
-# --- Level 1 ---
-# Same three keys as the manifest; the color is a quoted six-digit string.
-#
-# [[extensions]]
-# name = "area:auth"
-# color = "1D76DB"
-# description = "Authentication, sessions, and permissions."
-
 # --- Level 2 ---
-# `field` is `color` or `description`; `value` is the literal string, so numbers stay quoted.
-# A `description` override replaces the whole string: keep the `[Ailura]` prefix.
-#
-# [[label-overrides]]
-# name = "type:bug"
-# field = "color"
-# value = "B60205"
-# reason = "Red is reserved for security; a bug is not a security incident."
+# `value` is the literal string, so numbers stay quoted.
 #
 # [[input-overrides]]
 # input = "title-min"
@@ -47,12 +34,8 @@
 # --- Level 3 ---
 # `issue` is the ailuracollective/standards issue that approved the deviation.
 #
-# [[drops]]
-# name = "scope:testing"
-# reason = "Test-only work is already classified by `type:task`; the scope adds a second axis for the same fact."
-#
-# `kind: input` changes a gate input's set; `kind: manifest` captures a manifest shape
-# deviation from the core.
+# `kind: input` changes a gate input's set; `kind: manifest` captures an adoption file's
+# shape deviation from the core.
 #
 # [[structural]]
 # kind = "input"
@@ -64,5 +47,5 @@
 # [[structural]]
 # kind = "manifest"
 # manifest = "nested"
-# reason = "Our label manifest nests under a `labels:` key; the header and the reconciliation recipe are ours."
+# reason = "Our adoption manifest nests [source] under [project]; the header and the reconciliation recipe are ours."
 # issue = 13

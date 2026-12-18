@@ -3,9 +3,10 @@
 > **Template, not a valid instruction set.** Replace every `TODO`; an incomplete
 > `AGENTS.md` must not be read as the whole truth. Delete this banner and every `TODO`
 > together, or do not copy the file. Everything outside them is a contract that survives
-> completion: § Organization standards and § Completion requirements are true of every
-> adopting repository and are not yours to rewrite. The one exception is the last line
-> of § Completion requirements, which asks for this repository's own definition of done.
+> completion: § Organization standards, § Agent instructions, § Security and workflows
+> and § Completion requirements are true of every adopting repository and are not yours
+> to rewrite. The one exception is the last line of § Completion requirements, which
+> asks for this repository's own definition of done.
 
 TODO: one line saying what this repository is and who reads this file.
 
@@ -17,10 +18,26 @@ TODO: one line saying what this repository is and who reads this file.
 
 The conventions live in
 [.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md), not here. Do
-not paste or restate them: if a rule is not in that file, it is not an organisation rule.
-If the file is missing, search the repository and record the path in § Additional
-references; if it is nowhere, stop and say so. Standards apply unless this repository
-documents an exception in § Repository-specific conventions with its reason.
+not paste or restate them. If the file is missing, search the repository and record the
+path in § Additional references; if it is nowhere, stop and say so. Standards apply
+unless this repository documents an exception in § Repository-specific conventions with
+its reason.
+
+## Agent instructions
+
+- Every repository has an `AGENTS.md` at its root. Read the nearest one above the file
+  you are editing; the deeper file wins for the paths it covers.
+- Open every pull request as a draft.
+- Record repository-specific rules, and every departure from the organization
+  standards, in this file with a reason.
+
+## Security and workflows
+
+- Workflow permissions are minimal: each job declares only what it needs.
+- A workflow that executes code from a pull-request head never receives secrets, and a
+  policy check does not execute the code under review.
+- Every workflow job sets `timeout-minutes`.
+- Checkout sets `persist-credentials: false` unless credentials are required.
 
 ---
 
@@ -32,11 +49,8 @@ Link these; do not restate them:
 - [.github/workflows/policy.yml](.github/workflows/policy.yml) — the gate; complete.
 - [.github/workflows/ci.yml](.github/workflows/ci.yml) — skeleton; no checks yet.
 - [.github/workflows/release.yml](.github/workflows/release.yml) — skeleton; placeholder.
-- [.ailura/standards/contract.toml](.ailura/standards/contract.toml) — the canonical issue and PR contract.
-- [.ailura/standards/guides/issues.md](.ailura/standards/guides/issues.md),
-  [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/),
-  [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/),
-  [.github/CODEOWNERS](.github/CODEOWNERS) — the standard artifacts.
+- [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/),
+  [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/) — the standard artifacts.
 
 No language or toolchain is fixed; the stack that fills `ci.yml` and `release.yml` is
 this repository's choice.

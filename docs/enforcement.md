@@ -27,12 +27,15 @@ in their own repository.
 ## CODEOWNERS
 
 `.github/CODEOWNERS` assigns every path to `@SiddharthaGF`, the only collaborator with
-write access; a second owner is a one-line change per group. The **last** matching
-pattern wins and replaces earlier owners: rules are not cumulative.
+write access: the catch-all is `* @SiddharthaGF`, and the narrower patterns repeat that
+owner so each path's intent is documented. It is this repository's own file, not part of
+the shared standard. Adding a second owner means adding a pattern for that path: the
+**last** matching pattern wins and *replaces* the catch-all owners, because rules are
+not cumulative.
 
 The catch-all (`*`) is load-bearing. It is the only owner of `README.md`,
 `CONTRIBUTING.md`, `LICENSE`, `CHANGELOG.md`, `policy.yml` and the lint files, and an
-unowned path skips the code-owner gate. `a label manifest path @alice` *replaces*
+unowned path skips the code-owner gate. `a label file path @alice` *replaces*
 `@SiddharthaGF` on that path; ownership is never additive.
 
 GitHub silently skips a line it cannot parse and an owner without write access.
@@ -76,9 +79,9 @@ even though they could.
 
 - **Static (source only):** `scripts/validate_contract.py` checks contract complexity
   labels and readiness rules, template coverage, and the default PR form's headings.
-  When a label manifest is present, it also checks label families and frozen
-  `type:*`/`priority:*` sets; without a manifest, those manifest-dependent checks are
-  skipped. Here, CI runs it on pull requests.
+  When the standard label file is present, it also checks label families and frozen
+  `type:*`/`priority:*` sets; without the file, those checks are skipped. Here, CI runs
+  it on pull requests.
 - **Not enforced by workflow:** nothing enforces at-most-one complexity label or
   exactly-one for `status:ready` on live issues. Triage only applies
   `status:needs-review` on `issues.opened`.

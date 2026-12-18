@@ -158,7 +158,7 @@ installed lock is generated, not hand-authored.
 | --- | --- | --- |
 | `manifest.toml` | Desired source selection, project type, modules/options, and capabilities | Installed revisions, local deviation reasons, or label definitions |
 | `manifest.lock` | Exact resolved source version when applicable, immutable commit, and resolved module IDs | Desired configuration, artifacts, verification, timestamps, or remote state |
-| `overrides.toml` | Optional record of approved local deviations and their reasons | Configuring workflows, selecting source/modules, or replacing local label state |
+| `overrides.toml` | Optional record of approved local deviations and their reasons | Configuring workflows, selecting source/modules, or the label files |
 
 The [existing override policy](customization.md) is unchanged: `overrides.toml`
 declares deviations but configures nothing. Neither the manifest nor the lock

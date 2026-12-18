@@ -7,35 +7,35 @@ into other repositories, so a change that lands here stays unmirrored everywhere
 until someone remembers it. The issue is where that cross-repository impact gets
 written down, before the change exists.
 
-Say what has to happen outside this repository. Label vocabulary changes are changes in
-several places, none of them automatic: the contract and validation here, the relevant
-policy/input or contract validation in each affected repository, and the label on each
-remote. For `type:*` labels, `type-labels` must also change; for `complexity:*` labels,
-the contract, validator, docs, and readiness migration guidance must change together.
-Label state is CLI-generated, not AI-managed.
+Say what has to happen outside this repository. A label change starts in
+`.ailura/standards/labels.yml` and reaches adopters through their labels
+workflow; their `.github/labels.yml` overrides and `policy.yml` inputs still have to be
+reconciled by hand. For `type:*` labels, `type-labels` must also change; for
+`complexity:*` labels, the contract, validator, docs, and readiness migration guidance
+must change together. A renamed label keeps its old name in `aliases` for one sync, or
+the old label is deleted and its issue associations are lost.
 
 File issues with the forms in `.github/ISSUE_TEMPLATE/` (blank issues are disabled).
 If none of the forms fits, that is a finding about the templates: open it as a
 `docs:` or `improvement:` issue.
 
 **A need that belongs to one repository is not a change to the standard.** An extra
-label, a house colour, a stricter title length or a dropped scope goes in that
-repository's own `overrides.toml`. Promoting it into the core is a separate
-decision, taken in an issue once several repositories want the same thing. See
-docs/customization.md.
+label, a house colour or a dropped label goes in that repository's own
+`.github/labels.yml`; a stricter title length or another gate input goes in
+`overrides.toml`. Promoting it into the core is a separate decision, taken in an issue
+once several repositories want the same thing. See docs/customization.md.
 
 ## Branches
 
 `main` is the only branch, and it is protected. Name branches
-`<github-username>:<type>/<description>`, lowercased, where `<type>` is the pull
+`<type>/<description>`, lowercased, where `<type>` is the pull
 request title type of the change: `build`, `chore`, `ci`, `docs`, `feat`, `fix`,
 `perf`, `refactor`, `revert`, `style`, `test`. `breaking-change` is not a branch
 type; use the type of the underlying change. This is a convention: no gate here
 checks the branch name.
 
 ```bash
-OWNER=$(gh api user -q .login | tr '[:upper:]' '[:lower:]')
-git checkout -b "$OWNER:fix/template-label-gap" main
+git checkout -b "fix/template-label-gap" main
 ```
 
 ## Commits and pull request titles
@@ -79,11 +79,12 @@ uv run python scripts/validate_contract.py
 
 Merging here is the midpoint. A change is finished when:
 
-1. Every adopting repository you know of has the same content. Check, do not assume:
+1. Every adopting repository you know of has run its labels workflow against the same
+   standard revision. Check, do not assume:
    `gh api /repos/ailuracollective/REPO/labels?per_page=100`
 2. Every `policy.yml` agrees, if labels or types changed.
-3. Every changed label has been applied to each remote with
-   `gh label create --force`. Editing a local manifest changes no remote.
+3. Every changed label has been applied to each remote by that workflow. Editing a
+   local label file changes no remote.
 4. Every adopting repository you know of has been audited for `status:ready` issues
    missing a complexity label or carrying conflicting `complexity:*` labels, and
    any issues found have been remediated or recorded.
