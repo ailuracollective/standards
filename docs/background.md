@@ -1,15 +1,17 @@
 # Background
 
-Why the standard is shaped this way. The rules are in
-[.ailura/agents/organization-conventions.md](../.ailura/agents/organization-conventions.md); the file
-map and the per-artifact rules are in [architecture.md](architecture.md). Neither carries
-the reasoning: it lives here.
+Why the standard is shaped this way. The shared rules live in
+[AGENTS.template.md](../AGENTS.template.md) and
+[.ailura/standards/labels.yml](../.ailura/standards/labels.yml); the file map and the
+per-artifact rules are in [architecture.md](architecture.md). Neither carries the
+reasoning: it lives here.
 
 ## Copies are declarations; the gate is installed
 
-An adopting repository copies `CONTRACT.yml`, `ISSUE_STANDARD.md`, the templates,
-the `CODEOWNERS` structure and label vocabulary. None of them checks anything: they describe a
-shape. The source validator is deliberately not copied.
+An adopting repository copies the templates; the label vocabulary is read from the
+origin by URL. The contract stays in the origin. None of the copied
+files checks anything: they describe a shape. The source validator is deliberately not
+copied.
 
 Enforcement is the repository's own `.github/workflows/policy.yml` and the
 `ailuracollective/actions` workflows it calls. With no workflow there is no gate, and
@@ -22,36 +24,44 @@ is that an uninstalled or outdated gate looks exactly like a satisfied one, so
 
 ## Nothing propagates, so copies drift
 
-There is no sync job and no adopter registry. A registry would go stale, and a stale list
-reads as authoritative, so the repository itself is the record of what it contains.
+There is no sync job for the standard itself and no adopter registry. A registry would
+go stale, and a stale list reads as authoritative, so the repository itself is the
+record of what it contains.
 
 Three layers drift independently:
 
-| Layer                    | What it is                      | How it goes stale                        |
-| ------------------------ | ------------------------------- | ---------------------------------------- |
-| The remote label set     | what GitHub actually has        | a label renamed or deleted by hand       |
-| The gate's `type-labels` | what the check compares against | a rename, or a scheme replaced wholesale |
+| Layer                    | What it is                              | How it goes stale                        |
+| ------------------------ | --------------------------------------- | ---------------------------------------- |
+| The declared label set   | the standard file plus the project file | a file edited without running the sync   |
+| The remote label set     | what GitHub actually has                | a label renamed or deleted by hand       |
+| The gate's `type-labels` | what the check compares against         | a rename, or a scheme replaced wholesale |
 
-Both must agree for a label check to be passable. The remote set drifts silently; the
-gate's input turns any disagreement into a check nobody can pass, which reads as the
-contributor's mistake. Reconcile them in one change, against the remote. Label state is
-CLI-generated, not AI-managed.
+All three must agree for a label check to be passable. The labels workflow reconciles
+the first two: it merges the standard with the repository's `.github/labels.yml` and
+applies the result with `EndBug/label-sync@v2`. The gate's input is separate; a rename
+there still turns any disagreement into a check nobody can pass, which reads as the
+contributor's mistake.
+
+The workflow is a template for adopters. The origin also runs a copy
+(`.github/workflows/labels.yml`), but only on pushes to `main` that touch the label
+files, so applying labels cannot re-trigger it through label events.
 
 ## Why `type:` is frozen at five
 
-Every change to a gate input or a label family is a change in each adopting repository, by
-hand, in repositories this one cannot see. Nothing forbids growing `type:`; the cost does.
+Every change to a gate input is still a change in each adopting repository, by hand, in
+repositories this one cannot see; a label change reaches them only when their labels
+workflow runs. Nothing forbids growing `type:`; the cost does.
 The five members separate what the standard distinguishes, and a project-specific type is
-an existing `type:*` label plus an `extensions` entry.
+an existing `type:*` label plus an entry in `.github/labels.yml`.
 
 ## Why several issue types share `type:task`
 
 GitHub drops a label that does not exist **without an error**, so every `labels:` value a
 template names must exist in the remote label vocabulary. `chore` and `test` have no label of their own:
-`test` names a scope (`scope:testing`), and a scope is not a type. `spike` shares the label
-too, and is the weakest of the three mappings — the first to revisit if the family grows.
+`test` describes the work, not a new type. `spike` shares the label too, and is the
+weakest of the three mappings — the first to revisit if the family grows.
 
-Giving each its own label would add three labels to every adopting manifest, for types
+Giving each its own label would add three labels to every adopting repository, for types
 that describe the work rather than the code.
 
 ## Why the body template resolves from the title

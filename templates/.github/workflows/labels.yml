@@ -1,0 +1,73 @@
+---
+name: Sync labels
+
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/labels.yml
+      - .github/workflows/labels.yml
+permissions: {}
+
+concurrency:
+  group: labels-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  STANDARD_LABELS_URL: https://raw.githubusercontent.com/ailuracollective/standards/main/.ailura/standards/labels.yml
+  PROJECT_LABELS: .github/labels.yml
+
+jobs:
+  sync:
+    name: Sync labels
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out the project labels
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Merge standard and project labels
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "$STANDARD_LABELS_URL" -o "$RUNNER_TEMP/standard-labels.yml"
+
+          # Ruby ships on GitHub-hosted runners and its YAML parser is stdlib:
+          # no setup step and no extra dependency. A project entry replaces
+          # matching fields of the standard entry; entries are keyed by name,
+          # case-insensitively, like GitHub.
+          ruby -ryaml - "$RUNNER_TEMP/standard-labels.yml" "$PROJECT_LABELS" "$RUNNER_TEMP/labels.yml" <<'RUBY'
+          standard, project, output = ARGV
+          load_labels = lambda do |path|
+            next [] unless File.exist?(path)
+            data = YAML.safe_load_file(path)
+            data = [] if data.nil?
+            # A project file may be a bare array or nest it under `labels:`.
+            data = data["labels"] if data.is_a?(Hash) && data["labels"].is_a?(Array)
+            abort "#{path}: expected a YAML array of labels" unless data.is_a?(Array)
+            data
+          end
+          merged = {}
+          [load_labels.call(standard), load_labels.call(project)].each do |entries|
+            entries.each do |entry|
+              unless entry.is_a?(Hash) && entry["name"].is_a?(String) && !entry["name"].empty?
+                abort "Every label entry needs a non-empty name: #{entry.inspect}"
+              end
+              key = entry["name"].downcase
+              merged[key] = (merged[key] || {}).merge(entry)
+            end
+          end
+          File.write(output, merged.values.to_yaml)
+          RUBY
+
+      - name: Apply the merged label set
+        uses: EndBug/label-sync@v2
+        with:
+          config-file: ${{ runner.temp }}/labels.yml
+          delete-other-labels: true

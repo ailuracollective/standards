@@ -13,7 +13,7 @@ reviews:
   # No diagrams on a standards repository.
   sequence_diagrams: false
 
-  # CODEOWNERS assigns reviewers.
+  # Reviewers come from this repository's own configuration.
   suggested_reviewers: false
   suggested_labels: false
 
@@ -48,18 +48,19 @@ reviews:
         `AILURA_RELEASE_TOKEN` separate.
     - path: "templates/**"
       instructions: |
-        These are adoption skeletons, not copies of a working file. A repository-specific CI
-        command, path or secret must not leak into them, and each skeleton must stay in sync
-        with the real file it mirrors at the repository root.
+        These are adoption skeletons, not copies of this repository's workflows. A
+        repository-specific CI command, path or secret must not leak into them. Do not
+        demand parity with the origin: the local labels workflow syncs the canonical file
+        directly, while the template variant adds the URL merge.
     - path: "docs/**"
       instructions: |
         A change to public behavior, configuration or a rule updates the documentation in the
         same change. Check that an edited invariant in AGENTS.md is reflected here.
     - path: "*.md"
       instructions: |
-        `AGENTS.md` holds invariants and never restates the organisation conventions;
-        `README.md` is the human entry point. Prefer a link to the existing rule over a
-        duplicated paragraph.
+        `AGENTS.md` holds invariants; `README.md` is the human entry point;
+        `AGENTS.template.md` is the file adopters copy. Prefer a link to the existing rule
+        over a duplicated paragraph.
 
   # The gate owns the pull-request contract; only cross-file invariants are advisory here.
   pre_merge_checks:
@@ -76,8 +77,9 @@ reviews:
         mode: "warning"
         instructions: |
           Warn when a change edits one side of a documented cross-file invariant without the
-          other. The invariants are: CONTRACT.yml <-> the issue and pull-request templates;
-          pull-request title types <-> PULL_REQUEST_TEMPLATE files;
+          other. The invariants are: contract.toml <-> the issue and pull-request templates;
+          labels.yml <-> contract labels <-> policy type-labels; pull-request title types <->
+          PULL_REQUEST_TEMPLATE files; AGENTS.template.md <-> the skills;
           release-please-config.json <-> .release-please-manifest.json; CODEOWNERS <->
           repository permissions; required status checks <-> workflow job names. A green
           linter is not verification.
@@ -97,7 +99,7 @@ reviews:
 
   # Security scanners CI does not run stay enabled by default: zizmor, gitleaks, trufflehog.
   tools:
-    # CI owns these linters; one failure, one owner.
+    # CI owns these four (rumdl for Markdown); one failure, one owner.
     yamllint:
       enabled: false
     markdownlint:
@@ -106,6 +108,7 @@ reviews:
       enabled: false
     shellcheck:
       enabled: false
+    # Not used by this repository.
     hadolint:
       enabled: false
     checkov:

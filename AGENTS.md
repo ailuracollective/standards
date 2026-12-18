@@ -1,19 +1,26 @@
 # AGENTS.md
 
 Working instructions for agents and contributors. `README.md` is the human entry
-point; the shared rulebook is
-[.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md).
+point; the shared rules are split between `AGENTS.template.md` (agents and security),
+`.ailura/standards/labels.yml` (labels and customization), and the skills (issue and PR
+writing).
+
+## Context
+
+This file is read on every task, so anything conditional belongs in `docs/`
+instead. Never read `uv.lock`, `.git/` or `.rumdl_cache/` as context; scope
+searches with `rg` instead of reading everything.
 
 ## Repository
 
 This repository is the source of the GitHub issue and pull request standards shared
-across `ailuracollective`. There is no application code or build; validation and unit
-tests are source-only Python.
+across `ailuracollective`. There is no application code or build; validation is
+source-only Python.
 
-It owns the shared standard — the `.github/` artifacts listed in the organisation
-conventions — and its own infrastructure: `ci.yml`, `release.yml`, the release files,
-`templates/`, and `.ailura/standards/overrides.example.toml`. File map and copy rules:
-docs/architecture.md; why it is shaped this way: docs/background.md.
+It owns the shared standard that adopting repositories copy or read, and its own
+infrastructure: `ci.yml`, `release.yml`, the release files, `templates/`, and
+`.ailura/standards/overrides.example.toml`. File map and copy rules: docs/architecture.md;
+why it is shaped this way: docs/background.md.
 
 Root documents: `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md` (written by
 release-please).
@@ -21,109 +28,99 @@ release-please).
 ## Installing the standards in another repository
 
 Follow the target repository's own agent instructions and preserve approved local
-customizations. Do not copy the internal contract validator into adopting repositories.
+customizations. Do not copy the internal contract, validator, or overrides reference into
+adopting repositories.
 
 ## Invariants
 
 ### The contract is the source
 
 [contract.toml](.ailura/standards/contract.toml) is the source of truth for the issue and PR
-contract: sections, type-specific deltas, and taxonomy. In this repository, CI checks
-the templates against it; if they disagree, the template is wrong.
-
-```text
-CONTRACT.yml → issue/PR templates → policy/validation → GitHub workflow
-```
-
-### Adoption file contracts
-
-[docs/adoption-manifest.md](docs/adoption-manifest.md) is the source of the manifest and
-minimal lock schema definitions. Automatic adoption and lock generation are future work.
+contract. In this repository, CI checks the templates against it; if they disagree,
+the template is wrong. It is internal and never copied. Reference:
+docs/architecture.md.
 
 ### Enforcement lives in the installed workflow
 
-The published files are declarative. `CONTRACT.yml`, `ISSUE_STANDARD.md`, the
-templates, and the conventions check nothing by themselves; the validator is internal
-and not copied. In an adopting repository, the only enforcement is its installed
-`policy.yml` and the `ailuracollective/actions` workflows it calls.
+The published files are declarative; the contract and the validator are internal and
+not copied. In an adopting repository, enforcement is its installed `policy.yml` and
+the `ailuracollective/actions` workflows it calls. Details: docs/background.md,
+docs/enforcement.md.
 
 ### Issues
 
-Each issue type in the contract has exactly one template and one `title:` prefix. Do
-not derive a type from the filename: `bug.yml`, `maintenance.yml` and `investigation.yml`
-are historical. Sections and deltas are in CONTRACT.yml and ISSUE_STANDARD.md.
+Each issue type in the contract has exactly one template and one `title:` prefix; do
+not derive a type from the filename. Procedure:
+[.agents/skills/issue-writing/SKILL.md](.agents/skills/issue-writing/SKILL.md).
+Reference: docs/architecture.md.
 
 ### Pull requests
 
-`policy.yml` separates `type-labels` (the GitHub labels) from `title-types` (the title
-grammar and template resolution). Do not combine them. `breaking-change` is a title type
-and a commit marker, not an issue type, a branch type, or a `type:*` label.
-
-The body template resolves from the title, not the label. The common headings, required
-and optional, are in the organisation conventions; keep every shared heading identical.
+`policy.yml` separates `type-labels` from `title-types`; do not combine them.
+`breaking-change` is a title type and commit marker only. The body template resolves
+from the title, not the label. Procedure:
+[.agents/skills/pr-writing/SKILL.md](.agents/skills/pr-writing/SKILL.md); keep every
+shared heading identical.
 
 ### Labels
 
-`chore`, `test` and `spike` share `type:task` (why: docs/background.md). The manifest
-role, the families, and the rules for `type:*` and `complexity:*` are in the organisation
-conventions.
+Families and rules: `.ailura/standards/labels.yml`. It is the
+canonical set; an adopting repository's `.github/labels.yml` adds its own labels and may
+override fields of the standard ones. Adopters install
+`templates/.github/workflows/labels.yml`; this repository runs its own copy at
+`.github/workflows/labels.yml`, only on pushes to `main` that touch the label files.
 
 ### Release PRs and tokens
 
-Release-please PRs are exempt from PR policy by head ref
-(`release-please--branches--`), never by actor. Policy comments use
-`AILURA_PR_COMPLIANCE_TOKEN`; releases use `AILURA_RELEASE_TOKEN`. Keep them separate,
-and do not use `GITHUB_TOKEN` for either. Details: docs/releases.md.
+Release-please PRs are exempt by head ref (`release-please--branches--`), never by
+actor. Keep `AILURA_PR_COMPLIANCE_TOKEN` and `AILURA_RELEASE_TOKEN` separate, and never
+use `GITHUB_TOKEN` for either. Details: docs/releases.md.
 
 ## Security and workflows
 
-`policy.yml` checks policy without executing code from the PR head. Do not change that.
-The organisation's workflow rules are in the conventions; every job here sets
-`timeout-minutes: 10`.
+`policy.yml` never executes code from the PR head. Organization rules:
+`AGENTS.template.md`. Every job here sets `timeout-minutes: 10`.
 
 ## Editing conventions
 
 - YAML: two spaces, no tabs, no CRLF, `---` at the top, `"on":`, quoted six-digit hex
   colors without `#`, and the established family and field order. Do not let formatting
   tools rewrite `.ailura/standards/overrides.example.toml`.
-- `.ailura/standards/overrides.example.toml` is the schema of a customization record; it
-  declares and configures nothing.
-- Issue templates: preserve top-level key order, unique kebab-case field IDs,
-  required/optional semantics, and the contract's section order. A field ID is a URL
-  fragment.
-- PR templates: preserve the shared headings exactly. A new type needs its template, its
-  title/branch vocabulary, an existing `type:*` label, and every consuming policy input
-  updated.
+- `.ailura/standards/overrides.example.toml` is the reference schema of a customization
+  record, not a copied artifact; it declares and configures nothing.
+- Issue and PR templates: follow the recipes in docs/architecture.md; keep shared
+  headings identical.
 - CODEOWNERS: keep the catch-all; it owns every path nothing else names.
+- Label files: one entry per label, families in canonical order, a `[Ailura]`-prefixed
+  description, and `aliases` kept after a rename.
 
 ```sh
-uv run yamlfix -i '*.yml' -e '.cache/**' -e '.ailura/standards/overrides.example.toml' .
-uv run mdlint check --fix --select MD060 . .github
+git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix
+uv run yamllint .
+uv run rumdl check --fix .
+uv run actionlint .github/workflows/*.yml
+uv run python scripts/validate_contract.py
 taplo fmt
 ```
 
+CI also runs the schema checks; `.github/workflows/ci.yml` is authoritative.
+
 A green linter is not cross-file verification. The invariants that cross files:
-contract ↔ templates, title types ↔ PR templates, `type-labels` ↔ remote labels,
+contract ↔ templates, title types ↔ PR templates,
+contract labels ↔ `.ailura/standards/labels.yml` ↔ `type-labels`,
+`AGENTS.template.md` ↔ skills,
 release config ↔ manifest, CODEOWNERS ↔ permissions, required checks ↔ job names.
 
 ## Before changing the standard
 
 Ask whether the change affects adopting repositories, the label vocabulary, template
-structure, policy inputs, release behavior, workflow permissions, or CODEOWNERS and
-branch protection. If it does, update the documentation and validation in the same
-change.
+structure, policy inputs, release behavior, workflow permissions, or branch protection.
+If it does, update the documentation and validation in the same change.
 
 Never assume a configured rule is enforced. Check branch protection and rulesets through
 the GitHub API (docs/enforcement.md).
 
 ## Do not
 
-- Edit CONTRACT.yml without updating the templates and documentation.
-- Introduce a second issue-title vocabulary.
 - Change issue template field IDs casually.
-- Let the shared PR headings drift.
 - Put repository-specific CI commands into shared templates.
-- Exempt release PRs by actor.
-- Merge the PR and release tokens.
-- Treat a green lint run as cross-file verification.
-- Overwrite an adopting repository's customized standard without reconciling it.

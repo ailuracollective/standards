@@ -1,13 +1,14 @@
 ---
 extends: default
 
-# Tool caches and local state, none of it repository content. Listed rather than read from
-# `.gitignore`, which is local-only and absent from a fresh clone.
+# Tool caches and local state, none of it repository content. Listed explicitly rather
+# than read from `.gitignore`.
 ignore: |
   .atl/
   .cache/
   .codegraph/
   .odd/
+  .rumdl_cache/
   .venv/
   odd/
 

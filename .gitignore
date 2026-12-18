@@ -1,2 +1,5 @@
 __pycache__/
 *.py[cod]
+.rumdl_cache/
+.venv/
+*.egg-info/

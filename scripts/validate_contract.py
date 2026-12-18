@@ -2,12 +2,12 @@
 """Validate that issue and PR templates match the canonical contract.
 
 This script checks:
-1. Issue templates have the correct sections (matching CONTRACT.yml)
-2. PR templates have the correct headings (matching CONTRACT.yml)
-3. Labels named in templates exist in the label manifest when present
+1. Issue templates have the correct sections (matching contract.toml)
+2. PR templates have the correct headings (matching contract.toml)
+3. Labels named in templates exist in labels.yml when present
 4. Taxonomy mappings are consistent
-5. Complexity label policy and manifest entries match CONTRACT.yml when present
-6. Every manifest description carries the `[Ailura] ` provenance prefix when present
+5. Complexity label policy and standard label entries match contract.toml when present
+6. Every standard label description carries the `[Ailura] ` provenance prefix when present
 7. Label families keep the canonical order, the frozen `type:*` and `priority:*`
    sets, and the `family:name` separator when present
 8. Pull request template coverage: no template without a contract type, the default
@@ -16,7 +16,6 @@ This script checks:
 Exit code 0 means all validations passed. Exit code 1 means at least one validation failed.
 """
 
-import re
 import sys
 import tomllib
 from pathlib import Path
@@ -29,14 +28,12 @@ REPO_ROOT = Path(__file__).parent.parent
 LABEL_DESCRIPTION_PREFIX = "[Ailura] "
 
 # The label contract. Prose states the family rules; these sets are where a change
-# to the manifest is caught, so a count in the docs cannot rot silently.
+# to the standard label set is caught, so a count in the docs cannot rot silently.
 CANONICAL_FAMILIES = [
     "type",
     "status",
     "complexity",
-    "scope",
     "priority",
-    "ai",
     "release",
 ]
 CANONICAL_TYPE_LABELS = [
@@ -92,6 +89,10 @@ def load_labels():
     if not path.exists():
         return None
     labels = load_yaml(path)
+    names = [label["name"] for label in labels]
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    if duplicates:
+        sys.exit(f"Duplicate labels in labels.yml: {duplicates}")
     return {label["name"]: label.get("description", "") for label in labels}
 
 
@@ -134,7 +135,7 @@ def validate_issue_templates(contract, templates, labels):
                 f"Issue type '{type_name}': labels {sorted(template_labels)} != expected {sorted(expected_labels)}"
             )
 
-        # Check that all labels exist in labels.yml when a manifest is present.
+        # Check that all labels exist in labels.yml when present.
         if labels is not None:
             for label in template_labels:
                 if label not in labels:
@@ -222,22 +223,19 @@ def validate_pr_templates(contract, templates):
     common_labels = [s["label"] for s in common_sections]
     required_labels = [s["label"] for s in common_sections if s["required"]]
 
-    for type_name, type_contract in pr_contract["types"].items():
+    for type_name in pr_contract["types"]:
         template = templates.get(type_name)
         if template is None:
             errors.append(f"PR type '{type_name}': no template found")
             continue
 
         # Check headings
-        extra_labels = [s["label"] for s in type_contract.get("extra", [])]
+        extra_sections = pr_contract.get("extra", {}).get(type_name, [])
+        extra_labels = [s["label"] for s in extra_sections]
 
-        actual_headings = []
-        for line in template.split("\n"):
-            if line.startswith("## "):
-                heading = line[3:].strip()
-                # Strip "(required)" suffix for comparison
-                heading = re.sub(r"\s*\(required\)\s*$", "", heading)
-                actual_headings.append(heading)
+        actual_headings = [
+            line[3:].strip() for line in template.split("\n") if line.startswith("## ")
+        ]
 
         # Check that all required headings are present
         missing = set(required_labels) - set(actual_headings)
@@ -276,6 +274,12 @@ def validate_pr_templates(contract, templates):
             f"Unmatched pull request templates (no contract type): {sorted(orphans)}"
         )
 
+    unknown_extra = set(pr_contract.get("extra", {})) - set(pr_contract["types"])
+    if unknown_extra:
+        errors.append(
+            f"PR extra sections for unknown types: {sorted(unknown_extra)}"
+        )
+
     # The default form is the fallback body, so it carries the required common
     # headings and nothing outside the common contract.
     default_template = templates.get(DEFAULT_PR_TEMPLATE_STEM)
@@ -283,7 +287,7 @@ def validate_pr_templates(contract, templates):
         errors.append("PR default: no PULL_REQUEST_TEMPLATE.md found")
     else:
         default_headings = [
-            re.sub(r"\s*\(required\)\s*$", "", line[3:].strip())
+            line[3:].strip()
             for line in default_template.split("\n")
             if line.startswith("## ")
         ]
@@ -299,7 +303,7 @@ def validate_pr_templates(contract, templates):
     return errors
 
 
-def validate_taxonomy(contract, templates, labels):
+def validate_taxonomy(contract, labels):
     errors = []
     taxonomy = contract.get("taxonomy", {})
     issue_contract = contract.get("issue", {})
@@ -323,7 +327,7 @@ def validate_taxonomy(contract, templates, labels):
             )
 
     # Check that pr_title_to_label covers all PR types in the contract
-    pr_types_in_contract = set(pr_contract.get("types", {}).keys())
+    pr_types_in_contract = set(pr_contract.get("types", []))
     pr_types_in_mapping = set(pr_title_to_label.keys())
     missing_pr_types = pr_types_in_contract - pr_types_in_mapping
     if missing_pr_types:
@@ -341,7 +345,13 @@ def validate_taxonomy(contract, templates, labels):
             f"Taxonomy: issue_to_pr_title missing issue types: {sorted(missing_issue_types)}"
         )
 
-    # Check that issue_to_pr_title values are valid PR types or None
+    for issue_type in issue_to_pr_title:
+        if issue_type not in issue_types_in_contract:
+            errors.append(
+                f"Taxonomy: issue_to_pr_title has unknown issue type '{issue_type}'"
+            )
+
+    # Check that issue_to_pr_title values are valid PR types or an empty string
     for issue_type, pr_type in issue_to_pr_title.items():
         if not isinstance(pr_type, str):
             errors.append(
@@ -354,13 +364,22 @@ def validate_taxonomy(contract, templates, labels):
                 f"is not a valid PR type"
             )
 
-    # Check that pr_title_to_branch covers all PR types
+    # Check that pr_title_to_branch covers all PR types, and only them
     pr_title_to_branch = taxonomy.get("pr_title_to_branch", {})
     missing_branch_types = pr_types_in_contract - set(pr_title_to_branch.keys())
     if missing_branch_types:
         errors.append(
             f"Taxonomy: pr_title_to_branch missing PR types: {sorted(missing_branch_types)}"
         )
+    for pr_type, branch in pr_title_to_branch.items():
+        if pr_type not in pr_types_in_contract:
+            errors.append(
+                f"Taxonomy: pr_title_to_branch has unknown PR type '{pr_type}'"
+            )
+        if branch and (branch != branch.lower() or " " in branch):
+            errors.append(
+                f"Taxonomy: invalid branch type '{branch}' for PR type '{pr_type}'"
+            )
 
     return errors
 
@@ -401,7 +420,7 @@ def validate_label_families(labels):
     return errors
 
 
-def validate_manifest_descriptions(labels):
+def validate_label_descriptions(labels):
     errors = []
     for name, description in labels.items():
         if not description.startswith(LABEL_DESCRIPTION_PREFIX):
@@ -470,7 +489,7 @@ def validate_complexity(contract, labels):
             errors.append(f"Complexity: label '{name}' not found in labels.yml")
         elif labels is not None and description != labels.get(name):
             errors.append(
-                f"Complexity: label '{name}' description in labels.yml does not match CONTRACT.yml"
+                f"Complexity: label '{name}' description in labels.yml does not match contract.toml"
             )
 
     if actual_names != expected_names:
@@ -479,10 +498,10 @@ def validate_complexity(contract, labels):
         )
 
     if labels is not None:
-        manifest_complexity = sorted(label for label in labels if label.startswith("complexity:"))
-        if manifest_complexity != sorted(expected_names):
+        standard_complexity = sorted(label for label in labels if label.startswith("complexity:"))
+        if standard_complexity != sorted(expected_names):
             errors.append(
-                f"Complexity: labels.yml complexity labels {manifest_complexity} != expected {sorted(expected_names)}"
+                f"Complexity: labels.yml complexity labels {standard_complexity} != expected {sorted(expected_names)}"
             )
 
     return errors
@@ -497,10 +516,10 @@ def main():
     errors = []
     errors.extend(validate_issue_templates(contract, issue_templates, labels))
     errors.extend(validate_pr_templates(contract, pr_templates))
-    errors.extend(validate_taxonomy(contract, issue_templates, labels))
+    errors.extend(validate_taxonomy(contract, labels))
     if labels is not None:
         errors.extend(validate_label_families(labels))
-        errors.extend(validate_manifest_descriptions(labels))
+        errors.extend(validate_label_descriptions(labels))
     errors.extend(validate_complexity(contract, labels))
 
     if errors:

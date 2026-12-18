@@ -6,33 +6,47 @@ this file holds the reference. Why it is shaped this way: [background.md](backgr
 ## What this repository is
 
 The origin of the GitHub issue and pull request standards shared across
-`ailuracollective`. There is no application code or build; validation and unit tests are
-source-only Python.
+`ailuracollective`. There is no application code or build; validation is source-only
+Python.
 
-| File                                                           | Owns                                           | Read by                                                                |
-| -------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
-| `.ailura/standards/contract.toml`                              | the canonical issue and PR contract            | humans, agents, and CI (`scripts/validate_contract.py`)                |
-| `.ailura/standards/guides/issues.md`                           | how an issue is written                        | humans and agents drafting issues                                      |
-| `.github/ISSUE_TEMPLATE/*.yml`                                 | the forms in the issue chooser                 | GitHub                                                                 |
-| `.github/PULL_REQUEST_TEMPLATE/*.md`                           | the form per pull request type                 | GitHub                                                                 |
-| `.github/CODEOWNERS`                                           | who reviews a change                           | GitHub, via branch protection                                          |
-| `scripts/validate_contract.py`                                 | contract drift detection                       | GitHub Actions, on every pull request                                  |
-| `docs/adoption-manifest.md`                                    | manifest and minimal lock contract definitions | humans and future adoption tooling                                     |
-| `.ailura/standards/overrides.example.toml`                     | the shape of a customization record            | a reader — or a checker, once one exists                               |
-| `.github/workflows/policy.yml`                                 | the standard applied to this repository        | GitHub Actions, on every non-draft pull request and every opened issue |
-| `.github/workflows/ci.yml`                                     | lint and format checks                         | GitHub Actions, on every pull request that is not a draft              |
-| `.github/workflows/release.yml`                                | when a release is cut                          | GitHub Actions, on every push to `main`                                |
-| `release-please-config.json` + `.release-please-manifest.json` | the release type, and the current version      | release-please                                                         |
-| `.coderabbit.yaml`                                             | the advisory review bot                        | CodeRabbit                                                             |
+| File                                         | Owns                                |
+| -------------------------------------------- | ----------------------------------- |
+| `.ailura/standards/contract.toml`            | the canonical issue and PR contract |
+| `.ailura/standards/labels.yml`               | the canonical label set             |
+| `.github/ISSUE_TEMPLATE/*.yml`               | the issue forms                     |
+| `.github/PULL_REQUEST_TEMPLATE/*.md`         | the PR forms                        |
+| `.github/CODEOWNERS`                         | who reviews a change                |
+| `.github/workflows/policy.yml`               | the gate applied to this repository |
+| `.github/workflows/ci.yml`                   | lint and format checks              |
+| `.github/workflows/release.yml`              | when a release is cut               |
+| `.github/workflows/labels.yml`               | syncing this repository's labels    |
+| `release-please-config.json`                 | the release type                    |
+| `.release-please-manifest.json`              | the current version                 |
+| `.agents/skills/*/SKILL.md`                  | opt-in agent procedures             |
+| `.coderabbit.yaml`                           | the advisory review bot             |
+| `scripts/validate_contract.py`               | contract drift detection            |
+| `.ailura/standards/overrides.example.toml`   | the reference customization shape   |
 
-An adopting repository copies `.ailura/standards/contract.toml`,
-`.ailura/standards/guides/issues.md`, the issue and pull request templates, and
-`policy.yml` (inputs reconciled). It copies the `CODEOWNERS` **structure** and replaces
-every owner line. `.ailura/standards/labels.yml` is not part of this repository; label
-state is CLI-generated, not AI-managed. The validator is internal and not copied;
-`ci.yml`, `release.yml`, the release files and `.coderabbit.yaml` serve this repository
-only. `templates/` holds adoption skeletons: `AGENTS.md`, `ci.yml`, `release.yml`. Copies
-are declarative: enforcement is the installed `policy.yml` and the actions it calls.
+GitHub reads the templates and CODEOWNERS; CI reads the contract and the label set;
+release-please reads the release files; agents read the skills.
+
+An adopting repository copies the issue and pull request templates and `policy.yml`
+(inputs reconciled), and installs `AGENTS.template.md` as its root `AGENTS.md`.
+`contract.toml` stays here: it is
+internal to the standards source, and pull-request validation runs in the installed
+`ailuracollective/actions` workflow, not from a copy in the target.
+
+Agent skills are opt-in: copy `.agents/skills/<name>/SKILL.md` by hand when the
+destination's agent supports project-local skills. Labels are different:
+`.ailura/standards/labels.yml` stays here and the labels workflow reads it by URL; an
+adopting repository keeps only its optional `.github/labels.yml` overrides.
+
+The validator is internal and not copied; `ci.yml`, `release.yml`, the release files,
+`.coderabbit.yaml` and `.github/CODEOWNERS` serve this repository only. CODEOWNERS is
+optional and repository-specific. `templates/` holds the workflow skeletons `ci.yml`,
+`release.yml` and `labels.yml`; `AGENTS.template.md` is the root `AGENTS.md` skeleton.
+Copies are declarative: enforcement is the
+installed `policy.yml`, the labels workflow, and the actions they call.
 
 "Here" means this repository. "An adopting repository" means any repository that copied
 these files — there may be none, one, or many. No adopter list is kept, on purpose; a
@@ -41,11 +55,11 @@ one repository.
 
 Facts that are easy to get wrong:
 
-- **`CONTRACT.yml` is the source of truth.** Here, CI checks the templates against it; a
-  disagreeing template is wrong.
-- **`ISSUE_STANDARD.md` is documentation, not data.** It is not parsed by any tool.
-- **`.ailura/standards/labels.yml` is not part of this repository.** Label state is
-  CLI-generated, not AI-managed.
+- **`contract.toml` is the source of truth.** Here, CI checks the templates against it; a
+  disagreeing template is wrong. It is internal and never copied.
+- **Label files are declarative too.** `.ailura/standards/labels.yml` is the
+  canonical set; a repository's `.github/labels.yml` overrides it by name, and the labels
+  workflow is what applies them. Editing a file changes no remote by itself.
 - **`policy.yml` never runs code under review.** The action checks out the base branch,
   so nothing from the head reaches a runner holding a token.
 - **`release.yml` is the only workflow that writes**, and the release files are the only
@@ -53,7 +67,7 @@ Facts that are easy to get wrong:
 
 ## The canonical contract
 
-[CONTRACT.yml](../.ailura/standards/contract.toml) defines the issue sections and type deltas, the
+[contract.toml](../.ailura/standards/contract.toml) defines the issue sections and type deltas, the
 `complexity:*` policy, the PR sections and type deltas, the taxonomy between issue types,
 PR title types, branch types and labels, and the AI-agent contract.
 
@@ -64,28 +78,30 @@ uv run python scripts/validate_contract.py
 ### Contract validation
 
 `scripts/validate_contract.py` checks templates, taxonomy, and contract complexity
-policy **in this source repository only**. When a label manifest is present, it also
-checks label families and frozen label sets; without a manifest, those manifest-dependent
-checks are skipped. It cannot verify live issue labels, so complexity readiness stays
-procedural. Adopters verify templates, policy inputs, and remote labels by hand against
-their pinned revision.
+policy **in this source repository only**. When the standard label file is present, it
+also checks label families and frozen label sets; without the file, those checks are
+skipped. It cannot verify live issue labels, so complexity readiness stays procedural.
+Adopters verify templates and policy inputs by hand against their pinned revision, and
+remote labels against the merged label set.
 
 Automated releases and deployment are independent opt-in choices for the target.
 
 ### One type, one template, one title prefix
 
-Every type in CONTRACT.yml has exactly one template, whose `title:` is the type token
+Every type in contract.toml has exactly one template, whose `title:` is the type token
 plus a colon and one space.
 
-| Type          | Template            | `title:`          | `labels:` (+ `status:needs-review`) | Extra sections                                     |
-| ------------- | ------------------- | ----------------- | ----------------------------------- | -------------------------------------------------- |
-| `feat`        | `feat.yml`          | `"feat: "`        | `type:feature`                      | —                                                  |
-| `fix`         | `bug.yml`           | `"fix: "`         | `type:bug`                          | Observed behavior, Expected behavior, Reproduction |
-| `improvement` | `improvement.yml`   | `"improvement: "` | `type:improvement`                  | —                                                  |
-| `chore`       | `maintenance.yml`   | `"chore: "`       | `type:task`                         | —                                                  |
-| `test`        | `test.yml`          | `"test: "`        | `type:task`                         | —                                                  |
-| `docs`        | `docs.yml`          | `"docs: "`        | `type:documentation`                | —                                                  |
-| `spike`       | `investigation.yml` | `"spike: "`       | `type:task`                         | Question, Deliverable                              |
+| Type          | Template            | `title:`          | Extra sections                                     |
+| ------------- | ------------------- | ----------------- | -------------------------------------------------- |
+| `feat`        | `feat.yml`          | `"feat: "`        | —                                                  |
+| `fix`         | `bug.yml`           | `"fix: "`         | Observed behavior, Expected behavior, Reproduction |
+| `improvement` | `improvement.yml`   | `"improvement: "` | —                                                  |
+| `chore`       | `maintenance.yml`   | `"chore: "`       | —                                                  |
+| `test`        | `test.yml`          | `"test: "`        | —                                                  |
+| `docs`        | `docs.yml`          | `"docs: "`        | —                                                  |
+| `spike`       | `investigation.yml` | `"spike: "`       | Question, Deliverable                              |
+
+Every template applies its `type:*` label; the mapping is in the issue-writing skill.
 
 - **Some filenames do not match their type token.** The filename only drives chooser
   ordering; do not derive a type from it, and do not rename it.
@@ -98,11 +114,14 @@ plus a colon and one space.
 
 Keeping these apart is the most common source of confusion here.
 
-| Vocabulary            | Members                                                           | Where it applies                                                   |
-| --------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Label family `type:*` | `bug`, `feature`, `improvement`, `task`, `documentation`          | the PR type-label gate                                             |
-| Issue title types     | `feat`, `fix`, `improvement`, `chore`, `test`, `docs`, `spike`    | this standard and the issue chooser                                |
-| PR title types        | the pull request template filenames                               | PR titles, release tooling; branch names (minus `breaking-change`) |
+| Vocabulary            | Members                                                        |
+| --------------------- | -------------------------------------------------------------- |
+| Label family `type:*` | `bug`, `feature`, `improvement`, `task`, `documentation`       |
+| Issue title types     | `feat`, `fix`, `improvement`, `chore`, `test`, `docs`, `spike` |
+| PR title types        | the pull request template filenames                            |
+
+`type:*` feeds the PR type-label gate; issue title types drive issue titles; PR title
+types drive PR titles, branch names (minus `breaking-change`) and release tooling.
 
 - `breaking-change` is a pull request title type and a commit marker only: not an issue
   type, not a branch type, and there is deliberately no `type:breaking-change` label.
@@ -133,11 +152,11 @@ Copies drift in three layers, and the label check is where that shows;
 [background.md](background.md) explains it. What differs between copies, before copying in
 either direction:
 
-- **Manifest shape.** A bare sequence here; another may nest under `labels:`. Both parse,
-  so a mechanical copy changes the schema without failing. Port the target's header and
-  reconciliation recipe.
-- **Quote every color.** Unquoted hex resolves differently per tool and `gh label create`
-  silently receives a number.
+- **Label file shape.** A bare sequence here; another repository may nest it under
+  `labels:`. Both parse, so a mechanical copy changes the schema without failing. Port
+  the target's header and reconciliation recipe.
+- **Quote every color.** Unquoted hex resolves differently per tool and can reach the
+  API as a number.
 - **Field id casing and type.** Kebab-case here, snake_case elsewhere; only `textarea`
   here, other types are legitimate. The id is a URL fragment.
 - **`blank_issues_enabled`.** `false` here; a per-repository choice.
@@ -149,27 +168,39 @@ either direction:
 
 ### Adding an issue type
 
-1. Add it to CONTRACT.yml under `issue.types`, with `title_prefix`, `label`, `extra`.
+1. Add it to contract.toml under `issue.types`, with `title_prefix`, `label`, `extra`.
 2. Add a template with `title: "<type>: "`; the filename need not be the token.
 3. Give it the common sections plus any type-specific sections.
 4. Choose its label from `type:*`; never invent an undeclared one.
-5. Update the invariant table above.
-6. Run `uv run python scripts/validate_contract.py`.
+5. Add it to `taxonomy.issue_to_pr_title` and to the issue-writing skill's type table.
+6. Update the invariant table above.
+7. Run `uv run python scripts/validate_contract.py`.
 
 ### Adding a pull request type
 
-1. Add it to CONTRACT.yml under `pr.types`, with its `extra` sections.
+1. Add it to `pr.types`; if it has type-specific sections, add them under `[pr.extra]`
+   keyed by the type.
 2. Add `<type>.md`; the filename is the key the gate resolves.
 3. Copy the common headings verbatim, adjusting only the type-specific sections.
-4. Add it to `pr_title_to_label` (`type:task` is the catch-all).
-5. Add it to `pr_title_to_branch`; leave it null when it is not a branch type.
-6. Run `uv run python scripts/validate_contract.py`.
+4. Add it to `title-types` in `policy.yml`.
+5. Add it to `pr_title_to_label` (`type:task` is the catch-all).
+6. Add it to `pr_title_to_branch`; use an empty string when it is not a branch type.
+7. Run `uv run python scripts/validate_contract.py`.
 
 ### Labels
 
-`.ailura/standards/labels.yml` is not part of this repository. Label state is CLI-generated,
-not AI-managed. Label-related contract changes must be reflected in `contract.toml`,
-templates, docs, and validation together.
+`.ailura/standards/labels.yml` is the canonical label set. An adopting
+repository keeps optional `.github/labels.yml` overrides;
+`templates/.github/workflows/labels.yml` merges both (the project entry wins by name)
+and syncs them with `EndBug/label-sync@v2` using `delete-other-labels: true`. This
+repository runs its own copy, `.github/workflows/labels.yml`: it applies the local
+canonical file and runs only on pushes to `main` that touch it or the workflow file, so
+it cannot re-trigger itself through label events.
+
+Label-related contract changes must be reflected in `contract.toml`, templates, docs,
+validation, and `.ailura/standards/labels.yml` together. When renaming a label, keep
+the old name in `aliases`; a single sync window cannot be assumed, and without the
+alias the old label is deleted with its issue associations.
 
 ### Issue templates
 
@@ -191,15 +222,16 @@ same thing everywhere.
 
 - **Structure is universal; commands are not.** `## Verification` asks for evidence;
   name only checks CI does not already run. Each adopter replaces it when wiring CI.
-- **The required common headings appear in every file**: `## Linked issue`,
-  `## Summary`, `## Changes`, `## Verification`. `## Risk / compatibility` and
-  `## Migration` are optional and appear only where they apply. Any heading present in
-  more than one file is identical across them. A heading a template carries is required
-  in the body even when CONTRACT.yml marks the section optional; leaving it out of the
-  template is what makes it optional.
+- **The required common headings appear in every file**: `## Summary`,
+  `## Verification`. `## Risk / compatibility` is optional and appears only in
+  `breaking-change.md`. Any heading present in more than one file is identical across
+  them. A heading a template carries is required in the body even when contract.toml
+  marks the section optional; leaving it out of the template is what makes it optional.
+- **The issue reference has no heading.** The summary asks for `Closes #N` or
+  `Refs #N`; only a closing keyword closes the issue.
 - **Each pull request carries exactly one `type:*` label**, decided by the title type:
   `feat`, `fix` and `docs` have their own; the rest map to `type:task`;
-  `breaking-change` maps to none. The mapping lives in CONTRACT.yml
+  `breaking-change` maps to none. The mapping lives in contract.toml
   (`taxonomy.pr_title_to_label`), not in the templates, which carry no label.
 
 Reconciling with a repository's own templates: merge near-duplicate headings, adopt a

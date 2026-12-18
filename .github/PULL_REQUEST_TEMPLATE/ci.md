@@ -1,22 +1,12 @@
 # Continuous integration
 
-## Linked issue
-
-<!-- The issue must carry `status:ready`. Use a closing keyword on its own line; `Refs #N` does not close it. -->
-
-Closes #
-
 ## Summary
 
-<!-- What changed and why, in concise terms. -->
-
-## Changes
-
-<!-- The relevant implementation changes. -->
+<!-- What changed and why, in concise terms. Reference the primary issue with `Closes #N`; use `Refs #N` only for additional references. -->
 
 ## Verification
 
-<!-- Concrete evidence that the acceptance criteria are satisfied. -->
+<!-- Concrete evidence that the acceptance criteria hold: the command and its result, or what you inspected and saw. A claim is not evidence. -->
 
 ## Permissions and secrets
 
