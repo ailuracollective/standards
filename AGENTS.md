@@ -35,11 +35,6 @@ contract. In this repository, CI checks the templates against it; if they disagr
 the template is wrong. It is internal and never copied. Reference:
 docs/architecture.md.
 
-### Adoption file contracts
-
-[docs/adoption-manifest.md](docs/adoption-manifest.md) is the source of the manifest and
-minimal lock schema definitions. Automatic adoption and lock generation are future work.
-
 ### Enforcement lives in the installed workflow
 
 The published files are declarative; the contract and the validator are internal and

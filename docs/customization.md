@@ -31,18 +31,6 @@ the gate.** A value written there changes nothing; the gate reads the repository
 `policy.yml`. Keep this sentence through every future edit — the failure it prevents is
 silent.
 
-## Separate records, separate decisions
-
-`.ailura/standards/manifest.toml` records desired source, project, module, and capability
-choices; it is not a customization record. `.ailura/standards/manifest.lock` records the
-future CLI's completed source resolution, not a deviation, check result, or remote label
-state. See [the adoption file contracts](adoption-manifest.md).
-
-Neither adoption file changes the override rules below or duplicates label definitions.
-Labels are declared in `.ailura/standards/labels.yml` and optional
-`.github/labels.yml`; the labels workflow syncs them. Checking adoption files or editing
-`overrides.toml` does not regenerate or modify the lock.
-
 ## The deviation levels
 
 | Level | Deviation                                                                         | Process                                             |
@@ -50,7 +38,7 @@ Labels are declared in `.ailura/standards/labels.yml` and optional
 | 0     | none — an exact copy                                                              | nothing to declare                                  |
 | 1     | a label in a family the core does not use                                         | no approval                                         |
 | 2     | a core label's `color`/`description`, or a gate input's value                     | labels: edit `labels.yml`; inputs: declare a reason |
-| 3     | dropping a core label, changing an input's set, changing an adoption file's shape | issue here first; `issue:` records which one        |
+| 3     | dropping a core label, changing an input's set                                    | issue here first; `issue:` records which one        |
 
 - A label deviation is configured in `.github/labels.yml`; a gate-input deviation is
   configured in `policy.yml` and declared in `overrides.toml`.

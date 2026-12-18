@@ -17,7 +17,6 @@ source-only Python.
 | `.github/CODEOWNERS`                                           | who reviews a change                           | GitHub, via branch protection                                          |
 | `.ailura/standards/labels.yml`                                 | the canonical label set                        | `scripts/validate_contract.py`; the labels workflow in adopters        |
 | `scripts/validate_contract.py`                                 | contract drift detection                       | GitHub Actions, on every pull request                                  |
-| `docs/adoption-manifest.md`                                    | manifest and minimal lock contract definitions | humans and future adoption tooling                                     |
 | `.ailura/standards/overrides.example.toml`                     | the reference shape of a customization record  | readers in the origin; it is not copied                                |
 | `.github/workflows/policy.yml`                                 | the standard applied to this repository        | GitHub Actions, on every non-draft pull request and every opened issue |
 | `.github/workflows/ci.yml`                                     | lint and format checks                         | GitHub Actions, on every pull request that is not a draft              |

@@ -16,7 +16,7 @@
 # Keep only the sections you use:
 #
 #   input-overrides   level 2  a gate input's value
-#   structural        level 3  a gate input's set, or an adoption file's shape
+#   structural        level 3  a gate input's set
 
 # An explicit empty mapping: a comments-only file parses to None, like a truncated one.
 
@@ -34,18 +34,11 @@
 # --- Level 3 ---
 # `issue` is the ailuracollective/standards issue that approved the deviation.
 #
-# `kind: input` changes a gate input's set; `kind: manifest` captures an adoption file's
-# shape deviation from the core.
+# `kind: input` changes a gate input's set.
 #
 # [[structural]]
 # kind = "input"
 # input = "title-types"
 # value = "feat,fix,chore,docs,refactor,test,build,ci,perf,revert,style,breaking-change"
 # reason = "We do not use release automation, so release PRs are not typed."
-# issue = 13
-#
-# [[structural]]
-# kind = "manifest"
-# manifest = "nested"
-# reason = "Our adoption manifest nests [source] under [project]; the header and the reconciliation recipe are ours."
 # issue = 13

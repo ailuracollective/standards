@@ -10,8 +10,6 @@ from here.
 - [docs/architecture.md](docs/architecture.md) — file map, what is copied, what stays
   internal.
 - [docs/customization.md](docs/customization.md) — label additions and deviation levels.
-- [docs/adoption-manifest.md](docs/adoption-manifest.md) — manifest and lockfile
-  contracts.
 - [docs/enforcement.md](docs/enforcement.md) — whether a rule is actually enforced.
 - [docs/background.md](docs/background.md) — why the standard is shaped this way.
 - [docs/writing-skills.md](docs/writing-skills.md) — opt-in issue and PR writing skills.
@@ -28,8 +26,7 @@ from here.
 
 ## Adopting it
 
-Adoption is manual. Copy rules are in docs/architecture.md; the manifest and lock
-contracts are in docs/adoption-manifest.md.
+Adoption is manual. Copy rules are in docs/architecture.md.
 
 ## Licence
 
