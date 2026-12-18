@@ -10,6 +10,8 @@ from here.
 - [docs/architecture.md](docs/architecture.md) — file map, what is copied, what stays
   internal.
 - [docs/enforcement.md](docs/enforcement.md) — whether a rule is actually enforced.
+- [docs/security-engineering-standard.md](docs/security-engineering-standard.md) — central
+  security engineering requirements for Ailura-maintained projects; not an adopter artifact.
 - [docs/background.md](docs/background.md) — why the standard is shaped this way.
 - [docs/releases.md](docs/releases.md) — releases and the tokens they use.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to change the standard.
