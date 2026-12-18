@@ -1,33 +1,24 @@
 ---
 name: Installers
 
-# Exercises the installers, read-only and with no secrets. On a pull request
-# that touches them it runs directly; on main it runs after CI succeeds, on the
-# revision CI validated. `workflow_run` always uses this file from the default
-# branch, which is why the pull_request trigger exists too.
+# Exercises the installers after CI succeeds on any branch, read-only and with
+# no secrets. `workflow_run` always uses this file from the default branch, so
+# the pull request that introduces a change to it is the one run it cannot see.
 
 "on":
-  pull_request:
-    paths:
-      - scripts/**
-      - .ailura/standards/adoption.toml
-      - .github/workflows/installers.yml
   workflow_run:
     workflows: [CI]
     types: [completed]
-    branches: [main]
 permissions: {}
 
 concurrency:
-  group: installers-${{ github.event.workflow_run.head_sha || github.ref }}
+  group: installers-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: true
 
 jobs:
   posix:
     name: install.sh
-    if: >-
-      github.event_name == 'pull_request' ||
-      github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -36,7 +27,7 @@ jobs:
       - name: Check out the tested revision
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
 
       - name: Install into a temporary repository
@@ -52,9 +43,7 @@ jobs:
 
   powershell:
     name: install.ps1
-    if: >-
-      github.event_name == 'pull_request' ||
-      github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
@@ -63,7 +52,7 @@ jobs:
       - name: Check out the tested revision
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
 
       - name: Install into a temporary repository

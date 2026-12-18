@@ -24,7 +24,8 @@ Report drift and exit 1 on missing files or a differing managed file; never writ
 Apply the copies. This is the default when no other option is given.
 
 .PARAMETER OptIn
-Include an opt-in artifact (repeatable), for example skill-pr-writing or standard-sync-workflow.
+Include one or more opt-in artifacts as a comma-separated list, for example
+-OptIn skill-pr-writing,standard-sync-workflow.
 
 .PARAMETER ApplyReconciled
 With -Write, overwrite reconciled files that differ.
@@ -67,8 +68,16 @@ function Get-PythonCandidate {
       "-c",
       "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)"
     )
-    & $candidate.Exe @all 2>$null
-    if ($LASTEXITCODE -eq 0) { return $candidate }
+    $exitCode = 1
+    try {
+      & $candidate.Exe @all 2>$null
+      $exitCode = $LASTEXITCODE
+    } catch {
+      # $PSNativeCommandUseErrorActionPreference can promote a nonzero exit to
+      # a terminating error; try the next candidate instead of stopping.
+      continue
+    }
+    if ($exitCode -eq 0) { return $candidate }
   }
   throw "Python 3.11+ is required; install it or set PYTHON."
 }
