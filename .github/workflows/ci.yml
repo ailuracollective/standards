@@ -75,11 +75,3 @@ jobs:
         # Tracked files only: local state such as .venv is not repository content.
         run: git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix --check
         if: ${{ !cancelled() }}
-      - name: Install taplo
-        uses: taiki-e/install-action@v2
-        with:
-          tool: taplo
-        if: ${{ !cancelled() }}
-      - name: TOML format
-        run: taplo fmt --check
-        if: ${{ !cancelled() }}

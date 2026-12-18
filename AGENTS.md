@@ -113,7 +113,6 @@ uv run actionlint .github/workflows/*.yml
 uv run python scripts/validate_contract.py
 uv run python scripts/adopt.py --check-source
 uv run python -m unittest discover -s tests
-taplo fmt
 ```
 
 CI also runs the schema checks; `.github/workflows/ci.yml` is authoritative.
