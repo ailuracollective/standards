@@ -3,6 +3,10 @@
 # The default form is not a title type; it is resolved by the gate fallback.
 DEFAULT_PR_TEMPLATE_STEM = "PULL_REQUEST_TEMPLATE"
 
+# The one location the templates are loaded from, and the default form inside it.
+PR_TEMPLATE_DIR = ".github/PULL_REQUEST_TEMPLATE"
+DEFAULT_PR_TEMPLATE = f"{PR_TEMPLATE_DIR}/{DEFAULT_PR_TEMPLATE_STEM}.md"
+
 
 def validate_pr_templates(contract, templates):
     errors = []

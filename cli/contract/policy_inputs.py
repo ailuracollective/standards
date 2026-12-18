@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from .pr_templates import DEFAULT_PR_TEMPLATE, PR_TEMPLATE_DIR
+
 
 def _action_inputs(policy, job_id, action):
     """The `with:` mapping of the step calling `action` in `job_id`, or None."""
@@ -53,11 +55,15 @@ def validate_policy_inputs(contract, labels, policy, root: Path):
             errors.append("Policy: pull-request step has no template-dir")
         elif not (root / template_dir).is_dir():
             errors.append(f"Policy: template-dir {template_dir!r} does not exist")
+        elif Path(template_dir) != Path(PR_TEMPLATE_DIR):
+            errors.append(f"Policy: template-dir {template_dir!r} != loaded directory {PR_TEMPLATE_DIR!r}")
         default_template = pr_inputs.get("default-template")
         if not default_template:
             errors.append("Policy: pull-request step has no default-template")
         elif not (root / default_template).is_file():
             errors.append(f"Policy: default-template {default_template!r} does not exist")
+        elif Path(default_template) != Path(DEFAULT_PR_TEMPLATE):
+            errors.append(f"Policy: default-template {default_template!r} != default form {DEFAULT_PR_TEMPLATE!r}")
 
         if pr_inputs.get("enable-body-structure") is False:
             errors.append("Policy: enable-body-structure is false but the contract requires PR body headings")

@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 
 from ..paths import REPO_ROOT
+from .pr_templates import PR_TEMPLATE_DIR
 
 
 class ContractError(Exception):
@@ -42,7 +43,7 @@ def load_issue_templates():
 
 def load_pr_templates():
     templates = {}
-    template_dir = REPO_ROOT / ".github" / "PULL_REQUEST_TEMPLATE"
+    template_dir = REPO_ROOT / PR_TEMPLATE_DIR
     for path in template_dir.glob("*.md"):
         template = path.read_text()
         templates[path.stem] = template

@@ -51,6 +51,8 @@ def root(tmp_path):
     template_dir = tmp_path / ".github" / "PULL_REQUEST_TEMPLATE"
     template_dir.mkdir(parents=True)
     (template_dir / "PULL_REQUEST_TEMPLATE.md").write_text("## Summary\n", encoding="utf-8")
+    # An existing file that is not the default form: existence alone must not pass.
+    (tmp_path / "README.md").write_text("# Repository\n", encoding="utf-8")
     return tmp_path
 
 
@@ -74,7 +76,9 @@ def test_matching_policy_passes(root):
         ({"type-labels": "type:feature"}, "type-labels"),
         ({"approved-label": "status:needs-review"}, "approved-label"),
         ({"template-dir": ".github/missing"}, "template-dir"),
+        ({"template-dir": "."}, "template-dir"),
         ({"default-template": ".github/PULL_REQUEST_TEMPLATE/missing.md"}, "default-template"),
+        ({"default-template": "README.md"}, "default-template"),
         ({"enable-body-structure": False}, "enable-body-structure"),
     ],
 )
