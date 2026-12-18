@@ -7,8 +7,8 @@
 # so the manifest stays the single source of truth.
 #
 # Uses uv when available: it runs the CLI in a cached ephemeral environment
-# with pydantic and cyclopts. Otherwise the Python that runs it needs them:
-#   pip install pydantic cyclopts
+# with pydantic and cyclopts. Otherwise it installs them into a temporary
+# directory with pip when the chosen Python lacks them.
 #
 # Works on any POSIX shell, including Git Bash, WSL and MSYS2 on Windows.
 
@@ -19,6 +19,7 @@ REF=main
 SOURCE=
 TARGET=.
 TMP=
+DEPS=
 
 usage() {
   cat <<'EOF'
@@ -26,8 +27,8 @@ usage: install.sh [TARGET] [--ref REF | --source DIR] [--] [ADOPT OPTIONS]
 
 Copy the shared ailuracollective standard into TARGET (default: .).
 
-Uses uv when available; otherwise requires pydantic and cyclopts:
-pip install pydantic cyclopts
+Uses uv when available; otherwise installs pydantic and cyclopts with pip
+if they are missing.
 
   --ref REF      standards revision to download (default: main)
   --source DIR   use a local standards checkout instead of downloading
@@ -42,6 +43,7 @@ EOF
 # shellcheck disable=SC2329
 cleanup() {
   [ -z "$TMP" ] || rm -rf "$TMP"
+  [ -z "$DEPS" ] || rm -rf "$DEPS"
 }
 trap cleanup EXIT HUP INT TERM
 
@@ -140,10 +142,16 @@ if command -v uv >/dev/null 2>&1; then
 else
   # The package lives at the standards checkout root; run it as a module.
   if ! "$PYTHON" -c 'import pydantic, cyclopts' >/dev/null 2>&1; then
-    echo "error: the adoption CLI needs pydantic and cyclopts in $PYTHON" >&2
-    echo "       pip install pydantic cyclopts, or install uv and rerun" >&2
-    exit 1
+    DEPS=$(mktemp -d)
+    echo "Installing pydantic and cyclopts into $DEPS..."
+    if ! "$PYTHON" -m pip install --quiet --disable-pip-version-check \
+      --target "$DEPS" 'pydantic==2.13.5' 'cyclopts==5.8.0'; then
+      echo "error: could not install pydantic and cyclopts with $PYTHON" >&2
+      echo "       install them yourself or install uv and rerun" >&2
+      exit 1
+    fi
   fi
-  PYTHONPATH="$SOURCE${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON" -m cli.adoption.cli "$TARGET" "$@" || status=$?
+  PYTHONPATH="${DEPS:+$DEPS:}$SOURCE${PYTHONPATH:+:$PYTHONPATH}" \
+    "$PYTHON" -m cli.adoption.cli "$TARGET" "$@" || status=$?
 fi
 exit "$status"
