@@ -12,6 +12,7 @@ Python.
 | File                                       | Owns                                |
 | ------------------------------------------ | ----------------------------------- |
 | `.ailura/standards/contract.toml`          | the canonical issue and PR contract |
+| `.ailura/standards/adoption.toml`          | the adopter file set                |
 | `.ailura/standards/labels.yml`             | the canonical label set             |
 | `.github/ISSUE_TEMPLATE/*.yml`             | the issue forms                     |
 | `.github/PULL_REQUEST_TEMPLATE/*.md`       | the PR forms                        |
@@ -25,6 +26,8 @@ Python.
 | `.agents/skills/*/SKILL.md`                | opt-in agent procedures             |
 | `.coderabbit.yaml`                         | the advisory review bot             |
 | `scripts/validate_contract.py`             | contract drift detection            |
+| `scripts/adopt.py`                         | copying the adopter file set        |
+| `tests/test_adopt.py`                      | behavior of the adoption script     |
 | `.ailura/standards/overrides.example.toml` | the reference customization shape   |
 | `todo/`                                    | non-normative writing guidance      |
 
@@ -33,12 +36,15 @@ release-please reads the release files; agents read the skills.
 
 An adopting repository copies the issue and pull request templates and `policy.yml`
 (inputs reconciled), and installs `AGENTS.template.md` as its root `AGENTS.md`.
+`scripts/adopt.py` performs that copy from a checkout of this repository: it reads
+`.ailura/standards/adoption.toml`, fills in what is missing, overwrites only `managed`
+files, and reports `reconciled` ones for a human merge. It is a dry run by default.
 `contract.toml` stays here: it is
 internal to the standards source, and pull-request validation runs in the installed
 `ailuracollective/actions` workflow, not from a copy in the target.
 
-Agent skills are opt-in: copy `.agents/skills/<name>/SKILL.md` by hand when the
-destination's agent supports project-local skills. Labels are different:
+Agent skills are opt-in: `adopt.py --opt-in` copies `.agents/skills/<name>/SKILL.md` when
+the destination's agent supports project-local skills. Labels are different:
 `.ailura/standards/labels.yml` stays here and the labels workflow reads it by URL; an
 adopting repository keeps only its optional `.github/labels.yml` overrides.
 
@@ -46,7 +52,8 @@ The validator is internal and not copied; `todo/` holds non-normative guidance, 
 copied; `ci.yml`, `release.yml`, the release files, `.coderabbit.yaml` and
 `.github/CODEOWNERS` serve this repository only. CODEOWNERS is
 optional and repository-specific. `templates/` holds the workflow skeletons `ci.yml`,
-`release.yml` and `labels.yml`; `AGENTS.template.md` is the root `AGENTS.md` skeleton.
+`release.yml`, `labels.yml` and `standard-sync.yml`; `AGENTS.template.md` is the root
+`AGENTS.md` skeleton.
 Copies are declarative: enforcement is the
 installed `policy.yml`, the labels workflow, and the actions they call.
 
@@ -166,6 +173,48 @@ either direction:
   it, or have none. The action defaults to the beside-the-directory path, so the inside
   layout must set `default-template`.
 
+## The adoption manifest
+
+[adoption.toml](../.ailura/standards/adoption.toml) is the record of every artifact an
+adopting repository copies, and the only place that list is maintained. Each entry has a
+mode:
+
+| Mode         | Meaning                                                                 |
+| ------------ | ----------------------------------------------------------------------- |
+| `managed`    | the standard owns the file; a difference is overwritten                 |
+| `reconciled` | copied once, then merged by hand; a difference is reported, not written |
+
+`opt_in = true` artifacts (the skills, the `ci.yml`/`release.yml`/`standard-sync.yml`
+workflows) are skipped unless `--opt-in NAME` selects them. `exclude` keeps a
+per-repository file out of a directory artifact, such as `config.yml` and its
+`blank_issues_enabled`.
+
+```sh
+uv run python scripts/adopt.py --list                 # what is shared
+uv run python scripts/adopt.py ../my-repo --check     # drift, no writes
+uv run python scripts/adopt.py ../my-repo --write     # apply
+uv run python scripts/adopt.py ../my-repo --write --apply-reconciled
+```
+
+The script never deletes: a file in the target the manifest does not name is left alone.
+It copies from a local checkout, so the revision is whatever that checkout is at;
+`--source` points it at another one and the report prints the source revision. `--check`
+treats a missing file and a differing `managed` file as drift; a differing reconciled
+file is reported because it is expected to differ (policy inputs, `AGENTS.md`, template
+wording).
+
+### Syncing an adopter
+
+[templates/.github/workflows/standard-sync.yml](../templates/.github/workflows/standard-sync.yml)
+is the optional pull-model sync, installed as `.github/workflows/standard-sync.yml` with
+`--opt-in standard-sync-workflow`. On a schedule (or manual dispatch) it checks out this
+repository at a pinned ref, runs `adopt.py --write` in the adopter, and opens a draft pull
+request with the literal copy. Reconciled files that differ are listed in the pull
+request body and never overwritten. It needs its own `AILURA_SYNC_TOKEN` (contents and
+pull-requests write): a pull request opened with `GITHUB_TOKEN` does not trigger CI. The
+policy gate is written for human pull requests and this one has no linked issue, so the
+adopter must exempt the `standards/sync` head ref or merge with its automation bypass.
+
 ## Recipes
 
 ### Adding an issue type
@@ -199,10 +248,12 @@ and syncs them with `EndBug/label-sync@v2` using `delete-other-labels: true`.
 Both workflows also run on pull requests that touch a label file, with the same
 configuration and `dry-run: true`: the action prints the labels it would create, update
 or delete and writes nothing, so an invalid or surprising change is visible before
-merge. The write job runs only on pushes (or manual dispatch in adopters). This
-repository runs its own copy, `.github/workflows/labels.yml`: it applies the local
-canonical file and runs on `main` only when that file or the workflow changes, so it
-cannot re-trigger itself through label events.
+merge. The write job runs on pushes, manual dispatch and, in adopters, a weekly
+schedule: the standard set is read by URL, so a change made here reaches them only when
+their workflow runs. This repository runs its own copy,
+`.github/workflows/labels.yml`: it applies the local canonical file and runs on `main`
+only when that file or the workflow changes, so it cannot re-trigger itself through
+label events.
 
 Label-related contract changes must be reflected in `contract.toml`, templates, docs,
 validation, and `.ailura/standards/labels.yml` together. When renaming a label, keep

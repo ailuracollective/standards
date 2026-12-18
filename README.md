@@ -19,15 +19,17 @@ from here.
 
 ## What this repository does not do
 
-- It does not propagate the standard files: copies are manual and drift by default.
-  Labels are the exception, read from here by URL.
+- It does not push the standard files: `scripts/adopt.py` copies them from a checkout,
+  or an optional sync workflow in the adopter opens a pull request with the copy.
+  Copies drift by default; labels are the exception, read from here by URL.
 - It does not track adopters; a list would go stale.
 - It cannot require its own gate: one account holds write access, so the policy job is
   not a required check.
 
 ## Adopting it
 
-Adoption is manual. Copy rules are in docs/architecture.md.
+Adoption is manual: run `scripts/adopt.py` from a checkout against the target
+repository. Copy rules are in docs/architecture.md.
 
 ## License
 

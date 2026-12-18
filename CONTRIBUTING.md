@@ -55,6 +55,10 @@ their workflow. Check, do not assume:
 gh api /repos/ailuracollective/REPO/labels?per_page=100
 ```
 
+When a shared artifact is added, renamed or moved, update
+`.ailura/standards/adoption.toml` in the same change: it is the record of what adopters
+must copy. `uv run python scripts/adopt.py --check-source` verifies it against the tree.
+
 None of these steps can be verified from here, because this repository does not track
 who adopted it (see [docs/background.md](docs/background.md)). Finishing a change means
 asking.

@@ -36,7 +36,9 @@ jobs:
         run: uv run rumdl check .
         if: ${{ !cancelled() }}
       - name: Workflow schema
-        run: uv run check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml
+        run: |
+          uv run check-jsonschema --builtin-schema vendor.github-workflows \
+            .github/workflows/*.yml templates/.github/workflows/*.yml
         if: ${{ !cancelled() }}
       - name: Issue form schema
         # `config.yml` is the chooser, not a form, and has its own schema below.
@@ -51,6 +53,13 @@ jobs:
         # Validates that issue and PR templates match the canonical contract (contract.toml).
         run: uv run python scripts/validate_contract.py
         if: ${{ !cancelled() }}
+      - name: Adoption manifest
+        # Every artifact an adopting repository copies is declared and exists.
+        run: uv run python scripts/adopt.py --check-source
+        if: ${{ !cancelled() }}
+      - name: Adoption script tests
+        run: uv run python -m unittest discover -s tests
+        if: ${{ !cancelled() }}
       - name: release-please schema
         # Pinned to a tag: `main` changes under the repository and fails it for no change of its own.
         run: |
@@ -60,7 +69,7 @@ jobs:
         if: ${{ !cancelled() }}
       - name: actionlint
         # `uv run` puts the venv on PATH, so actionlint finds the pinned shellcheck and pyflakes.
-        run: uv run actionlint .github/workflows/*.yml
+        run: uv run actionlint .github/workflows/*.yml templates/.github/workflows/*.yml
         if: ${{ !cancelled() }}
       - name: yamlfix
         # Tracked files only: local state such as .venv is not repository content.
