@@ -1,9 +1,26 @@
 # AGENTS.md
 
-> **Template.** Replace every `TODO`, then delete this banner and the `TODO`s. An
-> incomplete `AGENTS.md` must not be read as the whole truth. § Agent instructions,
-> § Security and workflows and § Completion requirements are shared contracts; do not
-> rewrite them.
+> **Template.** Replace every `TODO`, run the adoption checks below, then delete this
+> banner, the checks and the `TODO`s. An incomplete `AGENTS.md` must not be read as the
+> whole truth. § Agent instructions and § Security and workflows are shared contracts;
+> do not rewrite them.
+
+Adoption checks (delete this block when done; the standards guidance keeps a copy):
+
+- [ ] No placeholder marker remains anywhere in the file.
+- [ ] Every linked file exists at the path given.
+- [ ] Every section is true of this repository, with nothing left from the template.
+- [ ] Every departure from the standards appears in § Repository conventions with a reason.
+- [ ] Every command named in § Repository conventions runs here as written.
+- [ ] This repository's own definition of done is recorded, if it has one.
+
+```sh
+grep -nE 'TO[D]O' AGENTS.md                                  # expect no output
+grep -oE '\]\([^)]+\)' AGENTS.md | tr -d ']()' | while read -r p; do
+  case "$p" in http*|\#*) continue ;; esac
+  [ -e "${p%%#*}" ] || echo "MISSING: $p"
+done
+```
 
 TODO: one line saying what this repository is and who reads this file.
 
@@ -13,9 +30,9 @@ TODO: one line saying what this repository is and who reads this file.
 
 - Every repository has an `AGENTS.md` at its root. Read the nearest one above the file
   you are editing; the deeper file wins for the paths it covers.
-- When unsure how to write something, consult the guidance in
-  <https://github.com/ailuracollective/standards/tree/main/todo>; it is advice, never
-  contract.
+- When unsure how to write something, see
+  [how to do](https://github.com/ailuracollective/standards/tree/main/todo); it is advice,
+  never contract.
 - Open every pull request as a draft.
 - Record repository-specific rules, and every departure from the organization
   standards, in this file with a reason.
@@ -53,26 +70,3 @@ TODO: the repository-specific facts an agent needs, kept short:
 - Pull requests: branch naming, commit convention, title format, sections, label,
   reviewer.
 - References: files to read before working, and why.
-
-## Completion requirements
-
-A repository's `AGENTS.md` is **valid** when every line below holds; this section is not
-deleted when the file is completed.
-
-- [ ] No placeholder marker remains anywhere in the file.
-- [ ] Every linked file exists at the path given.
-- [ ] Every section is true of this repository, with nothing left from the template.
-- [ ] Every departure from the standards appears in § Repository conventions with a
-      reason.
-- [ ] Every command named in § Repository conventions runs here as written.
-- [ ] This repository's own definition of done is recorded, if it has one.
-
-Check them by hand:
-
-```sh
-grep -nE 'TO[D]O' AGENTS.md                                  # expect no output
-grep -oE '\]\([^)]+\)' AGENTS.md | tr -d ']()' | while read -r p; do
-  case "$p" in http*|\#*) continue ;; esac
-  [ -e "${p%%#*}" ] || echo "MISSING: $p"
-done
-```

@@ -11,8 +11,8 @@ This file is read on every task, so anything conditional belongs in `docs/`
 instead. Never read `uv.lock`, `.git/` or `.rumdl_cache/` as context; scope
 searches with `rg` instead of reading everything.
 
-When unsure how something should be written, consult `todo/`: it holds recommended
-shapes and is guidance, never contract.
+When unsure how something should be written, see [how to do](todo/README.md): it holds
+recommended shapes and is guidance, never contract.
 
 ## Repository
 

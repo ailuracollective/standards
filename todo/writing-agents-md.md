@@ -47,10 +47,22 @@ are contracts and are kept verbatim.
 | Step-by-step procedure for one task     | `.agents/skills/<name>/SKILL.md` |
 | Durable conclusion from past sessions   | Engram (`mem_save`)              |
 
-## Checklist
+## Adoption checks
 
-- [ ] No placeholder marker remains.
-- [ ] Every linked file exists.
-- [ ] Every line is true of this repository.
-- [ ] Every command runs here.
-- [ ] Nothing conditional is inline.
+Run these before deleting the template banner, then delete the block from the file:
+
+- [ ] No placeholder marker remains anywhere in the file.
+- [ ] Every linked file exists at the path given.
+- [ ] Every section is true of this repository, with nothing left from the template.
+- [ ] Every departure from the standard appears in a local section with a reason.
+- [ ] Every command named in the file runs here as written.
+- [ ] The repository's own definition of done is recorded, if it has one.
+- [ ] Nothing conditional is inline; it links to `docs/` instead.
+
+```sh
+grep -nE 'TO[D]O' AGENTS.md                                  # expect no output
+grep -oE '\]\([^)]+\)' AGENTS.md | tr -d ']()' | while read -r p; do
+  case "$p" in http*|\#*) continue ;; esac
+  [ -e "${p%%#*}" ] || echo "MISSING: $p"
+done
+```
