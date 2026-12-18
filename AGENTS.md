@@ -107,6 +107,9 @@ reusable-workflow call job cannot set one.
 - CODEOWNERS: keep the catch-all; it owns every path nothing else names.
 - Label files: one entry per label, families in canonical order, a `[Ailura]`-prefixed
   description, and `aliases` kept after a rename.
+- External references are supplemental: keep essential Ailura rules stated in this
+  repository, link external material only for deeper or authoritative detail, and never
+  copy third-party documentation wholesale.
 
 ```sh
 git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix

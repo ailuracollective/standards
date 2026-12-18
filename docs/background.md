@@ -84,8 +84,9 @@ than the contract and is never enforceable, so copying it into every adopter wou
 text that no check holds them to and that drifts silently.
 
 Keeping it in the origin, under `todo/` and referenced from the templates and docs, gives
-every project one current copy. The cost is the same as the labels: a reader needs the
-URL, and an offline copy goes stale.
+every project one current copy. The cost is the same as the labels: an offline reader
+cannot follow the URL. Because the advice is supplemental and never contract, nothing
+required becomes unavailable with it.
 
 ## Why the action is pinned to a tag
 

@@ -52,7 +52,9 @@ The gate is not implemented here: `.github/workflows/policy.yml` calls
 and `ailuracollective/actions/triage@v2` (`status:needs-review` on opened issues). They are
 the only references here or in `templates/`; the optional sync workflow
 (`templates/.github/workflows/standard-sync.yml`) copies `policy.yml` to adopters, who
-merge the reconciled file by hand.
+merge the reconciled file by hand. The action's code and full input reference live in
+[`ailuracollective/actions`](https://github.com/ailuracollective/actions); the
+compatibility expectations below are what bind references here.
 
 Every reference is a major tag, never a branch: `v2` moves with compatible fixes, and a
 new major is required for anything that renames or redefines an input `policy.yml` passes,

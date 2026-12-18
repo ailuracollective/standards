@@ -38,6 +38,16 @@ Python.
 GitHub reads the templates and CODEOWNERS; CI reads the contract and the label set;
 release-please reads the release files; agents read the skills.
 
+## Normative and supplemental references
+
+Normative, repository-owned rules live here: `AGENTS.md`/`AGENTS.template.md`, the
+contract and templates, `.ailura/standards/labels.yml`, the skills, and `docs/`. External
+references are supplemental. `todo/` is optional advice, never contract, and third-party
+projects such as `ailuracollective/actions` or release-please define their own behavior.
+The Ailura-side requirement this repository relies on is stated locally, with a link for
+deeper or authoritative detail, so an external page moving or disappearing cannot remove
+required behavior.
+
 The validators live in `cli/`, split by responsibility into `adoption/` (manifest,
 planning, applying), `contract/` (one module per checked domain) and `workflows/`
 (loading and invariants). They run as modules, e.g. `uv run python -m cli.contract.cli`.

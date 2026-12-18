@@ -32,8 +32,9 @@ a tag or full commit SHA pins one revision until the adopter bumps it.
 
 ## The release pull request is exempt by head ref
 
-Its head ref is `release-please--branches--<branch>` — hardcoded in
-`src/util/branch-name.ts`, not configurable — with no type segment, no linked issue, no
+Its head ref is `release-please--branches--<branch>` — hardcoded in release-please's
+[`src/util/branch-name.ts`](https://github.com/googleapis/release-please/blob/main/src/util/branch-name.ts),
+not configurable — with no type segment, no linked issue, no
 template body and no `type:*` label. It cannot satisfy the policy checks, so
 `policy.yml` skips the pull request policy job with:
 
