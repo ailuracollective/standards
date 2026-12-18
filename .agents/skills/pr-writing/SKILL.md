@@ -30,14 +30,16 @@ is optional.
 
 ## 3. Fill the body
 
-- `## Summary`: what changed and why, as a short list when it helps. Reference the
-  primary issue with `Closes #N` (`Refs #N` for additional references); there is no
-  separate linked-issue heading.
+- `## Summary`: what changed and why, in the imperative, as a short list when it helps.
+  Reference the primary issue with `Closes #N` (`Refs #N` for additional references);
+  there is no separate linked-issue heading.
 - `## Verification`: evidence that the acceptance criteria hold, not a claim: a command
-  and its result, or what you inspected and saw. Name only checks CI does not already
-  run, and never a command the repository cannot run.
+  and its result, or what you inspected and saw. When it applies, give before and after
+  (the failing output and the passing one). Name only checks CI does not already run,
+  and never a command the repository cannot run.
 - Risk and type-specific sections: fill every heading the template carries, with the
-  evidence it asks for, even when the answer is "none".
+  evidence it asks for, even when the answer is "none". For risk, say whether the change
+  is a one-way door (hard to reverse) or a two-way one, and its blast radius.
 
 ## 4. Label and open
 
