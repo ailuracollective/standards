@@ -1,0 +1,55 @@
+"""Read the contract, templates and labels from the repository."""
+
+import tomllib
+from pathlib import Path
+
+import yaml
+
+from ..paths import REPO_ROOT
+
+
+class ContractError(Exception):
+    pass
+
+
+def load_yaml(path: Path):
+    with open(path) as f:
+        return yaml.safe_load(f)
+
+
+def load_contract():
+    with open(REPO_ROOT / ".ailura" / "standards" / "contract.toml", "rb") as f:
+        return tomllib.load(f)
+
+
+def load_issue_templates():
+    templates = {}
+    template_dir = REPO_ROOT / ".github" / "ISSUE_TEMPLATE"
+    for path in template_dir.glob("*.yml"):
+        if path.name == "config.yml":
+            continue
+        template = load_yaml(path)
+        templates[path.stem] = template
+    return templates
+
+
+def load_pr_templates():
+    templates = {}
+    template_dir = REPO_ROOT / ".github" / "PULL_REQUEST_TEMPLATE"
+    for path in template_dir.glob("*.md"):
+        template = path.read_text()
+        templates[path.stem] = template
+    return templates
+
+
+def load_labels():
+    path = REPO_ROOT / ".ailura" / "standards" / "labels.yml"
+    if not path.exists():
+        return None
+    labels = load_yaml(path)
+    names = [label["name"] for label in labels]
+    # A duplicate name would silently shadow an entry downstream.
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    if duplicates:
+        raise ContractError(f"Duplicate labels in labels.yml: {duplicates}")
+    return {label["name"]: label.get("description", "") for label in labels}

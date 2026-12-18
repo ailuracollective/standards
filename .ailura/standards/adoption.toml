@@ -1,7 +1,7 @@
 # `.ailura/standards/adoption.toml` — the adopter file set.
 #
 # Every artifact an adopting repository copies from this repository, and how.
-# Read by `scripts/adopt.py`; internal to the standards source, never copied.
+# Read by `cli.adoption`; internal to the standards source, never copied.
 #
 #   managed     the standard owns the file: a difference is overwritten
 #   reconciled  copied once, then merged by hand: a difference is reported and

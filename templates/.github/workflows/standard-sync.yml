@@ -2,7 +2,7 @@
 name: Sync standards
 
 # Template: install as `.github/workflows/standard-sync.yml` in an adopting
-# repository with `scripts/adopt.py --opt-in standard-sync-workflow` from
+# repository with `python -m cli.adoption.cli --opt-in standard-sync-workflow` from
 # ailuracollective/standards.
 #
 # It copies the shared standard literally and opens a draft pull request with
@@ -109,13 +109,15 @@ jobs:
       - name: Check drift
         run: |
           set -euo pipefail
+          # The standards checkout holds the `cli` package.
+          export PYTHONPATH="$PWD/.standards${PYTHONPATH:+:$PYTHONPATH}"
           opt_in_args=()
           if [ -n "$STANDARDS_OPT_IN" ]; then
             opt_in_args=(--opt-in "$STANDARDS_OPT_IN")
           fi
           # A missing file or a managed file that differs fails; a differing
           # reconciled file is only reported. No secrets in this job.
-          python3 .standards/scripts/adopt.py . --check "${opt_in_args[@]}"
+          python3 -m cli.adoption.cli . --check "${opt_in_args[@]}"
 
   sync:
     name: Sync standards
@@ -144,6 +146,8 @@ jobs:
         id: apply
         run: |
           set -euo pipefail
+          # The standards checkout holds the `cli` package.
+          export PYTHONPATH="$PWD/.standards${PYTHONPATH:+:$PYTHONPATH}"
           standards_sha=$(git -C .standards rev-parse --short HEAD)
           echo "standards_sha=$standards_sha" >> "$GITHUB_OUTPUT"
 
@@ -153,11 +157,11 @@ jobs:
           fi
 
           # Reconcile list first: the copy below leaves those files untouched.
-          python3 .standards/scripts/adopt.py . --check "${opt_in_args[@]}" \
+          python3 -m cli.adoption.cli . --check "${opt_in_args[@]}" \
             > "$RUNNER_TEMP/check.log" || true
           grep '^reconcile ' "$RUNNER_TEMP/check.log" > "$RUNNER_TEMP/reconcile.log" || true
 
-          python3 .standards/scripts/adopt.py . --write "${opt_in_args[@]}" \
+          python3 -m cli.adoption.cli . --write "${opt_in_args[@]}" \
             > "$RUNNER_TEMP/adopt.log"
           cat "$RUNNER_TEMP/adopt.log"
 

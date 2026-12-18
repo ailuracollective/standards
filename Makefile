@@ -40,34 +40,36 @@ workflows: ## Validate workflow schemas, expressions and invariants
 	$(UV) run check-jsonschema --builtin-schema vendor.github-workflows \
 		.github/workflows/*.yml templates/.github/workflows/*.yml
 	$(UV) run actionlint .github/workflows/*.yml templates/.github/workflows/*.yml
-	$(UV) run python scripts/validate_workflows.py
+	$(UV) run python -m cli.workflows.cli
 
-python: ## Lint Python
-	$(UV) run pyflakes scripts/*.py tests/*.py
+python: ## Lint and format-check Python
+	$(UV) run pylint cli
+	$(UV) run black --check .
 
 shell: ## Lint shell scripts
 	$(UV) run shellcheck scripts/*.sh
 
 contract: ## Validate templates against contract.toml
-	$(UV) run python scripts/validate_contract.py
+	$(UV) run python -m cli.contract.cli
 
 adoption: ## Validate the adoption manifest
-	$(UV) run python scripts/adopt.py --check-source
+	$(UV) run python -m cli.adoption.cli --check-source
 
-tests: ## Run the adoption tests
-	$(UV) run python -m unittest discover -s tests
+tests: ## Run the test suite
+	$(UV) run pytest
 
-format: ## Rewrite YAML and Markdown in place
+format: ## Rewrite YAML, Markdown and Python in place
 	git ls-files -z '*.yml' '*.yaml' | xargs -0 $(UV) run yamlfix
 	$(UV) run rumdl check --fix .
+	$(UV) run black .
 
 adopt: ## Check a target repository (TARGET=../repo)
 	@test -n "$(TARGET)" || { echo "TARGET is required: make adopt TARGET=../repo"; exit 1; }
-	$(UV) run python scripts/adopt.py $(TARGET) --check
+	$(UV) run python -m cli.adoption.cli $(TARGET) --check
 
 adopt-write: ## Copy the standard into a target (TARGET=../repo)
 	@test -n "$(TARGET)" || { echo "TARGET is required: make adopt-write TARGET=../repo"; exit 1; }
-	$(UV) run python scripts/adopt.py $(TARGET) --write
+	$(UV) run python -m cli.adoption.cli $(TARGET) --write
 
 clean: ## Remove Python caches outside .venv
 	find . -path ./.venv -prune -o -type d -name __pycache__ -prune -exec rm -rf {} +

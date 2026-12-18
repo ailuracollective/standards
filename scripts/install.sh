@@ -2,9 +2,13 @@
 # Install the shared ailuracollective standard into a repository without
 # GitHub Actions.
 #
-# The copy itself is scripts/adopt.py, the same one the sync workflow calls.
+# The copy itself is the cli.adoption CLI, the same one the sync workflow calls.
 # This wrapper only resolves the standards source and the Python interpreter,
 # so the manifest stays the single source of truth.
+#
+# Requires pydantic and cyclopts in the Python that runs it:
+#   pip install pydantic cyclopts
+# (or run it from a standards checkout with `uv run`).
 #
 # Works on any POSIX shell, including Git Bash, WSL and MSYS2 on Windows.
 
@@ -22,11 +26,13 @@ usage: install.sh [TARGET] [--ref REF | --source DIR] [--] [ADOPT OPTIONS]
 
 Copy the shared ailuracollective standard into TARGET (default: .).
 
+Requires pydantic and cyclopts: pip install pydantic cyclopts
+
   --ref REF      standards revision to download (default: main)
   --source DIR   use a local standards checkout instead of downloading
   -h, --help     show this help
 
-ADOPT OPTIONS are passed to scripts/adopt.py; with none, --write is used.
+ADOPT OPTIONS are passed to the adoption CLI; with none, --write is used.
 Common ones: --check, --write, --opt-in NAME, --apply-reconciled, --diff.
 EOF
 }
@@ -87,7 +93,7 @@ if [ -z "$SOURCE" ]; then
   # CDPATH= keeps a user CDPATH from polluting the command substitution.
   # shellcheck disable=SC1007
   script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-  if [ -f "$script_dir/adopt.py" ] && [ -f "$script_dir/../.ailura/standards/adoption.toml" ]; then
+  if [ -f "$script_dir/../cli/adoption/cli.py" ] && [ -f "$script_dir/../.ailura/standards/adoption.toml" ]; then
     # shellcheck disable=SC1007
     SOURCE=$(CDPATH= cd -- "$script_dir/.." && pwd)
   else
@@ -103,8 +109,8 @@ if [ -z "$SOURCE" ]; then
   fi
 fi
 
-if [ ! -f "$SOURCE/scripts/adopt.py" ]; then
-  echo "error: $SOURCE is not a standards checkout (scripts/adopt.py missing)" >&2
+if [ ! -f "$SOURCE/cli/adoption/cli.py" ]; then
+  echo "error: $SOURCE is not a standards checkout (cli/adoption/cli.py missing)" >&2
   exit 1
 fi
 
@@ -124,5 +130,6 @@ if [ -z "$PYTHON" ]; then
 fi
 
 status=0
-"$PYTHON" "$SOURCE/scripts/adopt.py" "$TARGET" "$@" || status=$?
+# The package lives at the standards checkout root; run it as a module.
+PYTHONPATH="$SOURCE${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON" -m cli.adoption.cli "$TARGET" "$@" || status=$?
 exit "$status"

@@ -18,10 +18,10 @@ here, because it would go stale.
 
 `check-jsonschema` validates GitHub's workflow schema and `actionlint` checks
 expressions, the job graph, runner labels and shell snippets.
-`scripts/validate_workflows.py` covers the repository invariants neither can see: a
+`cli.workflows` covers the repository invariants neither can see: a
 `timeout-minutes` on every job that runs steps, `persist-credentials: false` on every
 checkout, top-level `permissions`, no action pinned to the moving `main`/`master`, and
-local action or reusable-workflow references that exist. `tests/test_validate_workflows.py`
+local action or reusable-workflow references that exist. `cli/tests/test_validate_workflows.py`
 holds one test per check, and the validator runs on `.github/workflows/` and
 `templates/.github/workflows/` alike.
 
@@ -48,7 +48,7 @@ in their own repository.
 
 ## Complexity classification enforcement
 
-- **Static (source only):** `scripts/validate_contract.py` checks contract complexity
+- **Static (source only):** `cli.contract` checks contract complexity
   labels and readiness rules, template coverage, and the default PR form's headings.
   When the standard label file is present, it also checks label families and frozen
   `type:*`/`priority:*` sets; without the file, those checks are skipped. Here, CI runs

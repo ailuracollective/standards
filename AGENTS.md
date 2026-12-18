@@ -48,7 +48,7 @@ docs/architecture.md.
 [.ailura/standards/adoption.toml](.ailura/standards/adoption.toml) is the record of every
 file an adopting repository copies and how: `managed` (overwritten), `reconciled`
 (merged by hand), or opt-in. Adding, renaming or moving a shared artifact means editing
-it in the same change. `scripts/adopt.py` reads it and CI checks it against the tree;
+it in the same change. `python -m cli.adoption.cli` reads it and CI checks it against the tree;
 the script is internal and never copied.
 
 ### Enforcement lives in the installed workflow
@@ -111,10 +111,10 @@ git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix
 uv run yamllint .
 uv run rumdl check --fix .
 uv run actionlint .github/workflows/*.yml
-uv run python scripts/validate_workflows.py
-uv run python scripts/validate_contract.py
-uv run python scripts/adopt.py --check-source
-uv run python -m unittest discover -s tests
+uv run python -m cli.workflows.cli
+uv run python -m cli.contract.cli
+uv run python -m cli.adoption.cli --check-source
+uv run pytest
 ```
 
 CI also runs the schema checks; `.github/workflows/ci.yml` is authoritative.

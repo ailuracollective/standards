@@ -4,9 +4,12 @@
 Install the shared ailuracollective standard into a repository without GitHub Actions.
 
 .DESCRIPTION
-The copy itself is scripts/adopt.py, the same one the sync workflow calls; this wrapper
+The copy itself is the cli.adoption CLI, the same one the sync workflow calls; this wrapper
 only resolves the standards source and the Python interpreter. Without a local checkout
 it downloads the standards archive at -Ref.
+
+Requires pydantic and cyclopts in the Python that runs it:
+  pip install pydantic cyclopts
 
 .PARAMETER Target
 Repository to copy into. Defaults to the current directory.
@@ -54,6 +57,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Repository = "ailuracollective/standards"
 $Temp = $null
+$previousPythonPath = $env:PYTHONPATH
 
 function Get-PythonCandidate {
   $candidates = @()
@@ -99,7 +103,9 @@ if ($adoptArgs.Count -eq 0) { $adoptArgs += "--write" }
 $code = 0
 try {
   if (-not $Source) {
-    $localAdopt = if ($PSScriptRoot) { Join-Path $PSScriptRoot "adopt.py" } else { "" }
+    $localAdopt = if ($PSScriptRoot) {
+      Join-Path (Split-Path $PSScriptRoot -Parent) "cli/adoption/cli.py"
+    } else { "" }
     $localManifest = if ($PSScriptRoot) {
       Join-Path (Split-Path $PSScriptRoot -Parent) ".ailura/standards/adoption.toml"
     } else { "" }
@@ -121,15 +127,22 @@ try {
     }
   }
 
-  $adoptScript = Join-Path $Source "scripts/adopt.py"
-  if (-not (Test-Path $adoptScript)) {
-    throw "$Source is not a standards checkout (scripts/adopt.py missing)"
+  $adoptModule = Join-Path $Source "cli/adoption/cli.py"
+  if (-not (Test-Path $adoptModule)) {
+    throw "$Source is not a standards checkout (cli/adoption/cli.py missing)"
   }
 
   $python = Get-PythonCandidate
-  Invoke-Adopt -Python $python -Arguments (@($adoptScript, $Target) + $adoptArgs)
+  # The package lives at the standards checkout root; run it as a module.
+  $env:PYTHONPATH = $Source
+  Invoke-Adopt -Python $python -Arguments (@("-m", "cli.adoption.cli", $Target) + $adoptArgs)
   $code = $LASTEXITCODE
 } finally {
+  if ($null -eq $previousPythonPath) {
+    Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
+  } else {
+    $env:PYTHONPATH = $previousPythonPath
+  }
   if ($Temp) { Remove-Item -Path $Temp -Recurse -Force -ErrorAction SilentlyContinue }
 }
 exit $code

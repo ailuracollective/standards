@@ -27,7 +27,7 @@ is that an uninstalled or outdated gate looks exactly like a satisfied one, so
 There is no sync job for the standard itself and no adopter registry. A registry would
 go stale, and a stale list reads as authoritative, so the repository itself is the
 record of what it contains. The adoption manifest records what must be copied: an
-adopter runs `adopt.py` from a checkout, or installs the optional sync workflow that
+adopter runs the adoption CLI from a checkout, or installs the optional sync workflow that
 opens a pull request with the literal copy. The origin pushes nothing.
 
 Three layers drift independently:

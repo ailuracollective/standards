@@ -25,22 +25,26 @@ Python.
 | `.release-please-manifest.json`            | the current version                 |
 | `.agents/skills/*/SKILL.md`                | opt-in agent procedures             |
 | `.coderabbit.yaml`                         | the advisory review bot             |
-| `scripts/validate_contract.py`             | contract drift detection            |
-| `scripts/validate_workflows.py`            | workflow invariant checks           |
-| `scripts/adopt.py`                         | copying the adopter file set        |
+| `cli/contract/`                            | contract drift detection            |
+| `cli/workflows/`                           | workflow invariant checks           |
+| `cli/adoption/`                            | copying the adopter file set        |
 | `scripts/install.sh`                       | installing it from a POSIX shell    |
 | `scripts/install.ps1`                      | installing it from PowerShell       |
-| `tests/test_adopt.py`                      | behavior of the adoption script     |
-| `tests/test_validate_workflows.py`         | workflow validator behavior         |
+| `cli/tests/test_adopt.py`                  | behavior of the adoption CLI        |
+| `cli/tests/test_validate_workflows.py`     | workflow validator behavior         |
 | `.ailura/standards/overrides.example.toml` | the reference customization shape   |
 | `todo/`                                    | non-normative writing guidance      |
 
 GitHub reads the templates and CODEOWNERS; CI reads the contract and the label set;
 release-please reads the release files; agents read the skills.
 
+The validators live in `cli/`, split by responsibility into `adoption/` (manifest,
+planning, applying), `contract/` (one module per checked domain) and `workflows/`
+(loading and invariants). They run as modules, e.g. `uv run python -m cli.contract.cli`.
+
 An adopting repository copies the issue and pull request templates and `policy.yml`
 (inputs reconciled), and installs `AGENTS.template.md` as its root `AGENTS.md`.
-`scripts/adopt.py` performs that copy from a checkout of this repository: it reads
+The adoption CLI (`python -m cli.adoption.cli`) performs that copy from a checkout of this repository: it reads
 `.ailura/standards/adoption.toml`, fills in what is missing, overwrites only `managed`
 files, and reports `reconciled` ones for a human merge. It is a dry run by default.
 `scripts/install.sh` and `scripts/install.ps1` wrap it: they resolve a
@@ -52,7 +56,7 @@ elsewhere.
 internal to the standards source, and pull-request validation runs in the installed
 `ailuracollective/actions` workflow, not from a copy in the target.
 
-Agent skills are opt-in: `adopt.py --opt-in` copies `.agents/skills/<name>/SKILL.md` when
+Agent skills are opt-in: `--opt-in` copies `.agents/skills/<name>/SKILL.md` when
 the destination's agent supports project-local skills. Labels are different:
 `.ailura/standards/labels.yml` stays here and the labels workflow reads it by URL; an
 adopting repository keeps only its optional `.github/labels.yml` overrides.
@@ -90,12 +94,12 @@ Facts that are easy to get wrong:
 PR title types, branch types and labels, and the AI-agent contract.
 
 ```sh
-uv run python scripts/validate_contract.py
+uv run python -m cli.contract.cli
 ```
 
 ### Contract validation
 
-`scripts/validate_contract.py` checks templates, taxonomy, and contract complexity
+`cli.contract` checks templates, taxonomy, and contract complexity
 policy **in this source repository only**. When the standard label file is present, it
 also checks label families and frozen label sets; without the file, those checks are
 skipped. It cannot verify live issue labels, so complexity readiness stays procedural.
@@ -199,10 +203,10 @@ per-repository file out of a directory artifact, such as `config.yml` and its
 `blank_issues_enabled`.
 
 ```sh
-uv run python scripts/adopt.py --list                 # what is shared
-uv run python scripts/adopt.py ../my-repo --check     # drift, no writes
-uv run python scripts/adopt.py ../my-repo --write     # apply
-uv run python scripts/adopt.py ../my-repo --write --apply-reconciled
+uv run python -m cli.adoption.cli --list                 # what is shared
+uv run python -m cli.adoption.cli ../my-repo --check     # drift, no writes
+uv run python -m cli.adoption.cli ../my-repo --write     # apply
+uv run python -m cli.adoption.cli ../my-repo --write --apply-reconciled
 ```
 
 The script never deletes: a file in the target the manifest does not name is left alone.
@@ -217,7 +221,7 @@ wording).
 [templates/.github/workflows/standard-sync.yml](../templates/.github/workflows/standard-sync.yml)
 is the optional pull-model sync, installed as `.github/workflows/standard-sync.yml` with
 `--opt-in standard-sync-workflow`. On a schedule (or manual dispatch) it checks out this
-repository at `STANDARDS_REF`, runs `adopt.py --write` in the adopter, and opens a draft
+repository at `STANDARDS_REF`, runs the adoption CLI with `--write` in the adopter, and opens a draft
 pull request with the literal copy. `STANDARDS_REF` is a repository variable (or a
 workflow env value) that defaults to `latest-release`: the newest published release,
 resolved at run time. Set it to a release tag or full commit SHA to pin, or to a branch
@@ -239,7 +243,7 @@ ref or merge with its automation bypass.
 4. Choose its label from `type:*`; never invent an undeclared one.
 5. Add it to `taxonomy.issue_to_pr_title` and to the issue-writing skill's type table.
 6. Update the invariant table above.
-7. Run `uv run python scripts/validate_contract.py`.
+7. Run `uv run python -m cli.contract.cli`.
 
 ### Adding a pull request type
 
@@ -250,7 +254,7 @@ ref or merge with its automation bypass.
 4. Add it to `title-types` in `policy.yml`.
 5. Add it to `pr_title_to_label` (`type:task` is the catch-all).
 6. Add it to `pr_title_to_branch`; use an empty string when it is not a branch type.
-7. Run `uv run python scripts/validate_contract.py`.
+7. Run `uv run python -m cli.contract.cli`.
 
 ### Labels
 

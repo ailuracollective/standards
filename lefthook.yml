@@ -44,23 +44,25 @@ pre-commit:
 
     - name: python
       glob: "*.py"
-      run: uv run pyflakes {staged_files}
+      exclude: "cli/tests/**"
+      run: uv run pylint {staged_files} && uv run black {staged_files}
+      stage_fixed: true
 
     - name: shell
       glob: "*.sh"
       run: uv run shellcheck {staged_files}
 
     - name: contract
-      glob: "{.github/**,.ailura/standards/**}"
-      run: uv run python scripts/validate_contract.py
+      glob: "{.github/**,.ailura/standards/**,cli/**}"
+      run: uv run python -m cli.contract.cli
 
     - name: adoption manifest
-      glob: "{.ailura/standards/adoption.toml,templates/**}"
-      run: uv run python scripts/adopt.py --check-source
+      glob: "{.ailura/standards/adoption.toml,templates/**,cli/**}"
+      run: uv run python -m cli.adoption.cli --check-source
 
-    - name: adoption tests
-      glob: "{scripts/adopt.py,tests/**}"
-      run: uv run python -m unittest discover -s tests
+    - name: tests
+      glob: "{cli/**,pyproject.toml}"
+      run: uv run pytest
 
 commit-msg:
   jobs:
