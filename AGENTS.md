@@ -55,8 +55,10 @@ the script is internal and never copied.
 
 The published files are declarative; the contract and the validator are internal and
 not copied. In an adopting repository, enforcement is its installed `policy.yml` and
-the `ailuracollective/actions` workflows it calls. Details: docs/background.md,
-docs/enforcement.md.
+the `ailuracollective/actions` workflows it calls. Consume that dependency as a major
+tag and move it deliberately; do not duplicate the action to remove the dependency:
+docs/enforcement.md defines the compatibility expectations. Why the gate is installed:
+docs/background.md.
 
 ### Issues
 

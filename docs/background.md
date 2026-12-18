@@ -93,3 +93,7 @@ Adopting workflows call `ailuracollective/actions/pull-request@v2`, which resolv
 not `main`. A fix reaches adopters only when the tag moves. That is deliberate: an action
 that changed under a repository would break it for no change of its own. The release-please
 schema is pinned to a tag for that reason.
+
+The tag is a major version, so it is also a compatibility claim, and the revision behind
+it moves without a commit here. What `v2` promises, how a new major is selected, and how a
+regression is rolled back: [enforcement.md](enforcement.md).

@@ -33,18 +33,34 @@ printing the labels it would create, update or delete without writing any. Like 
 check, it blocks a merge only where the repository's ruleset lists it as required; the
 sync job itself runs on push to `main`.
 
-## Is the gate you run current?
+## The action dependency
 
-Adopting workflows use `ailuracollective/actions/pull-request@v2`, a tag, not `main`. A
-fix reaches a repository only when the tag moves:
+The gate is not implemented here: `.github/workflows/policy.yml` calls
+`ailuracollective/actions/pull-request@v2` (title, label, body structure, status comment)
+and `ailuracollective/actions/triage@v2` (`status:needs-review` on opened issues). They are
+the only references here or in `templates/`; the optional sync workflow
+(`templates/.github/workflows/standard-sync.yml`) copies `policy.yml` to adopters, who
+merge the reconciled file by hand.
+
+Every reference is a major tag, never a branch: `v2` moves with compatible fixes, and a
+new major is required for anything that renames or redefines an input `policy.yml` passes,
+changes a reported check name, or changes what a check decides. A SHA would be exact, but
+adopters would silently keep old code, since the standard cannot visit them all to bump
+it. A major update is a pull request, never a jump to `main`: read the release notes, diff
+the tags, verify every input and check name, move all references together, let the pull
+request run the new gate on itself, and record the release URL and the old and new SHAs.
+
+A regression can arrive with no change here. Signals: a changed verdict on an unchanged
+pull request, a missing or malformed status comment, triage that stops labelling, a
+required check name that disappears. Resolve what ran and compare it with `main`:
 
 ```sh
 gh api /repos/ailuracollective/actions/commits/v2 --jq .sha
 gh api /repos/ailuracollective/actions/commits/main --jq .sha   # equal means the tag is current
 ```
 
-Different SHAs mean adopters run older code than `main`, and the difference is invisible
-in their own repository.
+If `v2` is broken, pin both references to the last known-good full SHA in a pull request,
+link the upstream issue, and restore `@v2` when fixed (a SHA also stops compatible fixes).
 
 ## Complexity classification enforcement
 
