@@ -8,6 +8,10 @@ name: Sync labels
     paths:
       - .github/labels.yml
       - .github/workflows/labels.yml
+  pull_request:
+    paths:
+      - .github/labels.yml
+      - .github/workflows/labels.yml
 permissions: {}
 
 concurrency:
@@ -19,20 +23,22 @@ env:
   PROJECT_LABELS: .github/labels.yml
 
 jobs:
-  sync:
-    name: Sync labels
+  validate:
+    name: Validate labels
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
-      issues: write
+      issues: read
     steps:
       - name: Check out the project labels
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Merge standard and project labels
+      - &merge-labels
+        name: Merge standard and project labels
         shell: bash
         run: |
           set -euo pipefail
@@ -65,6 +71,29 @@ jobs:
           end
           File.write(output, merged.values.to_yaml)
           RUBY
+
+      - name: Preview the merged label set (dry run)
+        uses: EndBug/label-sync@v2
+        with:
+          config-file: ${{ runner.temp }}/labels.yml
+          delete-other-labels: true
+          dry-run: true
+
+  sync:
+    name: Sync labels
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out the project labels
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - *merge-labels
 
       - name: Apply the merged label set
         uses: EndBug/label-sync@v2

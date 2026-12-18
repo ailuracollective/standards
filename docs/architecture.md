@@ -194,10 +194,15 @@ either direction:
 `.ailura/standards/labels.yml` is the canonical label set. An adopting
 repository keeps optional `.github/labels.yml` overrides;
 `templates/.github/workflows/labels.yml` merges both (the project entry wins by name)
-and syncs them with `EndBug/label-sync@v2` using `delete-other-labels: true`. This
+and syncs them with `EndBug/label-sync@v2` using `delete-other-labels: true`.
+
+Both workflows also run on pull requests that touch a label file, with the same
+configuration and `dry-run: true`: the action prints the labels it would create, update
+or delete and writes nothing, so an invalid or surprising change is visible before
+merge. The write job runs only on pushes (or manual dispatch in adopters). This
 repository runs its own copy, `.github/workflows/labels.yml`: it applies the local
-canonical file and runs only on pushes to `main` that touch it or the workflow file, so
-it cannot re-trigger itself through label events.
+canonical file and runs on `main` only when that file or the workflow changes, so it
+cannot re-trigger itself through label events.
 
 Label-related contract changes must be reflected in `contract.toml`, templates, docs,
 validation, and `.ailura/standards/labels.yml` together. When renaming a label, keep

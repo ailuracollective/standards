@@ -14,6 +14,14 @@ costs.
 This repository's own settings are read with the commands below; no snapshot is kept
 here, because it would go stale.
 
+## Label configuration
+
+A pull request that touches a label file reports a `Validate labels` check: the labels
+workflow merges the configuration and runs `EndBug/label-sync` with `dry-run: true`,
+printing the labels it would create, update or delete without writing any. Like every
+check, it blocks a merge only where the repository's ruleset lists it as required; the
+sync job itself runs on push to `main`.
+
 ## Is the gate you run current?
 
 Adopting workflows use `ailuracollective/actions/pull-request@v2`, a tag, not `main`. A

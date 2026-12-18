@@ -7,6 +7,10 @@ name: Sync labels
     paths:
       - .ailura/standards/labels.yml
       - .github/workflows/labels.yml
+  pull_request:
+    paths:
+      - .ailura/standards/labels.yml
+      - .github/workflows/labels.yml
 permissions: {}
 
 concurrency:
@@ -14,8 +18,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    name: Validate labels
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Preview the label set (dry run)
+        uses: EndBug/label-sync@v2
+        with:
+          config-file: .ailura/standards/labels.yml
+          delete-other-labels: true
+          dry-run: true
+
   sync:
     name: Sync labels
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
