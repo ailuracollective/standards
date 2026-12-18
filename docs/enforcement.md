@@ -1,8 +1,8 @@
 # Enforcement
 
-CODEOWNERS, branch protection, and how to tell whether a rule is enforced — here or in
-any repository. Configured and enforced are different questions, and the second changes
-per repository and per branch without a file being edited.
+Branch protection, required checks, and how to tell whether a rule is enforced — here
+or in any repository. Configured and enforced are different questions, and the second
+changes per repository and per branch without a file being edited.
 
 ## Where enforcement lives
 
@@ -10,6 +10,9 @@ The artifacts are declarative, and the source validator is not copied. Enforceme
 installed `.github/workflows/policy.yml` and the `ailuracollective/actions` workflows it
 calls: no workflow, no gate. [background.md](background.md) explains the split and what it
 costs.
+
+This repository's own settings are read with the commands below; no snapshot is kept
+here, because it would go stale.
 
 ## Is the gate you run current?
 
@@ -23,57 +26,6 @@ gh api /repos/ailuracollective/actions/commits/main --jq .sha   # equal means th
 
 Different SHAs mean adopters run older code than `main`, and the difference is invisible
 in their own repository.
-
-## CODEOWNERS
-
-`.github/CODEOWNERS` assigns every path to `@SiddharthaGF`, the only collaborator with
-write access: the catch-all is `* @SiddharthaGF`, and the narrower patterns repeat that
-owner so each path's intent is documented. It is this repository's own file, not part of
-the shared standard. Adding a second owner means adding a pattern for that path: the
-**last** matching pattern wins and *replaces* the catch-all owners, because rules are
-not cumulative.
-
-The catch-all (`*`) is load-bearing. It is the only owner of `README.md`,
-`CONTRIBUTING.md`, `LICENSE`, `CHANGELOG.md`, `policy.yml` and the lint files, and an
-unowned path skips the code-owner gate. `a label file path @alice` *replaces*
-`@SiddharthaGF` on that path; ownership is never additive.
-
-GitHub silently skips a line it cannot parse and an owner without write access.
-CODEOWNERS binds only through branch protection or rulesets.
-
-## This repository's protection
-
-`main` carries:
-
-| Setting                                    | Value     |
-| ------------------------------------------ | --------- |
-| `require_code_owner_reviews`               | true      |
-| `required_approving_review_count`          | 1         |
-| `dismiss_stale_reviews`                    | true      |
-| `require_last_push_approval`               | true      |
-| `required_conversation_resolution`         | true      |
-| `allow_force_pushes` / `allow_deletions`   | false     |
-| `enforce_admins`                           | **false** |
-
-**`enforce_admins: false` governs every row**: the single admin can bypass all of it.
-It is off because of a deadlock — the only code owner is the only writer, and GitHub
-forbids approving your own pull request — and for the same reason the policy job is not
-a required check.
-
-Two silent API traps: the field is `require_code_owner_reviews` (**plural**), and the
-`PUT` must send `required_status_checks` and `restrictions` as `null` or nothing
-applies. Always read back:
-
-```sh
-gh api /repos/ailuracollective/standards/branches/main/protection \
-  --jq '.required_pull_request_reviews.require_code_owner_reviews'   # must be true
-```
-
-**Configured is not proven.** A test pull request shows `REVIEW_REQUIRED`/`BLOCKED`,
-which a plain one-approval rule also shows. Proving it takes one step: give write access
-to a second person, then set `enforce_admins` to true. Until then, CODEOWNERS owns
-itself, so a pull request cannot remove the review it needs; and nobody pushes to `main`
-even though they could.
 
 ## Complexity classification enforcement
 
@@ -102,6 +54,10 @@ repository-specific automation is a local deviation, not part of the shared stan
 Both are human-kept labels, unlike `type:` and `status:ready`, which the gate does read.
 
 ## How to tell, for any repository
+
+Two silent API traps: the field is `require_code_owner_reviews` (**plural**), and a
+protection `PUT` must send `required_status_checks` and `restrictions` as `null` or
+nothing applies. Always read back.
 
 Check **both** APIs:
 
