@@ -7,6 +7,17 @@ description: Write a GitHub pull request that follows the ailuracollective stand
 
 Changes land through a pull request, not a direct push to the default branch.
 
+## Portable guidance and optional integrations
+
+The portable branch, title, template and body rules below apply on GitHub without Ailura
+tooling. Optional integrations, none a prerequisite: standard templates
+(`.github/PULL_REQUEST_TEMPLATE/`) when installed, else use the repository's template; the
+policy gate (`policy.yml` + `ailuracollective/actions/pull-request@v2`), which requires
+GitHub Actions, configured inputs and comment-token access and enforces the rules only
+when present; triage/label sync via `ailuracollective/actions/triage@v2` and
+`labels.yml`, else label by hand. When an integration is absent, rules remain reviewer
+conventions.
+
 ## 1. Prepare the branch and title
 
 - Branch: `<type>/<description>`, all lowercase. The type is the PR title type;
@@ -14,8 +25,8 @@ Changes land through a pull request, not a direct push to the default branch.
 - Title: Conventional Commits, `<type>: <summary>`, 15-72 characters. The allowed
   types are the template filenames in `.github/PULL_REQUEST_TEMPLATE/`, minus the
   default form.
-- Reference the primary issue with `Closes #N`; it must carry `status:ready`. Use
-  `Refs #N` only for additional references.
+- Reference the primary issue with `Closes #N`; with the policy gate installed it must
+  carry `status:ready`. Use `Refs #N` only for additional references.
 
 ## 2. Resolve the template from the title
 

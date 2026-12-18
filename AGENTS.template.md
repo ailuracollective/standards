@@ -48,6 +48,23 @@ TODO: one line saying what this repository is and who reads this file.
 - Every workflow job sets `timeout-minutes`.
 - Checkout sets `persist-credentials: false` unless credentials are required.
 
+## Portable guidance and optional integrations
+
+The rules outside this section are portable: they need no Ailura-specific tool, command
+or service. The integrations below are optional to that guidance and never prerequisites:
+
+- **Supplemental writing guidance** (`ailuracollective/standards/todo`): advisory only;
+  requires network access to GitHub; ignore it when unavailable.
+- **Issue and PR skills** (`.agents/skills/`): require an agent supporting project-local
+  skills and a GitHub repository; each `SKILL.md` states its optional integrations'
+  prerequisites and behavior when absent.
+- **Workflows** (`policy.yml` with `ailuracollective/actions`, `labels.yml`, and the
+  opt-in `standard-sync.yml`): require GitHub Actions; the policy gate expects configured
+  labels and `AILURA_PR_COMPLIANCE_TOKEN` for comments, label sync reads the standard
+  labels by URL, and standard sync expects `AILURA_SYNC_TOKEN` and `STANDARDS_REF` and
+  opens a draft pull request. When absent, rules remain conventions, labels are managed
+  by hand, and updates are copied with the adoption CLI.
+
 ## Defaults
 
 Link these; do not restate them:

@@ -12,6 +12,16 @@ implementation, unless the implementation itself is a requirement.
 The templates in `.github/ISSUE_TEMPLATE/` are the reference for the exact fields each
 type uses.
 
+## Portable guidance and optional integrations
+
+The portable writing, type and labeling rules below apply on GitHub without Ailura
+tooling. Optional integrations, none a prerequisite: the standard templates
+(`.github/ISSUE_TEMPLATE/`) when installed, else use the repository's own form; label
+automation (`type:*`, `status:needs-review`, `complexity:*`) requires `policy.yml` with
+`ailuracollective/actions` and label sync, else apply labels and complexity by hand; and
+supplemental guidance (`ailuracollective/standards/todo`), which requires network access
+and can be ignored when unavailable.
+
 ## 1. Choose exactly one type
 
 | Type          | Template            | `title:`          | Label                |
@@ -74,9 +84,10 @@ one.
 - `complexity:unknown`: evidence is insufficient; use it until the evidence supports
   low, medium or high.
 
-The template applies the type label and `status:needs-review` itself. Triage applies
-exactly one `complexity:*`; do not set `status:ready` yourself. Change the label when
-evidence changes, and never leave conflicting `complexity:*` labels.
+With the standard templates and label workflow installed, the template applies the type
+label and `status:needs-review` itself, and triage applies one `complexity:*`; otherwise
+apply those by hand if the repository uses them. Do not set `status:ready` yourself.
+Change labels when evidence changes, and never leave conflicting `complexity:*` labels.
 
 ## 4. Before opening
 
@@ -85,7 +96,7 @@ evidence changes, and never leave conflicting `complexity:*` labels.
   duplicating.
 - Do not invent repository facts: inspect the referenced files, or state what is
   uncertain.
-- Blank issues are disabled.
+- With the standard chooser installed, blank issues are disabled.
 
 ## 5. Migrating existing issues
 
