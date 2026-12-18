@@ -90,17 +90,12 @@ if ($adoptArgs.Count -eq 0) { $adoptArgs += "--write" }
 $code = 0
 try {
   if (-not $Source) {
-    $sourceRoot = $null
-    if ($PSScriptRoot) {
-      $scriptsDir = Split-Path $PSScriptRoot -Parent
-      $sourceRoot = Split-Path $scriptsDir -Parent
-    }
-    $localAdopt = if ($sourceRoot) { Join-Path $sourceRoot "scripts/adopt.py" } else { "" }
-    $localManifest = if ($sourceRoot) {
-      Join-Path $sourceRoot ".ailura/standards/adoption.toml"
+    $localAdopt = if ($PSScriptRoot) { Join-Path $PSScriptRoot "adopt.py" } else { "" }
+    $localManifest = if ($PSScriptRoot) {
+      Join-Path (Split-Path $PSScriptRoot -Parent) ".ailura/standards/adoption.toml"
     } else { "" }
-    if ($sourceRoot -and (Test-Path $localAdopt) -and (Test-Path $localManifest)) {
-      $Source = $sourceRoot
+    if ($localAdopt -and (Test-Path $localAdopt) -and (Test-Path $localManifest)) {
+      $Source = Split-Path $PSScriptRoot -Parent
     } else {
       $Temp = Join-Path ([System.IO.Path]::GetTempPath()) (
         "standards-" + [guid]::NewGuid().ToString("N")

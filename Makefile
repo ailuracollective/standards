@@ -45,7 +45,7 @@ python: ## Lint Python
 	$(UV) run pyflakes scripts/*.py tests/*.py
 
 shell: ## Lint shell scripts
-	$(UV) run shellcheck scripts/platform/*.sh
+	$(UV) run shellcheck scripts/*.sh
 
 contract: ## Validate templates against contract.toml
 	$(UV) run python scripts/validate_contract.py

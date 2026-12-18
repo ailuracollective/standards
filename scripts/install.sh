@@ -83,9 +83,9 @@ if [ -z "$SOURCE" ]; then
   # CDPATH= keeps a user CDPATH from polluting the command substitution.
   # shellcheck disable=SC1007
   script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-  if [ -f "$script_dir/../adopt.py" ] && [ -f "$script_dir/../../.ailura/standards/adoption.toml" ]; then
+  if [ -f "$script_dir/adopt.py" ] && [ -f "$script_dir/../.ailura/standards/adoption.toml" ]; then
     # shellcheck disable=SC1007
-    SOURCE=$(CDPATH= cd -- "$script_dir/../.." && pwd)
+    SOURCE=$(CDPATH= cd -- "$script_dir/.." && pwd)
   else
     command -v tar >/dev/null 2>&1 || {
       echo "error: tar is required to unpack the standard" >&2

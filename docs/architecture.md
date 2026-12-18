@@ -27,8 +27,8 @@ Python.
 | `.coderabbit.yaml`                         | the advisory review bot             |
 | `scripts/validate_contract.py`             | contract drift detection            |
 | `scripts/adopt.py`                         | copying the adopter file set        |
-| `scripts/platform/install.sh`              | installing it from a POSIX shell    |
-| `scripts/platform/install.ps1`             | installing it from PowerShell       |
+| `scripts/install.sh`                       | installing it from a POSIX shell    |
+| `scripts/install.ps1`                      | installing it from PowerShell       |
 | `tests/test_adopt.py`                      | behavior of the adoption script     |
 | `.ailura/standards/overrides.example.toml` | the reference customization shape   |
 | `todo/`                                    | non-normative writing guidance      |
@@ -41,7 +41,7 @@ An adopting repository copies the issue and pull request templates and `policy.y
 `scripts/adopt.py` performs that copy from a checkout of this repository: it reads
 `.ailura/standards/adoption.toml`, fills in what is missing, overwrites only `managed`
 files, and reports `reconciled` ones for a human merge. It is a dry run by default.
-`scripts/platform/install.sh` and `scripts/platform/install.ps1` wrap it: they resolve a
+`scripts/install.sh` and `scripts/install.ps1` wrap it: they resolve a
 local checkout or download this repository at a ref, find Python, and pass the options
 through. The shell one runs on POSIX systems and on Windows through Git Bash, WSL or
 MSYS2; the PowerShell one is the native Windows path and also runs on PowerShell 7

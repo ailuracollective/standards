@@ -43,12 +43,12 @@ jobs:
         run: |
           set -euo pipefail
           target=$(mktemp -d)
-          if scripts/platform/install.sh "$target" --check; then
+          if scripts/install.sh "$target" --check; then
             echo "expected drift on an empty target" >&2
             exit 1
           fi
-          scripts/platform/install.sh "$target" --write
-          scripts/platform/install.sh "$target" --check
+          scripts/install.sh "$target" --write
+          scripts/install.sh "$target" --check
 
   powershell:
     name: install.ps1
@@ -71,9 +71,9 @@ jobs:
         run: |-
           $target = Join-Path $env:RUNNER_TEMP "adopter"
           New-Item -ItemType Directory -Path $target -Force | Out-Null
-          ./scripts/platform/install.ps1 -Target $target -Check
+          ./scripts/install.ps1 -Target $target -Check
           if ($LASTEXITCODE -ne 1) { throw "expected drift, got $LASTEXITCODE" }
-          ./scripts/platform/install.ps1 -Target $target -Write
+          ./scripts/install.ps1 -Target $target -Write
           if ($LASTEXITCODE -ne 0) { throw "write failed: $LASTEXITCODE" }
-          ./scripts/platform/install.ps1 -Target $target -Check
+          ./scripts/install.ps1 -Target $target -Check
           if ($LASTEXITCODE -ne 0) { throw "check failed: $LASTEXITCODE" }
