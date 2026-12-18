@@ -2,6 +2,7 @@
 
 import sys
 
+from ..paths import REPO_ROOT
 from .complexity import validate_complexity
 from .issue_templates import validate_issue_templates
 from .labels import validate_label_descriptions, validate_label_families
@@ -10,8 +11,10 @@ from .loading import (
     load_contract,
     load_issue_templates,
     load_labels,
+    load_policy,
     load_pr_templates,
 )
+from .policy_inputs import validate_policy_inputs
 from .pr_templates import validate_pr_templates
 from .taxonomy import validate_taxonomy
 
@@ -22,6 +25,7 @@ def main() -> int:
     pr_templates = load_pr_templates()
     try:
         labels = load_labels()
+        policy = load_policy()
     except ContractError as error:
         print(error, file=sys.stderr)
         return 1
@@ -34,6 +38,7 @@ def main() -> int:
         errors.extend(validate_label_families(labels))
         errors.extend(validate_label_descriptions(labels))
     errors.extend(validate_complexity(contract, labels))
+    errors.extend(validate_policy_inputs(contract, labels, policy, REPO_ROOT))
 
     if errors:
         print("Contract validation failed:")

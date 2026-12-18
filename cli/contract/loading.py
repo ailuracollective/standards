@@ -22,6 +22,13 @@ def load_contract():
         return tomllib.load(f)
 
 
+def load_policy():
+    path = REPO_ROOT / ".github" / "workflows" / "policy.yml"
+    if not path.exists():
+        raise ContractError("Missing .github/workflows/policy.yml")
+    return load_yaml(path)
+
+
 def load_issue_templates():
     templates = {}
     template_dir = REPO_ROOT / ".github" / "ISSUE_TEMPLATE"

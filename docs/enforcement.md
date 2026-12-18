@@ -14,6 +14,18 @@ costs.
 This repository's own settings are read with the commands below; no snapshot is kept
 here, because it would go stale.
 
+## Contract rules and their owners
+
+- **`cli.contract`**: every rule checkable from local files: sections, order and required
+  flags; type prefixes and template labels; one PR template per type; taxonomy
+  consistency; label vocabulary; complexity labels; and the `policy.yml` inputs.
+- **Installed `policy.yml` and `ailuracollective/actions`**: title grammar, `type:*`
+  label, PR body headings, and the `status:ready` requirement at pull-request time.
+- **Procedural**: exactly one complexity on a live issue, the branch type, the PR type an
+  author chooses, and the agent contract; no workflow reads them.
+- **Adopter-side**: remote labels, live issue labels, branch protection and required
+  checks; never verifiable from this repository.
+
 ## Workflow configuration
 
 `check-jsonschema` validates GitHub's workflow schema and `actionlint` checks

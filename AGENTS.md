@@ -120,7 +120,7 @@ uv run pytest
 CI also runs the schema checks; `.github/workflows/ci.yml` is authoritative.
 
 A green linter is not cross-file verification. The invariants that cross files:
-contract ↔ templates, title types ↔ PR templates,
+contract ↔ templates, contract ↔ `policy.yml` inputs, title types ↔ PR templates,
 contract labels ↔ `.ailura/standards/labels.yml` ↔ `type-labels`,
 `AGENTS.template.md` ↔ skills,
 release config ↔ manifest, CODEOWNERS ↔ permissions, required checks ↔ job names.
