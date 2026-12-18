@@ -8,9 +8,9 @@ until someone remembers it. The issue is where that cross-repository impact gets
 down, before the change exists.
 
 Say what has to happen outside this repository: shared artifacts are mirrored by hand,
-while labels are the exception, read from the origin by URL. The checklist and the label
-rules are in [docs/enforcement.md](docs/enforcement.md) and
-[docs/customization.md](docs/customization.md).
+while labels are the exception, read from the origin by URL. The cross-repository
+checklist is in [docs/enforcement.md](docs/enforcement.md); the label set and the
+customization reference are under `.ailura/standards/`.
 
 File issues with the forms in `.github/ISSUE_TEMPLATE/` (blank issues are disabled).
 If none of the forms fits, that is a finding about the templates: open it as a `docs:` or

@@ -9,7 +9,6 @@ from here.
 
 - [docs/architecture.md](docs/architecture.md) — file map, what is copied, what stays
   internal.
-- [docs/customization.md](docs/customization.md) — label additions and deviation levels.
 - [docs/enforcement.md](docs/enforcement.md) — whether a rule is actually enforced.
 - [docs/background.md](docs/background.md) — why the standard is shaped this way.
 - [docs/releases.md](docs/releases.md) — releases and the tokens they use.
