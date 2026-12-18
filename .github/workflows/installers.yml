@@ -1,0 +1,68 @@
+---
+name: Installers
+
+# Runs after CI succeeds, because it exercises the installers on the revision
+# CI just validated. `workflow_run` always uses this file from the default
+# branch, and it checks out the tested revision read-only, with no secrets.
+
+"on":
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions: {}
+
+concurrency:
+  group: installers-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  posix:
+    name: install.sh
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Install into a temporary repository
+        run: |
+          set -euo pipefail
+          target=$(mktemp -d)
+          if scripts/platform/install.sh "$target" --check; then
+            echo "expected drift on an empty target" >&2
+            exit 1
+          fi
+          scripts/platform/install.sh "$target" --write
+          scripts/platform/install.sh "$target" --check
+
+  powershell:
+    name: install.ps1
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Install into a temporary repository
+        shell: pwsh
+        run: |-
+          $target = Join-Path $env:RUNNER_TEMP "adopter"
+          New-Item -ItemType Directory -Path $target -Force | Out-Null
+          ./scripts/platform/install.ps1 -Target $target -Check
+          if ($LASTEXITCODE -ne 1) { throw "expected drift, got $LASTEXITCODE" }
+          ./scripts/platform/install.ps1 -Target $target -Write
+          if ($LASTEXITCODE -ne 0) { throw "write failed: $LASTEXITCODE" }
+          ./scripts/platform/install.ps1 -Target $target -Check
+          if ($LASTEXITCODE -ne 0) { throw "check failed: $LASTEXITCODE" }

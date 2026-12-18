@@ -60,6 +60,9 @@ jobs:
       - name: Adoption script tests
         run: uv run python -m unittest discover -s tests
         if: ${{ !cancelled() }}
+      - name: Shell lint
+        run: uv run shellcheck scripts/platform/*.sh
+        if: ${{ !cancelled() }}
       - name: release-please schema
         # Pinned to a tag: `main` changes under the repository and fails it for no change of its own.
         run: |

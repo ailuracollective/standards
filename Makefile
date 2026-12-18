@@ -11,7 +11,7 @@ TARGET ?=
 
 .DEFAULT_GOAL := help
 .PHONY: help sync hooks commit pre-commit check yaml markdown workflows python \
-	contract adoption tests format adopt adopt-write clean
+	shell contract adoption tests format adopt adopt-write clean
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z_-]+:.*## / {printf "  %-12s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -28,7 +28,7 @@ commit: ## Write a commit message with Commitizen
 pre-commit: ## Run the pre-commit hook on staged files
 	$(UV) run lefthook run pre-commit
 
-check: yaml markdown workflows python contract adoption tests ## Run every check
+check: yaml markdown workflows python shell contract adoption tests ## Run every check
 
 yaml: ## Lint YAML
 	$(UV) run yamllint .
@@ -43,6 +43,9 @@ workflows: ## Validate workflow schemas and expressions
 
 python: ## Lint Python
 	$(UV) run pyflakes scripts/*.py tests/*.py
+
+shell: ## Lint shell scripts
+	$(UV) run shellcheck scripts/platform/*.sh
 
 contract: ## Validate templates against contract.toml
 	$(UV) run python scripts/validate_contract.py

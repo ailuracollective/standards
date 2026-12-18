@@ -46,6 +46,10 @@ pre-commit:
       glob: "*.py"
       run: uv run pyflakes {staged_files}
 
+    - name: shell
+      glob: "*.sh"
+      run: uv run shellcheck {staged_files}
+
     - name: contract
       glob: "{.github/**,.ailura/standards/**}"
       run: uv run python scripts/validate_contract.py
