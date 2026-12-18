@@ -91,10 +91,55 @@ jobs:
         run: git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix --check
         if: ${{ !cancelled() }}
 
+  changes:
+    name: Changed files
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      installers: ${{ steps.diff.outputs.installers }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Detect installer inputs
+        id: diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          matched=true
+          if [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+            matched=false
+            while IFS= read -r path; do
+              case "$path" in
+                scripts/*|cli/adoption/*|cli/paths.py|cli/__init__.py|\
+                .ailura/standards/adoption.toml|templates/*|\
+                .github/ISSUE_TEMPLATE/*|.github/PULL_REQUEST_TEMPLATE/*|\
+                .github/workflows/policy.yml|.github/workflows/labels.yml|\
+                .github/workflows/installers.yml|AGENTS.template.md|.agents/skills/*|\
+                pyproject.toml|uv.lock)
+                  matched=true
+                  break
+                  ;;
+              esac
+            done <<< "$changed"
+          fi
+          echo "installers=$matched" >> "$GITHUB_OUTPUT"
+
   installers:
     name: Installers
-    # A draft pull request skips `check`, and this job with it.
-    needs: check
+    # A draft pull request skips `check` and `changes`, and this job with them.
+    # Installer scripts only read adoption code and the artifacts it copies.
+    needs:
+      - check
+      - changes
+    if: needs.changes.outputs.installers == 'true'
     permissions:
       contents: read
     uses: ./.github/workflows/installers.yml
