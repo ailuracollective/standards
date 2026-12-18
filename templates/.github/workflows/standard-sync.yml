@@ -116,8 +116,8 @@ jobs:
             opt_in_args=(--opt-in "$STANDARDS_OPT_IN")
           fi
           # A missing file or a managed file that differs fails; a differing
-          # reconciled file is only reported. No secrets in this job.
-          python3 -m cli.adoption.cli . --check "${opt_in_args[@]}"
+          # reconciled file is only reported, with its diff. No secrets here.
+          python3 -m cli.adoption.cli . --check --diff "${opt_in_args[@]}"
 
   sync:
     name: Sync standards
@@ -157,9 +157,14 @@ jobs:
           fi
 
           # Reconcile list first: the copy below leaves those files untouched.
-          python3 -m cli.adoption.cli . --check "${opt_in_args[@]}" \
+          # Each entry keeps its diff so the pull request body shows what differs.
+          python3 -m cli.adoption.cli . --check --diff "${opt_in_args[@]}" \
             > "$RUNNER_TEMP/check.log" || true
-          grep '^reconcile ' "$RUNNER_TEMP/check.log" > "$RUNNER_TEMP/reconcile.log" || true
+          awk '
+            /^reconcile / { capture = 1; print; next }
+            capture && /^    / { sub(/^    /, ""); print; next }
+            { capture = 0 }
+          ' "$RUNNER_TEMP/check.log" > "$RUNNER_TEMP/reconcile.log"
 
           python3 -m cli.adoption.cli . --write "${opt_in_args[@]}" \
             > "$RUNNER_TEMP/adopt.log"
@@ -193,11 +198,14 @@ jobs:
             echo
             if [ -s "$RUNNER_TEMP/reconcile.log" ]; then
               echo "Managed files were copied literally. These files differ from the standard"
-              echo "and were not overwritten, so they need a human merge:"
+              echo "and were not overwritten, so they need a human merge. In each diff the"
+              echo "installed file is on the left and the standard on the right:"
               echo
-              echo '```'
+              echo '```diff'
               cat "$RUNNER_TEMP/reconcile.log"
               echo '```'
+              echo
+              echo "Merge by hand, or take the standard with \`--write --apply-reconciled\`."
             else
               echo "Managed files were copied literally; no reconciled file differs."
             fi

@@ -215,7 +215,8 @@ It copies from a local checkout, so the revision is whatever that checkout is at
 `--source` points it at another one and the report prints the source revision. `--check`
 treats a missing file and a differing `managed` file as drift; a differing reconciled
 file is reported because it is expected to differ (policy inputs, `AGENTS.md`, template
-wording).
+wording). `--diff` adds a unified diff, standard against installed, for every differing
+file (truncated per file); it changes neither the writes nor the exit code.
 
 ### Syncing an adopter
 
@@ -228,7 +229,7 @@ workflow env value) that defaults to `latest-release`: the newest published rele
 resolved at run time. Set it to a release tag or full commit SHA to pin, or to a branch
 name to track a moving ref on purpose; `latest-release` fails when no release exists.
 The pull request body records the resolved ref and commit. Reconciled files that differ
-are listed in the pull request body and never overwritten. It needs its own
+are listed in the pull request body with their diff and never overwritten. It needs its own
 `AILURA_SYNC_TOKEN` (contents and pull-requests write): a pull request opened with
 `GITHUB_TOKEN` does not trigger CI. The policy gate is written for human pull requests
 and this one has no linked issue, so the adopter must exempt the `standards/sync` head

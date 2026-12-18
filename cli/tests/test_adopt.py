@@ -132,6 +132,59 @@ def test_reconciled_drift_is_reported_not_written(adopt, target):
     assert "local fact" not in agents.read_text()
 
 
+def test_reconciled_drift_points_at_diff(adopt, target):
+    adopt("--write")
+    agents = target / "AGENTS.md"
+    agents.write_text(agents.read_text() + "\nlocal fact\n")
+
+    result = adopt("--check")
+    assert result.returncode == 0, result.stdout
+    assert "rerun with --diff" in result.stdout
+    assert "--- AGENTS.md" not in result.stdout
+
+
+def test_diff_shows_reconciled_difference_without_writing(adopt, target):
+    adopt("--write")
+    agents = target / "AGENTS.md"
+    local = agents.read_text() + "\nlocal fact\n"
+    agents.write_text(local)
+
+    result = adopt("--check", "--diff")
+    assert result.returncode == 0, result.stdout
+    assert "--- AGENTS.md (installed)" in result.stdout
+    assert "+++ AGENTS.md (standard)" in result.stdout
+    assert "-local fact" in result.stdout
+    assert agents.read_text() == local
+
+
+def test_diff_shows_managed_difference(adopt, target):
+    adopt("--write")
+    labels = target / ".github/workflows/labels.yml"
+    labels.write_text(labels.read_text() + "# local edit\n")
+
+    result = adopt("--check", "--diff")
+    assert result.returncode == 1
+    assert "--- .github/workflows/labels.yml (installed)" in result.stdout
+    assert "-# local edit" in result.stdout
+
+
+def test_diff_is_empty_when_nothing_differs(adopt):
+    adopt("--write")
+    result = adopt("--check", "--diff")
+    assert result.returncode == 0, result.stdout
+    assert "--- " not in result.stdout
+    assert "+++ " not in result.stdout
+
+
+def test_long_diff_is_truncated_with_the_path(adopt, target):
+    adopt("--write")
+    agents = target / "AGENTS.md"
+    agents.write_text("".join(f"local line {number}\n" for number in range(100)))
+
+    result = adopt("--check", "--diff")
+    assert "more diff lines; inspect AGENTS.md" in result.stdout
+
+
 def test_extra_files_are_not_deleted(adopt, target):
     extra = target / ".github/ISSUE_TEMPLATE/local.yml"
     extra.parent.mkdir(parents=True)

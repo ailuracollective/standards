@@ -10,7 +10,9 @@ Opt-in artifacts are skipped unless named with `--opt-in`. The default is a
 dry run; `--write` applies the copies, and `--apply-reconciled` also overwrites
 reconciled files that differ. `--check` reports drift and exits 1 without
 writing anything: a missing file, or a `managed` file that differs, is drift;
-a differing reconciled file is only reported.
+a differing reconciled file is only reported. `--diff` prints a unified diff,
+standard against installed, for every differing file (truncated per file); it
+changes neither what is written nor the exit code.
 
 Exit code 0 means no error (with --check: no drift). Exit code 1 means drift or
 a manifest error.
