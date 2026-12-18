@@ -40,7 +40,7 @@ release-please reads the release files; agents read the skills.
 
 ## Normative and supplemental references
 
-Normative, repository-owned rules live here: `AGENTS.md`/`AGENTS.template.md`, the
+Normative, repository-owned rules live here: `SECURITY.md`, `AGENTS.md`/`AGENTS.template.md`, the
 contract and templates, `.ailura/standards/labels.yml`, the skills, and `docs/`. External
 references are supplemental. `todo/` is optional advice, never contract, and third-party
 projects such as `ailuracollective/actions` or release-please define their own behavior.
@@ -278,6 +278,12 @@ uv run python -m cli.adoption.cli ../my-repo --check     # drift, no writes
 uv run python -m cli.adoption.cli ../my-repo --write     # apply
 uv run python -m cli.adoption.cli ../my-repo --write --apply-reconciled
 ```
+
+`SECURITY.md` is deliberately absent from the adoption manifest. It is a central
+engineering reference for this repository, not a file that adopters are required to
+create, copy, or reconcile. An adopting repository may keep its own `SECURITY.md` for
+vulnerability disclosure or use another location for security documentation; this
+standard does not replace or constrain that local policy.
 
 The script never deletes: a file in the target the manifest does not name is left alone.
 It copies from a local checkout, so the revision is whatever that checkout is at;
