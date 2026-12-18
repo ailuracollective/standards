@@ -1,0 +1,59 @@
+---
+name: Installers
+
+# Called by CI after its check job, read-only and with no secrets. It is a
+# separate file so the installer jobs are reviewed on their own; `workflow_call`
+# makes it run on every branch CI runs on, including the pull request that
+# changes it.
+
+"on":
+  workflow_call:
+permissions: {}
+
+jobs:
+  posix:
+    name: install.sh
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install into a temporary repository
+        run: |
+          set -euo pipefail
+          target=$(mktemp -d)
+          if scripts/install.sh "$target" --check; then
+            echo "expected drift on an empty target" >&2
+            exit 1
+          fi
+          scripts/install.sh "$target" --write
+          scripts/install.sh "$target" --check
+
+  powershell:
+    name: install.ps1
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install into a temporary repository
+        shell: pwsh
+        run: |-
+          $target = Join-Path $env:RUNNER_TEMP "adopter"
+          New-Item -ItemType Directory -Path $target -Force | Out-Null
+          ./scripts/install.ps1 -Target $target -Check
+          if ($LASTEXITCODE -ne 1) { throw "expected drift, got $LASTEXITCODE" }
+          ./scripts/install.ps1 -Target $target -Write
+          if ($LASTEXITCODE -ne 0) { throw "write failed: $LASTEXITCODE" }
+          ./scripts/install.ps1 -Target $target -Check
+          if ($LASTEXITCODE -ne 0) { throw "check failed: $LASTEXITCODE" }

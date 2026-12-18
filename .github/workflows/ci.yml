@@ -4,6 +4,8 @@ name: CI
 "on":
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -15,7 +17,7 @@ concurrency:
 jobs:
   check:
     name: Lint and format
-    if: github.event.pull_request.draft == false
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -60,6 +62,9 @@ jobs:
       - name: Adoption script tests
         run: uv run python -m unittest discover -s tests
         if: ${{ !cancelled() }}
+      - name: Shell lint
+        run: uv run shellcheck scripts/*.sh
+        if: ${{ !cancelled() }}
       - name: release-please schema
         # Pinned to a tag: `main` changes under the repository and fails it for no change of its own.
         run: |
@@ -75,3 +80,11 @@ jobs:
         # Tracked files only: local state such as .venv is not repository content.
         run: git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix --check
         if: ${{ !cancelled() }}
+
+  installers:
+    name: Installers
+    # A draft pull request skips `check`, and this job with it.
+    needs: check
+    permissions:
+      contents: read
+    uses: ./.github/workflows/installers.yml
