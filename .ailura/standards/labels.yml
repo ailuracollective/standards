@@ -13,10 +13,6 @@
 # - `color` is quoted six-digit hex without `#`; `description` is at most 100 characters
 #   and starts with `[Ailura] ` so a standard label is distinguishable from a local one.
 #
-# The `ai:` family is the automated-execution lane, not a human status: `ai:trigger`
-# starts a run, the other members are the run's states, and an issue carries at most
-# one `ai:` label at a time.
-#
 # A repository may add its own labels in `.github/labels.yml`; the organization's
 # labels are always part of the configuration, and the project file adds to them.
 
@@ -64,14 +60,6 @@
   color: "BFD4F2"
   description: "[Ailura] Evidence is insufficient to classify; use until evidence supports low, medium, or high."
 
-- name: scope:testing
-  color: "FBCA04"
-  description: "[Ailura] Primarily affects automated or manual testing."
-
-- name: scope:documentation
-  color: "0075CA"
-  description: "[Ailura] Primarily affects documentation or project guidance."
-
 - name: priority:critical
   color: "B60205"
   description: "[Ailura] Requires immediate attention because it critically impacts the project."
@@ -87,42 +75,6 @@
 - name: priority:low
   color: "0E8A16"
   description: "[Ailura] Useful work that can be deferred when higher priorities exist."
-
-- name: ai:queued
-  color: "CFD3D7"
-  description: "[Ailura] Accepted work awaiting execution, including scheduled retries."
-
-- name: ai:processing
-  color: "1D76DB"
-  description: "[Ailura] Active execution."
-
-- name: ai:blocked
-  color: "B60205"
-  description: "[Ailura] An unmet prerequisite prevents progress."
-
-- name: ai:waiting
-  color: "FBCA04"
-  description: "[Ailura] Waiting for an external condition without human intervention."
-
-- name: ai:needs-input
-  color: "D93F0B"
-  description: "[Ailura] Human information or a decision is required."
-
-- name: ai:failed
-  color: "B60205"
-  description: "[Ailura] Unsuccessful terminal outcome with no automatic retry pending."
-
-- name: ai:cancelled
-  color: "6E7781"
-  description: "[Ailura] Confirmed cancellation."
-
-- name: ai:completed
-  color: "0E8A16"
-  description: "[Ailura] Successful automated work, independent of merge or issue closure."
-
-- name: ai:trigger
-  color: "0E8A16"
-  description: "[Ailura] Trigger AI factory agent."
 
 - name: release:pending
   color: "675300"

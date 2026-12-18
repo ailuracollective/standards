@@ -44,14 +44,11 @@ Maintainers set the label during triage and before `status:ready`. On adoption, 
 existing remote issues, especially `status:ready`, and reconcile by hand. Any
 repository-specific automation is a local deviation, not part of the shared standard.
 
-## Priority and ai labels
+## Priority labels
 
-- **`priority:`** is a convention, not a gate: no workflow reads it and nothing rejects
-  an issue carrying two. A reviewer is the only enforcement.
-- **`ai:`** is owned by the automation that runs the lane. No workflow here applies or
-  advances it, so a missing label does not mean no automated work.
-
-Both are human-kept labels, unlike `type:` and `status:ready`, which the gate does read.
+**`priority:`** is a convention, not a gate: no workflow reads it and nothing rejects an
+issue carrying two. A reviewer is the only enforcement. It is a human-kept label, unlike
+`type:` and `status:ready`, which the gate does read.
 
 ## How to tell, for any repository
 

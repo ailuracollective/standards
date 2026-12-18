@@ -17,7 +17,7 @@
 # configured in `policy.yml` and declared here.
 #
 # `reason` is required on every override and structural entry. Level 3 also needs
-# `issue:`. Reserved families: type:, status:, complexity:, scope:, priority:, ai:, release:.
+# `issue:`. Reserved families: type:, status:, complexity:, priority:, release:.
 # `type:` is frozen at five members; `complexity:` is canonical at four members.
 #
 # Keep only the sections you use:

@@ -58,8 +58,8 @@ an existing `type:*` label plus an entry in `.github/labels.yml`.
 
 GitHub drops a label that does not exist **without an error**, so every `labels:` value a
 template names must exist in the remote label vocabulary. `chore` and `test` have no label of their own:
-`test` names a scope (`scope:testing`), and a scope is not a type. `spike` shares the label
-too, and is the weakest of the three mappings — the first to revisit if the family grows.
+`test` describes the work, not a new type. `spike` shares the label too, and is the
+weakest of the three mappings — the first to revisit if the family grows.
 
 Giving each its own label would add three labels to every adopting repository, for types
 that describe the work rather than the code.

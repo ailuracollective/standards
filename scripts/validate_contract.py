@@ -34,9 +34,7 @@ CANONICAL_FAMILIES = [
     "type",
     "status",
     "complexity",
-    "scope",
     "priority",
-    "ai",
     "release",
 ]
 CANONICAL_TYPE_LABELS = [
