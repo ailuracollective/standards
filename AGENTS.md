@@ -66,8 +66,9 @@ shared heading identical.
 
 Families and rules: `.ailura/standards/labels.yml`. It is the
 canonical set; an adopting repository's `.github/labels.yml` adds its own labels and may
-override fields of the standard ones. The sync workflow lives in `templates/` and is not
-installed here.
+override fields of the standard ones. Adopters install
+`templates/.github/workflows/labels.yml`; this repository runs its own copy at
+`.github/workflows/labels.yml`, only on pushes to `main` that touch the label files.
 
 ### Release PRs and tokens
 

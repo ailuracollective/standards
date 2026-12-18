@@ -19,6 +19,7 @@ source-only Python.
 | `.github/workflows/policy.yml`               | the gate applied to this repository |
 | `.github/workflows/ci.yml`                   | lint and format checks              |
 | `.github/workflows/release.yml`              | when a release is cut               |
+| `.github/workflows/labels.yml`               | syncing this repository's labels    |
 | `release-please-config.json`                 | the release type                    |
 | `.release-please-manifest.json`              | the current version                 |
 | `.agents/skills/*/SKILL.md`                  | opt-in agent procedures             |
@@ -190,9 +191,10 @@ either direction:
 `.ailura/standards/labels.yml` is the canonical label set. An adopting
 repository keeps optional `.github/labels.yml` overrides;
 `templates/.github/workflows/labels.yml` merges both (the project entry wins by name)
-and syncs them with `EndBug/label-sync@v2` using `delete-other-labels: true`. The
-workflow is not installed in this repository: this repository is the source of the
-labels, so running it here would sync its own output back into itself.
+and syncs them with `EndBug/label-sync@v2` using `delete-other-labels: true`. This
+repository runs its own copy, `.github/workflows/labels.yml`: it applies the local
+canonical file and runs only on pushes to `main` that touch it or the workflow file, so
+it cannot re-trigger itself through label events.
 
 Label-related contract changes must be reflected in `contract.toml`, templates, docs,
 validation, and `.ailura/standards/labels.yml` together. When renaming a label, add the old name to

@@ -42,9 +42,9 @@ applies the result with `EndBug/label-sync@v2`. The gate's input is separate; a 
 there still turns any disagreement into a check nobody can pass, which reads as the
 contributor's mistake.
 
-The workflow is a template, not something the origin runs. The origin is the source of
-the standard labels; syncing its own labels back into itself can loop through
-label-triggered workflows.
+The workflow is a template for adopters. The origin also runs a copy
+(`.github/workflows/labels.yml`), but only on pushes to `main` that touch the label
+files, so applying labels cannot re-trigger it through label events.
 
 ## Why `type:` is frozen at five
 
