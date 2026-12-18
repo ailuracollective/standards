@@ -8,8 +8,9 @@
 #
 # - A repository entry replaces matching fields of the standard entry, not the whole
 #   entry: it can override only the color, for example.
-# - Renaming a label: keep the old name in `aliases` for one sync, or the old label is
-#   deleted and every issue and pull request keeps its stale association.
+# - Renaming a label: keep the old name in `aliases`. A single sync window cannot be
+#   assumed across adopters, and removing the alias deletes the old label with its
+#   issue associations.
 # - `color` is quoted six-digit hex without `#`; `description` is at most 100 characters
 #   and starts with `[Ailura] ` so a standard label is distinguishable from a local one.
 #
@@ -81,5 +82,5 @@
   description: "[Ailura] Release PR pending merge."
 
 - name: release:tagged
-  color: "73e6ae"
+  color: "73E6AE"
   description: "[Ailura] Already included in a tagged release."

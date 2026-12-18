@@ -1,0 +1,2 @@
+include = [".ailura/**/*.toml"]
+exclude = [".ailura/standards/overrides.example.toml"]

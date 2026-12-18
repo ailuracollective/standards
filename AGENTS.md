@@ -14,8 +14,8 @@ searches with `rg` instead of reading everything.
 ## Repository
 
 This repository is the source of the GitHub issue and pull request standards shared
-across `ailuracollective`. There is no application code or build; validation and unit
-tests are source-only Python.
+across `ailuracollective`. There is no application code or build; validation is
+source-only Python.
 
 It owns the shared standard that adopting repositories copy or read, and its own
 infrastructure: `ci.yml`, `release.yml`, the release files, `templates/`, and
@@ -78,7 +78,7 @@ use `GITHUB_TOKEN` for either. Details: docs/releases.md.
 
 ## Security and workflows
 
-`policy.yml` never executes code from the PR head. Organisation rules:
+`policy.yml` never executes code from the PR head. Organization rules:
 `AGENTS.template.md`. Every job here sets `timeout-minutes: 10`.
 
 ## Editing conventions
@@ -92,18 +92,23 @@ use `GITHUB_TOKEN` for either. Details: docs/releases.md.
   headings identical.
 - CODEOWNERS: keep the catch-all; it owns every path nothing else names.
 - Label files: one entry per label, families in canonical order, a `[Ailura]`-prefixed
-  description, and `aliases` kept for one sync after a rename.
+  description, and `aliases` kept after a rename.
 
 ```sh
-uv run yamlfix -i '*.yml' .
+git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix
+uv run yamllint .
 uv run rumdl check --fix .
+uv run actionlint .github/workflows/*.yml
+uv run python scripts/validate_contract.py
 taplo fmt
 ```
+
+CI also runs the schema checks; `.github/workflows/ci.yml` is authoritative.
 
 A green linter is not cross-file verification. The invariants that cross files:
 contract ↔ templates, title types ↔ PR templates,
 contract labels ↔ `.ailura/standards/labels.yml` ↔ `type-labels`,
-conventions ↔ AGENTS template ↔ skills,
+`AGENTS.template.md` ↔ skills,
 release config ↔ manifest, CODEOWNERS ↔ permissions, required checks ↔ job names.
 
 ## Before changing the standard

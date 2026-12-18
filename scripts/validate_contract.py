@@ -16,7 +16,6 @@ This script checks:
 Exit code 0 means all validations passed. Exit code 1 means at least one validation failed.
 """
 
-import re
 import sys
 import tomllib
 from pathlib import Path
@@ -90,6 +89,10 @@ def load_labels():
     if not path.exists():
         return None
     labels = load_yaml(path)
+    names = [label["name"] for label in labels]
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    if duplicates:
+        sys.exit(f"Duplicate labels in labels.yml: {duplicates}")
     return {label["name"]: label.get("description", "") for label in labels}
 
 
@@ -230,13 +233,9 @@ def validate_pr_templates(contract, templates):
         extra_sections = pr_contract.get("extra", {}).get(type_name, [])
         extra_labels = [s["label"] for s in extra_sections]
 
-        actual_headings = []
-        for line in template.split("\n"):
-            if line.startswith("## "):
-                heading = line[3:].strip()
-                # Strip "(required)" suffix for comparison
-                heading = re.sub(r"\s*\(required\)\s*$", "", heading)
-                actual_headings.append(heading)
+        actual_headings = [
+            line[3:].strip() for line in template.split("\n") if line.startswith("## ")
+        ]
 
         # Check that all required headings are present
         missing = set(required_labels) - set(actual_headings)
@@ -275,6 +274,12 @@ def validate_pr_templates(contract, templates):
             f"Unmatched pull request templates (no contract type): {sorted(orphans)}"
         )
 
+    unknown_extra = set(pr_contract.get("extra", {})) - set(pr_contract["types"])
+    if unknown_extra:
+        errors.append(
+            f"PR extra sections for unknown types: {sorted(unknown_extra)}"
+        )
+
     # The default form is the fallback body, so it carries the required common
     # headings and nothing outside the common contract.
     default_template = templates.get(DEFAULT_PR_TEMPLATE_STEM)
@@ -282,7 +287,7 @@ def validate_pr_templates(contract, templates):
         errors.append("PR default: no PULL_REQUEST_TEMPLATE.md found")
     else:
         default_headings = [
-            re.sub(r"\s*\(required\)\s*$", "", line[3:].strip())
+            line[3:].strip()
             for line in default_template.split("\n")
             if line.startswith("## ")
         ]
@@ -298,7 +303,7 @@ def validate_pr_templates(contract, templates):
     return errors
 
 
-def validate_taxonomy(contract, templates, labels):
+def validate_taxonomy(contract, labels):
     errors = []
     taxonomy = contract.get("taxonomy", {})
     issue_contract = contract.get("issue", {})
@@ -340,7 +345,13 @@ def validate_taxonomy(contract, templates, labels):
             f"Taxonomy: issue_to_pr_title missing issue types: {sorted(missing_issue_types)}"
         )
 
-    # Check that issue_to_pr_title values are valid PR types or None
+    for issue_type in issue_to_pr_title:
+        if issue_type not in issue_types_in_contract:
+            errors.append(
+                f"Taxonomy: issue_to_pr_title has unknown issue type '{issue_type}'"
+            )
+
+    # Check that issue_to_pr_title values are valid PR types or an empty string
     for issue_type, pr_type in issue_to_pr_title.items():
         if not isinstance(pr_type, str):
             errors.append(
@@ -353,13 +364,22 @@ def validate_taxonomy(contract, templates, labels):
                 f"is not a valid PR type"
             )
 
-    # Check that pr_title_to_branch covers all PR types
+    # Check that pr_title_to_branch covers all PR types, and only them
     pr_title_to_branch = taxonomy.get("pr_title_to_branch", {})
     missing_branch_types = pr_types_in_contract - set(pr_title_to_branch.keys())
     if missing_branch_types:
         errors.append(
             f"Taxonomy: pr_title_to_branch missing PR types: {sorted(missing_branch_types)}"
         )
+    for pr_type, branch in pr_title_to_branch.items():
+        if pr_type not in pr_types_in_contract:
+            errors.append(
+                f"Taxonomy: pr_title_to_branch has unknown PR type '{pr_type}'"
+            )
+        if branch and (branch != branch.lower() or " " in branch):
+            errors.append(
+                f"Taxonomy: invalid branch type '{branch}' for PR type '{pr_type}'"
+            )
 
     return errors
 
@@ -496,7 +516,7 @@ def main():
     errors = []
     errors.extend(validate_issue_templates(contract, issue_templates, labels))
     errors.extend(validate_pr_templates(contract, pr_templates))
-    errors.extend(validate_taxonomy(contract, issue_templates, labels))
+    errors.extend(validate_taxonomy(contract, labels))
     if labels is not None:
         errors.extend(validate_label_families(labels))
         errors.extend(validate_label_descriptions(labels))

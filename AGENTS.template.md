@@ -56,7 +56,7 @@ TODO: the repository-specific facts an agent needs, kept short:
 A repository's `AGENTS.md` is **valid** when every line below holds; this section is not
 deleted when the file is completed.
 
-- [ ] No `TODO` marker remains anywhere in the file.
+- [ ] No placeholder marker remains anywhere in the file.
 - [ ] Every linked file exists at the path given.
 - [ ] Every section is true of this repository, with nothing left from the template.
 - [ ] Every departure from the standards appears in § Repository conventions with a
@@ -67,8 +67,9 @@ deleted when the file is completed.
 Check them by hand:
 
 ```sh
-grep -n 'TODO' AGENTS.md                                    # expect no output
+grep -nE 'TO[D]O' AGENTS.md                                  # expect no output
 grep -oE '\]\([^)]+\)' AGENTS.md | tr -d ']()' | while read -r p; do
+  case "$p" in http*|\#*) continue ;; esac
   [ -e "${p%%#*}" ] || echo "MISSING: $p"
 done
 ```

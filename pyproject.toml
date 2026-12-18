@@ -1,6 +1,6 @@
 [project]
 name = "ailura-standards"
-version = "0.2.0"
+dynamic = ["version"]
 description = "Issue and pull request standards; tooling only, nothing is built"
 requires-python = ">=3.12"
 dependencies = []
@@ -10,6 +10,7 @@ lint = [
   "actionlint-py==1.7.12.25",
   "check-jsonschema==0.38.2",
   "pyflakes==4.0.2",
+  "pyyaml==6.0.3",
   "rumdl==0.4.2",
   "shellcheck-py==0.11.0.1",
   "yamllint==1.38.0",
@@ -28,10 +29,10 @@ sequence_style = "keep_style"
 whitelines = 1
 explicit_start = true
 line_length = 120
-comments_min_spacing = 2
 
 [tool.rumdl]
 line-length = 120
+extend-enable = ["MD060"]
 exclude = [
   ".atl",
   ".cache",
@@ -42,6 +43,5 @@ exclude = [
   "odd",
 ]
 
-[tool.taplo]
-include = [".ailura/**/*.toml"]
-exclude = [".ailura/standards/overrides.example.toml"]
+[tool.rumdl.MD060]
+style = "aligned"

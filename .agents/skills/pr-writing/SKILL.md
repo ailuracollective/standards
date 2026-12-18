@@ -11,9 +11,11 @@ Changes land through a pull request, not a direct push to the default branch.
 
 - Branch: `<type>/<description>`, all lowercase. The type is the PR title type;
   never use `breaking-change` as a branch type, use the type of the underlying change.
-- Title: Conventional Commits, `<type>: <summary>`. The allowed types are the
-  template filenames in `.github/PULL_REQUEST_TEMPLATE/`, minus the default form.
-- Reference the issue with `Closes #N` or `Refs #N`; it must carry `status:ready`.
+- Title: Conventional Commits, `<type>: <summary>`, 15-72 characters. The allowed
+  types are the template filenames in `.github/PULL_REQUEST_TEMPLATE/`, minus the
+  default form.
+- Reference the primary issue with `Closes #N`; it must carry `status:ready`. Use
+  `Refs #N` only for additional references.
 
 ## 2. Resolve the template from the title
 
@@ -28,18 +30,20 @@ marks the section optional.
 
 ## 3. Fill the body
 
-- `## Summary`: what changed and why, as a short list when it helps. Reference the issue
-  with `Closes #N` or `Refs #N`; there is no separate linked-issue heading.
-- `## Verification`: evidence that the acceptance criteria hold. Name only checks
-  CI does not already run, and never a command the repository cannot run.
-- Risk and type-specific sections: only when they apply, with the evidence the
-  template asks for.
+- `## Summary`: what changed and why, as a short list when it helps. Reference the
+  primary issue with `Closes #N` (`Refs #N` for additional references); there is no
+  separate linked-issue heading.
+- `## Verification`: evidence that the acceptance criteria hold, not a claim: a command
+  and its result, or what you inspected and saw. Name only checks CI does not already
+  run, and never a command the repository cannot run.
+- Risk and type-specific sections: fill every heading the template carries, with the
+  evidence it asks for, even when the answer is "none".
 
 ## 4. Label and open
 
 - Exactly one `type:*` label, decided by the title type: `type:feature` for `feat`,
-  `type:bug` for `fix`, `type:documentation` for `docs`, `type:task` for every other
-  type, and none for `breaking-change`.
+  `type:bug` for `fix`, `type:documentation` for `docs`, and `type:task` for every
+  other type. `breaking-change` is the exception: it maps to none.
 - Open the pull request as a draft.
 - Update documentation when public behavior or configuration changed.
 

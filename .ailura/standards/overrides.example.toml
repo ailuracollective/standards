@@ -1,7 +1,7 @@
 # `.ailura/standards/overrides.toml` — the opt-in record of non-label deviations.
 #
 # It declares deviations; it configures nothing. No workflow reads it, so a value here
-# changes no behaviour. To change the gate, edit that repository's own `policy.yml`.
+# changes no behavior. To change the gate, edit that repository's own `policy.yml`.
 # Label deviations are not recorded here: `.github/labels.yml` is both the record and
 # the configuration the labels workflow reads.
 #

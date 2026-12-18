@@ -20,13 +20,14 @@ from here.
 - It does not propagate the standard files: copies are manual and drift by default.
   Labels are the exception, read from here by URL.
 - It does not track adopters; a list would go stale.
-- It cannot require its own gate (see docs/enforcement.md).
+- It cannot require its own gate: one account holds write access, so the policy job is
+  not a required check.
 
 ## Adopting it
 
 Adoption is manual. Copy rules are in docs/architecture.md.
 
-## Licence
+## License
 
 MIT — see [LICENSE](LICENSE). The shared files are meant to be copied into other
 projects, and copying them should be unencumbered.

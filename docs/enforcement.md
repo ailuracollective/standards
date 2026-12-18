@@ -20,7 +20,7 @@ Adopting workflows use `ailuracollective/actions/pull-request@v2`, a tag, not `m
 fix reaches a repository only when the tag moves:
 
 ```sh
-gh api /repos/ailuracollective/actions/git/refs/tags/v2 --jq '.object.sha'
+gh api /repos/ailuracollective/actions/commits/v2 --jq .sha
 gh api /repos/ailuracollective/actions/commits/main --jq .sha   # equal means the tag is current
 ```
 

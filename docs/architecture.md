@@ -6,8 +6,8 @@ this file holds the reference. Why it is shaped this way: [background.md](backgr
 ## What this repository is
 
 The origin of the GitHub issue and pull request standards shared across
-`ailuracollective`. There is no application code or build; validation and unit tests are
-source-only Python.
+`ailuracollective`. There is no application code or build; validation is source-only
+Python.
 
 | File                                         | Owns                                |
 | -------------------------------------------- | ----------------------------------- |
@@ -101,8 +101,7 @@ plus a colon and one space.
 | `docs`        | `docs.yml`          | `"docs: "`        | —                                                  |
 | `spike`       | `investigation.yml` | `"spike: "`       | Question, Deliverable                              |
 
-Every template applies its `type:*` label and `status:needs-review`; the mapping is in
-the issue-writing skill.
+Every template applies its `type:*` label; the mapping is in the issue-writing skill.
 
 - **Some filenames do not match their type token.** The filename only drives chooser
   ordering; do not derive a type from it, and do not rename it.
@@ -121,8 +120,8 @@ Keeping these apart is the most common source of confusion here.
 | Issue title types     | `feat`, `fix`, `improvement`, `chore`, `test`, `docs`, `spike` |
 | PR title types        | the pull request template filenames                            |
 
-`type:*` feeds the PR type-label gate; issue title types drive the issue chooser; PR
-title types drive PR titles, branch names (minus `breaking-change`) and release tooling.
+`type:*` feeds the PR type-label gate; issue title types drive issue titles; PR title
+types drive PR titles, branch names (minus `breaking-change`) and release tooling.
 
 - `breaking-change` is a pull request title type and a commit marker only: not an issue
   type, not a branch type, and there is deliberately no `type:breaking-change` label.
@@ -173,18 +172,20 @@ either direction:
 2. Add a template with `title: "<type>: "`; the filename need not be the token.
 3. Give it the common sections plus any type-specific sections.
 4. Choose its label from `type:*`; never invent an undeclared one.
-5. Update the invariant table above.
-6. Run `uv run python scripts/validate_contract.py`.
+5. Add it to `taxonomy.issue_to_pr_title` and to the issue-writing skill's type table.
+6. Update the invariant table above.
+7. Run `uv run python scripts/validate_contract.py`.
 
 ### Adding a pull request type
 
-1. Add it to `pr.types`; if it has type-specific sections, add them under
-   `[pr.extra.<type>]`.
+1. Add it to `pr.types`; if it has type-specific sections, add them under `[pr.extra]`
+   keyed by the type.
 2. Add `<type>.md`; the filename is the key the gate resolves.
 3. Copy the common headings verbatim, adjusting only the type-specific sections.
-4. Add it to `pr_title_to_label` (`type:task` is the catch-all).
-5. Add it to `pr_title_to_branch`; leave it null when it is not a branch type.
-6. Run `uv run python scripts/validate_contract.py`.
+4. Add it to `title-types` in `policy.yml`.
+5. Add it to `pr_title_to_label` (`type:task` is the catch-all).
+6. Add it to `pr_title_to_branch`; use an empty string when it is not a branch type.
+7. Run `uv run python scripts/validate_contract.py`.
 
 ### Labels
 
@@ -197,9 +198,9 @@ canonical file and runs only on pushes to `main` that touch it or the workflow f
 it cannot re-trigger itself through label events.
 
 Label-related contract changes must be reflected in `contract.toml`, templates, docs,
-validation, and `.ailura/standards/labels.yml` together. When renaming a label, add the old name to
-`aliases` for one sync; otherwise the old label is deleted and its issue associations
-are lost.
+validation, and `.ailura/standards/labels.yml` together. When renaming a label, keep
+the old name in `aliases`; a single sync window cannot be assumed, and without the
+alias the old label is deleted with its issue associations.
 
 ### Issue templates
 

@@ -9,8 +9,8 @@ down, before the change exists.
 
 Say what has to happen outside this repository: shared artifacts are mirrored by hand,
 while labels are the exception, read from the origin by URL. The cross-repository
-checklist is in [docs/enforcement.md](docs/enforcement.md); the label set and the
-customization reference are under `.ailura/standards/`.
+checklist is below; [docs/enforcement.md](docs/enforcement.md) has the enforcement
+method, and the label set and customization reference are under `.ailura/standards/`.
 
 File issues with the forms in `.github/ISSUE_TEMPLATE/` (blank issues are disabled).
 If none of the forms fits, that is a finding about the templates: open it as a `docs:` or
@@ -18,8 +18,7 @@ If none of the forms fits, that is a finding about the templates: open it as a `
 
 ## Branches, commits and pull requests
 
-Follow the organization conventions and the `pr-writing` skill for branch names, titles
-and the pull request body. Locally:
+Follow the [`pr-writing`](.agents/skills/pr-writing/SKILL.md) skill for branch names, titles and the pull request body. Locally:
 
 ```bash
 git checkout -b "fix/template-label-gap" main
@@ -33,7 +32,7 @@ Run the linters and checks listed in [AGENTS.md](AGENTS.md); they only look at o
 at a time, so passing them does not mean the change is verified.
 
 If you edit a pull request template, say which ones in the pull request. If you edit an
-issue template or the contract, run the drift check:
+issue or PR template, the contract, or the label file, run the drift check:
 
 ```sh
 uv run python scripts/validate_contract.py
@@ -63,6 +62,6 @@ asking.
 ## Review
 
 `main` requires one approving review from a code owner. Open a pull request anyway: the
-review is what makes this repository worth trusting. Why the rule cannot bind
-`enforce_admins`, and how to verify protection, is in
-[docs/enforcement.md](docs/enforcement.md).
+review is what makes this repository worth trusting. One account holds write access, so
+`enforce_admins` stays off and the rule is advisory;
+[docs/enforcement.md](docs/enforcement.md) shows how to verify protection.

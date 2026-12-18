@@ -8,8 +8,8 @@
 # workflow
 #
 # The contract defines what information is required for each type of work,
-# separating repository policy (in guidance/automation) from task definition
-# (in issues) and implementation evidence (in PRs). It also defines canonical
+# separating repository policy (in installed workflows and templates) from task
+# definition (in issues) and implementation evidence (in PRs). It also defines canonical
 # issue-label policy where that policy is part of the shared contract.
 
 [issue]
@@ -144,7 +144,7 @@ description = "[Ailura] Evidence is insufficient to classify; use until evidence
 
 [pr]
 # Title types and template filenames. The default form is not a title type.
-# Type-specific sections, when a type has them, live under [pr.extra.<type>].
+# Type-specific sections, when a type has them, live under [pr.extra], keyed by type.
 types = [
   "breaking-change",
   "perf",
@@ -163,13 +163,13 @@ types = [
 [[pr.common]]
 id = "summary"
 label = "Summary"
-description = "What changed and why, in concise terms."
+description = "What changed and why, in concise terms. Reference the primary issue with `Closes #N`; `Refs #N` is for additional references."
 required = true
 
 [[pr.common]]
 id = "verification"
 label = "Verification"
-description = "Concrete evidence that the acceptance criteria are satisfied."
+description = "Concrete evidence that the acceptance criteria hold: the command and its result, or what you inspected and saw. A claim is not evidence."
 required = true
 
 [[pr.common]]
@@ -177,7 +177,6 @@ id = "risk-compatibility"
 label = "Risk / compatibility"
 description = "Only when there is material risk, compatibility impact, or behavior that reviewers need to know."
 required = false
-
 
 [pr.extra]
 breaking-change = [

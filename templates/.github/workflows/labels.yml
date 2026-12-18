@@ -46,7 +46,8 @@ jobs:
           standard, project, output = ARGV
           load_labels = lambda do |path|
             next [] unless File.exist?(path)
-            data = YAML.safe_load_file(path) || []
+            data = YAML.safe_load_file(path)
+            data = [] if data.nil?
             # A project file may be a bare array or nest it under `labels:`.
             data = data["labels"] if data.is_a?(Hash) && data["labels"].is_a?(Array)
             abort "#{path}: expected a YAML array of labels" unless data.is_a?(Array)

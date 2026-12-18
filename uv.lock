@@ -10,7 +10,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/33/75/36ee89db39bb3620d
 
 [[package]]
 name = "ailura-standards"
-version = "0.2.0"
 source = { virtual = "." }
 default-groups = ["format", "lint"]
 
@@ -22,6 +21,7 @@ lint = [
     { name = "actionlint-py" },
     { name = "check-jsonschema" },
     { name = "pyflakes" },
+    { name = "pyyaml" },
     { name = "rumdl" },
     { name = "shellcheck-py" },
     { name = "yamllint" },
@@ -35,6 +35,7 @@ lint = [
     { name = "actionlint-py", specifier = "==1.7.12.25" },
     { name = "check-jsonschema", specifier = "==0.38.2" },
     { name = "pyflakes", specifier = "==4.0.2" },
+    { name = "pyyaml", specifier = "==6.0.3" },
     { name = "rumdl", specifier = "==0.4.2" },
     { name = "shellcheck-py", specifier = "==0.11.0.1" },
     { name = "yamllint", specifier = "==1.38.0" },

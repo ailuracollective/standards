@@ -63,9 +63,8 @@ jobs:
         run: uv run actionlint .github/workflows/*.yml
         if: ${{ !cancelled() }}
       - name: yamlfix
-        # `-i` is required (the default include is `*.yaml`). The example file is skipped
-        # because yamlfix deletes its commented blocks.
-        run: uv run yamlfix --check -i '*.yml' .
+        # Tracked files only: local state such as .venv is not repository content.
+        run: git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix --check
         if: ${{ !cancelled() }}
       - name: Install taplo
         uses: taiki-e/install-action@v2
