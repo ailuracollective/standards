@@ -1,0 +1,86 @@
+---
+# Canonical label set for ailuracollective repositories.
+#
+# Shape: a YAML array of {name, color, description, aliases?}. The labels workflow
+# (templates/.github/workflows/labels.yml) reads this file from the origin by URL,
+# merges the repository's optional .github/labels.yml over it by name, and applies
+# the result with EndBug/label-sync@v2.
+#
+# - A repository entry replaces matching fields of the standard entry, not the whole
+#   entry: it can override only the color, for example.
+# - Renaming a label: keep the old name in `aliases`. A single sync window cannot be
+#   assumed across adopters, and removing the alias deletes the old label with its
+#   issue associations.
+# - `color` is quoted six-digit hex without `#`; `description` is at most 100 characters
+#   and starts with `[Ailura] ` so a standard label is distinguishable from a local one.
+#
+# A repository may add its own labels in `.github/labels.yml`; the organization's
+# labels are always part of the configuration, and the project file adds to them.
+
+- name: type:bug
+  color: "D73A4A"
+  description: "[Ailura] Something is not working as expected."
+
+- name: type:feature
+  color: "0075CA"
+  description: "[Ailura] A new capability or user-facing functionality."
+
+- name: type:improvement
+  color: "A2EEEF"
+  description: "[Ailura] An improvement to existing functionality."
+
+- name: type:task
+  color: "7057FF"
+  description: "[Ailura] A defined piece of work that does not represent a feature or bug."
+
+- name: type:documentation
+  color: "0075CA"
+  description: "[Ailura] Changes or additions to documentation."
+
+- name: status:needs-review
+  color: "5319E7"
+  description: "[Ailura] The issue or proposed solution requires review before proceeding."
+
+- name: status:ready
+  color: "0E8A16"
+  description: "[Ailura] The issue is sufficiently defined, classified, and ready to be worked on."
+
+- name: complexity:low
+  color: "0E8A16"
+  description: "[Ailura] Scope and approach are clear; implementation risk is low with no significant unknowns."
+
+- name: complexity:medium
+  color: "FBCA04"
+  description: "[Ailura] Scope is understood, but work involves bounded design choices or limited coordination."
+
+- name: complexity:high
+  color: "D93F0B"
+  description: "[Ailura] Scope or approach has significant unknowns, cross-cutting impact, or elevated risk."
+
+- name: complexity:unknown
+  color: "BFD4F2"
+  description: "[Ailura] Evidence is insufficient to classify; use until evidence supports low, medium, or high."
+
+- name: priority:critical
+  color: "B60205"
+  description: "[Ailura] Requires immediate attention because it critically impacts the project."
+
+- name: priority:high
+  color: "D93F0B"
+  description: "[Ailura] Should be addressed with high priority."
+
+- name: priority:medium
+  color: "FBCA04"
+  description: "[Ailura] Normal priority work that should be addressed as planned."
+
+- name: priority:low
+  color: "0E8A16"
+  description: "[Ailura] Useful work that can be deferred when higher priorities exist."
+
+- name: release:pending
+  color: "675300"
+  description: "[Ailura] Release PR pending merge."
+
+- name: release:tagged
+  color: "73E6AE"
+  description: "[Ailura] Already included in a tagged release."

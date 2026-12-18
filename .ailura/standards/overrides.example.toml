@@ -1,0 +1,51 @@
+# `.ailura/standards/overrides.toml` — the opt-in record of non-label deviations.
+#
+# It declares deviations; it configures nothing. No workflow reads it, so a value here
+# changes no behavior. To change the gate, edit that repository's own `policy.yml`.
+# Label deviations are not recorded here: `.github/labels.yml` is both the record and
+# the configuration the labels workflow reads.
+#
+# Reference only: this file stays in ailuracollective/standards. A repository that
+# deviates writes only the sections it uses into `.ailura/standards/overrides.toml`.
+#
+# Deviation levels:
+#   1  an extra label in a family the core does not use   no approval
+#   2  a core label's color/description, or an input      declare the reason
+#   3  dropping a core label, changing an input's set     issue first; record `issue:`
+#
+# A label deviation is configured in `.github/labels.yml`; a gate-input deviation is
+# configured in `policy.yml` and declared here.
+#
+# `reason` is required on every override and structural entry. Level 3 also needs
+# `issue:`. Reserved families: type:, status:, complexity:, priority:, release:.
+# `type:` is frozen at five members; `complexity:` is canonical at four members.
+#
+# Keep only the sections you use:
+#
+#   input-overrides   level 2  a gate input's value
+#   structural        level 3  a gate input's set
+
+# An explicit empty mapping: a comments-only file parses to None, like a truncated one.
+
+# Informational only.
+# extends = "2026-01"
+
+# --- Level 2 ---
+# `value` is the literal string, so numbers stay quoted.
+#
+# [[input-overrides]]
+# input = "title-min"
+# value = "30"
+# reason = "Our commit subjects are descriptive enough that 15 rejects real work."
+
+# --- Level 3 ---
+# `issue` is the ailuracollective/standards issue that approved the deviation.
+#
+# `kind: input` changes a gate input's set.
+#
+# [[structural]]
+# kind = "input"
+# input = "title-types"
+# value = "feat,fix,chore,docs,refactor,test,build,ci,perf,revert,style,breaking-change"
+# reason = "We do not use release automation, so release PRs are not typed."
+# issue = 13

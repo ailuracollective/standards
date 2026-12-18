@@ -1,0 +1,58 @@
+[project]
+name = "ailura-standards"
+version = "0.0.0"
+description = "Issue and pull request standards; tooling only, nothing is built"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+lint = [
+  "actionlint-py==1.7.12.25",
+  "check-jsonschema==0.38.2",
+  "pyflakes==4.0.2",
+  "pyyaml==6.0.3",
+  "rumdl==0.4.2",
+  "shellcheck-py==0.11.0.1",
+  "yamllint==1.38.0",
+]
+
+format = ["yamlfix==1.19.1"]
+
+# Git hooks and commit tooling; installed by default so `uv sync` keeps the hook binary.
+hooks = [
+  "commitizen==4.20.1",
+  "lefthook==2.3.3",
+]
+
+# Commit messages only: `cz check` runs from the commit-msg hook. Releases stay
+# with release-please, so no version or changelog settings here.
+[tool.commitizen]
+name = "cz_conventional_commits"
+
+[tool.uv]
+package = false
+default-groups = ["lint", "format", "hooks"]
+
+[tool.yamlfix]
+preserve_quotes = true
+quote_representation = '"'
+sequence_style = "keep_style"
+whitelines = 1
+explicit_start = true
+line_length = 120
+
+[tool.rumdl]
+line-length = 120
+extend-enable = ["MD060"]
+exclude = [
+  ".atl",
+  ".cache",
+  ".codegraph",
+  ".odd",
+  "CHANGELOG.md",
+  "node_modules",
+  "odd",
+]
+
+[tool.rumdl.MD060]
+style = "aligned"

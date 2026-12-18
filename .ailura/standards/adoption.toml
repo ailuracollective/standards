@@ -1,0 +1,83 @@
+# `.ailura/standards/adoption.toml` — the adopter file set.
+#
+# Every artifact an adopting repository copies from this repository, and how.
+# Read by `scripts/adopt.py`; internal to the standards source, never copied.
+#
+#   managed     the standard owns the file: a difference is overwritten
+#   reconciled  copied once, then merged by hand: a difference is reported and
+#               never overwritten without `--apply-reconciled`
+#
+# `opt_in = true` artifacts are skipped unless requested with `--opt-in NAME`.
+# `exclude` applies to directory artifacts and drops matching relative paths.
+# `destination` defaults to `path`.
+
+# --- Core: every adopting repository ---
+
+[[artifact]]
+name = "issue-forms"
+path = ".github/ISSUE_TEMPLATE"
+mode = "reconciled"
+# blank_issues_enabled is a per-repository choice, so the chooser is separate.
+exclude = ["config.yml"]
+
+[[artifact]]
+name = "issue-chooser"
+path = ".github/ISSUE_TEMPLATE/config.yml"
+mode = "reconciled"
+
+[[artifact]]
+name = "pull-request-forms"
+path = ".github/PULL_REQUEST_TEMPLATE"
+mode = "reconciled"
+
+[[artifact]]
+name = "policy-workflow"
+path = ".github/workflows/policy.yml"
+mode = "reconciled"
+
+[[artifact]]
+name = "labels-workflow"
+path = "templates/.github/workflows/labels.yml"
+destination = ".github/workflows/labels.yml"
+mode = "managed"
+
+[[artifact]]
+name = "agents-md"
+path = "AGENTS.template.md"
+destination = "AGENTS.md"
+mode = "reconciled"
+
+# --- Opt-in: copied only when the repository asks for them ---
+
+[[artifact]]
+name = "ci-workflow"
+path = "templates/.github/workflows/ci.yml"
+destination = ".github/workflows/ci.yml"
+mode = "reconciled"
+opt_in = true
+
+[[artifact]]
+name = "release-workflow"
+path = "templates/.github/workflows/release.yml"
+destination = ".github/workflows/release.yml"
+mode = "reconciled"
+opt_in = true
+
+[[artifact]]
+name = "standard-sync-workflow"
+path = "templates/.github/workflows/standard-sync.yml"
+destination = ".github/workflows/standard-sync.yml"
+mode = "reconciled"
+opt_in = true
+
+[[artifact]]
+name = "skill-issue-writing"
+path = ".agents/skills/issue-writing/SKILL.md"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-pr-writing"
+path = ".agents/skills/pr-writing/SKILL.md"
+mode = "managed"
+opt_in = true

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/v17.11.2/schemas/config.json",
+  "release-type": "simple",
+  "initial-version": "0.1.0",
+  "label": "release:pending",
+  "release-label": "release:tagged",
+  "packages": {
+    ".": {}
+  }
+}
