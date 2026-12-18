@@ -30,9 +30,10 @@ TODO: one line saying what this repository is and who reads this file.
 
 - Every repository has an `AGENTS.md` at its root. Read the nearest one above the file
   you are editing; the deeper file wins for the paths it covers.
-- When unsure how to write something, see
-  [how to do](https://github.com/ailuracollective/standards/tree/main/todo); it is advice,
-  never contract.
+- When unsure how to write something, you may consult the
+  [supplemental writing guidance](https://github.com/ailuracollective/standards/tree/main/todo);
+  it is optional advice, never contract. Essential rules live in this file and the
+  repository's templates, not only on an external page.
 - Open every pull request as a draft.
 - Run the repository's checks before pushing, not only before opening a pull request.
 - Keep scratch files, logs and generated briefs outside the repository.
