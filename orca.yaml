@@ -1,0 +1,18 @@
+---
+scripts:
+  setup: |
+    codegraph init -y "$ORCA_WORKTREE_PATH"
+    uv sync --locked
+  archive: |-
+    worktree="$(git -C "$ORCA_WORKTREE_PATH" rev-parse --show-toplevel)"
+    main="$(git -C "$ORCA_WORKTREE_PATH" worktree list --porcelain | sed -n 's/^worktree //p' | head -n 1)"
+    branch="$(git -C "$ORCA_WORKTREE_PATH" branch --show-current)"
+    git -C "$ORCA_WORKTREE_PATH" status --porcelain || true
+    if [ -n "$worktree" ] && [ "$worktree" != "$main" ]; then
+      cd "$main" || exit 0
+      git worktree remove --force "$worktree"
+      case "$branch" in
+        ""|main) ;;
+        *) git branch -D "$branch" ;;
+      esac
+    fi
