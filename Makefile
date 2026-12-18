@@ -36,10 +36,11 @@ yaml: ## Lint YAML
 markdown: ## Lint Markdown
 	$(UV) run rumdl check .
 
-workflows: ## Validate workflow schemas and expressions
+workflows: ## Validate workflow schemas, expressions and invariants
 	$(UV) run check-jsonschema --builtin-schema vendor.github-workflows \
 		.github/workflows/*.yml templates/.github/workflows/*.yml
 	$(UV) run actionlint .github/workflows/*.yml templates/.github/workflows/*.yml
+	$(UV) run python scripts/validate_workflows.py
 
 python: ## Lint Python
 	$(UV) run pyflakes scripts/*.py tests/*.py

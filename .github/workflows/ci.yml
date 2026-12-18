@@ -76,6 +76,10 @@ jobs:
         # `uv run` puts the venv on PATH, so actionlint finds the pinned shellcheck and pyflakes.
         run: uv run actionlint .github/workflows/*.yml templates/.github/workflows/*.yml
         if: ${{ !cancelled() }}
+      - name: Workflow semantics
+        # actionlint checks syntax and expressions; this checks the repository invariants.
+        run: uv run python scripts/validate_workflows.py
+        if: ${{ !cancelled() }}
       - name: yamlfix
         # Tracked files only: local state such as .venv is not repository content.
         run: git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix --check

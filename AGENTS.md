@@ -90,7 +90,8 @@ use `GITHUB_TOKEN` for either. Details: docs/releases.md.
 ## Security and workflows
 
 `policy.yml` never executes code from the PR head. Organization rules:
-`AGENTS.template.md`. Every job here sets `timeout-minutes: 10`.
+`AGENTS.template.md`. Every job that runs steps sets `timeout-minutes: 10`; a
+reusable-workflow call job cannot set one.
 
 ## Editing conventions
 
@@ -110,6 +111,7 @@ git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix
 uv run yamllint .
 uv run rumdl check --fix .
 uv run actionlint .github/workflows/*.yml
+uv run python scripts/validate_workflows.py
 uv run python scripts/validate_contract.py
 uv run python scripts/adopt.py --check-source
 uv run python -m unittest discover -s tests

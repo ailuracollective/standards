@@ -14,6 +14,17 @@ costs.
 This repository's own settings are read with the commands below; no snapshot is kept
 here, because it would go stale.
 
+## Workflow configuration
+
+`check-jsonschema` validates GitHub's workflow schema and `actionlint` checks
+expressions, the job graph, runner labels and shell snippets.
+`scripts/validate_workflows.py` covers the repository invariants neither can see: a
+`timeout-minutes` on every job that runs steps, `persist-credentials: false` on every
+checkout, top-level `permissions`, no action pinned to the moving `main`/`master`, and
+local action or reusable-workflow references that exist. `tests/test_validate_workflows.py`
+holds one test per check, and the validator runs on `.github/workflows/` and
+`templates/.github/workflows/` alike.
+
 ## Label configuration
 
 A pull request that touches a label file reports a `Validate labels` check: the labels

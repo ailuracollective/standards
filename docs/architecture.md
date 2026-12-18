@@ -26,10 +26,12 @@ Python.
 | `.agents/skills/*/SKILL.md`                | opt-in agent procedures             |
 | `.coderabbit.yaml`                         | the advisory review bot             |
 | `scripts/validate_contract.py`             | contract drift detection            |
+| `scripts/validate_workflows.py`            | workflow invariant checks           |
 | `scripts/adopt.py`                         | copying the adopter file set        |
 | `scripts/install.sh`                       | installing it from a POSIX shell    |
 | `scripts/install.ps1`                      | installing it from PowerShell       |
 | `tests/test_adopt.py`                      | behavior of the adoption script     |
+| `tests/test_validate_workflows.py`         | workflow validator behavior         |
 | `.ailura/standards/overrides.example.toml` | the reference customization shape   |
 | `todo/`                                    | non-normative writing guidance      |
 
