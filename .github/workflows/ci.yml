@@ -65,7 +65,7 @@ jobs:
       - name: yamlfix
         # `-i` is required (the default include is `*.yaml`). The example file is skipped
         # because yamlfix deletes its commented blocks.
-        run: uv run yamlfix --check -i '*.yml' -e '.cache/**' .
+        run: uv run yamlfix --check -i '*.yml' .
         if: ${{ !cancelled() }}
       - name: Install taplo
         uses: taiki-e/install-action@v2

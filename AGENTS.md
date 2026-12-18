@@ -89,7 +89,7 @@ use `GITHUB_TOKEN` for either. Details: docs/releases.md.
   description, and `aliases` kept for one sync after a rename.
 
 ```sh
-uv run yamlfix -i '*.yml' -e '.cache/**' -e '.ailura/standards/overrides.example.toml' .
+uv run yamlfix -i '*.yml' .
 uv run rumdl check --fix .
 taplo fmt
 ```
