@@ -85,6 +85,31 @@ these files — there may be none, one, or many. No adopter list is kept, on pur
 stale list reads as authoritative. docs/enforcement.md carries the method for checking
 one repository.
 
+## Portable guidance and optional integrations
+
+Shared guidance is portable: `AGENTS.template.md` and the opt-in
+`.agents/skills/*/SKILL.md` rules need no Ailura tool, command or service, and each file
+states its optional integrations' prerequisites and behavior when absent. `cli.contract`
+checks those sections remain.
+
+Optional Ailura integrations, none a prerequisite for the guidance:
+
+- **Supplemental writing guidance** (`ailuracollective/standards/todo`): needs network
+  access to GitHub; advisory and ignored when unavailable.
+- **Policy gate** (`policy.yml` + `ailuracollective/actions`): needs GitHub Actions,
+  configured label/title inputs and `AILURA_PR_COMPLIANCE_TOKEN` for status comments;
+  enforces title, label, body and `status:ready` rules when present, else conventions.
+- **Label sync** (`templates/.github/workflows/labels.yml`): needs GitHub Actions and
+  reads `.ailura/standards/labels.yml` by URL; merges overrides with
+  `EndBug/label-sync@v2`, else labels are manual.
+- **Standard sync** (`standard-sync.yml`, opt-in): needs `AILURA_SYNC_TOKEN`;
+  `STANDARDS_REF` defaults to `latest-release`, and `STANDARDS_OPT_IN` lists installed
+  optional artifacts only, so neither needs configuration for core-only sync; opens a
+  draft pull request with reconciled drift reported, else copy with the adoption CLI.
+- **CI/release templates** (opt-in) and **adoption CLI/installers**: need GitHub Actions
+  (plus `AILURA_RELEASE_TOKEN` for release) or Python 3.12+/`uv`; neither is required to
+  read or follow the guidance.
+
 Facts that are easy to get wrong:
 
 - **`contract.toml` is the source of truth.** Here, CI checks the templates against it; a

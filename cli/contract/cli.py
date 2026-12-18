@@ -4,6 +4,7 @@ import sys
 
 from ..paths import REPO_ROOT
 from .complexity import validate_complexity
+from .guidance import validate_agent_guidance
 from .inventory import validate_contract_inventory
 from .issue_templates import validate_issue_templates
 from .labels import validate_label_descriptions, validate_label_families
@@ -41,6 +42,7 @@ def main() -> int:
         errors.extend(validate_label_descriptions(labels))
     errors.extend(validate_complexity(contract, labels))
     errors.extend(validate_policy_inputs(contract, labels, policy, REPO_ROOT))
+    errors.extend(validate_agent_guidance(REPO_ROOT))
 
     if errors:
         print("Contract validation failed:")
