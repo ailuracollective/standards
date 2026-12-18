@@ -11,4 +11,6 @@ This package checks:
    sets, and the `family:name` separator when present
 8. Pull request template coverage: no template without a contract type, the default
    form aside, and the default form carries the required common headings
+9. The gate inputs in policy.yml agree with the contract: title types, type labels,
+   the approved label, the triage label, and the template paths
 """

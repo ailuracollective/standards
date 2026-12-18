@@ -99,12 +99,12 @@ uv run python -m cli.contract.cli
 
 ### Contract validation
 
-`cli.contract` checks templates, taxonomy, and contract complexity
-policy **in this source repository only**. When the standard label file is present, it
-also checks label families and frozen label sets; without the file, those checks are
-skipped. It cannot verify live issue labels, so complexity readiness stays procedural.
-Adopters verify templates and policy inputs by hand against their pinned revision, and
-remote labels against the merged label set.
+`cli.contract` checks templates, taxonomy, contract complexity
+policy, and the gate inputs in `policy.yml` **in this source repository only**. When the
+standard label file is present, it also checks label families and frozen label sets;
+without the file, those checks are skipped. It cannot verify live issue labels, so
+complexity readiness stays procedural. Adopters verify templates and policy inputs by
+hand against their pinned revision, and remote labels against the merged label set.
 
 Automated releases and deployment are independent opt-in choices for the target.
 
