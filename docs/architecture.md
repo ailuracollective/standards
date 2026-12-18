@@ -13,7 +13,6 @@ source-only Python.
 | -------------------------------------------- | ----------------------------------- |
 | `.ailura/standards/contract.toml`            | the canonical issue and PR contract |
 | `.ailura/standards/labels.yml`               | the canonical label set             |
-| `.ailura/agents/organization-conventions.md` | the shared rules                    |
 | `.github/ISSUE_TEMPLATE/*.yml`               | the issue forms                     |
 | `.github/PULL_REQUEST_TEMPLATE/*.md`         | the PR forms                        |
 | `.github/CODEOWNERS`                         | who reviews a change                |
@@ -30,9 +29,9 @@ source-only Python.
 GitHub reads the templates and CODEOWNERS; CI reads the contract and the label set;
 release-please reads the release files; agents read the skills.
 
-An adopting repository copies the issue and pull request templates,
-`.ailura/agents/organization-conventions.md`, and `policy.yml` (inputs reconciled), and
-installs `AGENTS.template.md` as its root `AGENTS.md`. `contract.toml` stays here: it is
+An adopting repository copies the issue and pull request templates and `policy.yml`
+(inputs reconciled), and installs `AGENTS.template.md` as its root `AGENTS.md`.
+`contract.toml` stays here: it is
 internal to the standards source, and pull-request validation runs in the installed
 `ailuracollective/actions` workflow, not from a copy in the target.
 

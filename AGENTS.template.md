@@ -3,25 +3,14 @@
 > **Template, not a valid instruction set.** Replace every `TODO`; an incomplete
 > `AGENTS.md` must not be read as the whole truth. Delete this banner and every `TODO`
 > together, or do not copy the file. Everything outside them is a contract that survives
-> completion: § Organization standards, § Agent instructions, § Security and workflows
-> and § Completion requirements are true of every adopting repository and are not yours
-> to rewrite. The one exception is the last line of § Completion requirements, which
-> asks for this repository's own definition of done.
+> completion: § Agent instructions, § Security and workflows and § Completion
+> requirements are true of every adopting repository and are not yours to rewrite.
+> The one exception is the last line of § Completion requirements, which asks for
+> this repository's own definition of done.
 
 TODO: one line saying what this repository is and who reads this file.
 
 ---
-
-## Organization standards
-
-**Mandatory; read before anything else.**
-
-The conventions live in
-[.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md), not here. Do
-not paste or restate them. If the file is missing, search the repository and record the
-path in § Additional references; if it is nowhere, stop and say so. Standards apply
-unless this repository documents an exception in § Repository-specific conventions with
-its reason.
 
 ## Agent instructions
 
@@ -45,7 +34,6 @@ its reason.
 
 Link these; do not restate them:
 
-- [.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md) — mandatory.
 - [.github/workflows/policy.yml](.github/workflows/policy.yml) — the gate; complete.
 - [.github/workflows/ci.yml](.github/workflows/ci.yml) — skeleton; no checks yet.
 - [.github/workflows/release.yml](.github/workflows/release.yml) — skeleton; placeholder.
@@ -93,8 +81,7 @@ here.
 
 ## Additional references
 
-TODO: files to read before working, and why. If the conventions live elsewhere, record the
-path here and correct the link in § Organization standards.
+TODO: files to read before working, and why.
 
 ## Completion requirements
 
@@ -102,7 +89,6 @@ A repository's `AGENTS.md` is **valid** when every line below holds; this sectio
 deleted when the file is completed.
 
 - [ ] No `TODO` marker remains anywhere in the file.
-- [ ] The organisation conventions reference resolves, or its found path is recorded.
 - [ ] Every linked file exists at the path given.
 - [ ] Every section is true of this repository, with nothing left from the template.
 - [ ] Every departure from the standards appears in § Repository-specific conventions
@@ -114,7 +100,6 @@ Check them by hand:
 
 ```sh
 grep -n 'TODO' AGENTS.md                                    # expect no output
-git ls-files --full-name | grep -E '(^|/)organization-conventions\.md$'
 grep -oE '\]\([^)]+\)' AGENTS.md | tr -d ']()' | while read -r p; do
   [ -e "${p%%#*}" ] || echo "MISSING: $p"
 done

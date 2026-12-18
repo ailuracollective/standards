@@ -1,9 +1,10 @@
 # Background
 
-Why the standard is shaped this way. The rules are in
-[.ailura/agents/organization-conventions.md](../.ailura/agents/organization-conventions.md); the file
-map and the per-artifact rules are in [architecture.md](architecture.md). Neither carries
-the reasoning: it lives here.
+Why the standard is shaped this way. The shared rules live in
+[AGENTS.template.md](../AGENTS.template.md) and
+[.ailura/standards/labels.yml](../.ailura/standards/labels.yml); the file map and the
+per-artifact rules are in [architecture.md](architecture.md). Neither carries the
+reasoning: it lives here.
 
 ## Copies are declarations; the gate is installed
 

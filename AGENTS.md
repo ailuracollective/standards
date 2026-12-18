@@ -1,10 +1,9 @@
 # AGENTS.md
 
 Working instructions for agents and contributors. `README.md` is the human entry
-point; the shared rules are split between
-[.ailura/agents/organization-conventions.md](.ailura/agents/organization-conventions.md)
-(labels and customization), `AGENTS.template.md` (agents and security), and the skills
-(issue and PR writing).
+point; the shared rules are split between `AGENTS.template.md` (agents and security),
+`.ailura/standards/labels.yml` (labels and customization), and the skills (issue and PR
+writing).
 
 ## Repository
 
@@ -59,7 +58,7 @@ shared heading identical.
 
 ### Labels
 
-Families and rules: organization-conventions.md. `.ailura/standards/labels.yml` is the
+Families and rules: `.ailura/standards/labels.yml`. It is the
 canonical set; an adopting repository's `.github/labels.yml` adds its own labels and may
 override fields of the standard ones. The sync workflow lives in `templates/` and is not
 installed here.

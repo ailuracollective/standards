@@ -1,4 +1,25 @@
 ---
+# Canonical label set for ailuracollective repositories.
+#
+# Shape: a YAML array of {name, color, description, aliases?}. The labels workflow
+# (templates/.github/workflows/labels.yml) reads this file from the origin by URL,
+# merges the repository's optional .github/labels.yml over it by name, and applies
+# the result with EndBug/label-sync@v2.
+#
+# - A repository entry replaces matching fields of the standard entry, not the whole
+#   entry: it can override only the color, for example.
+# - Renaming a label: keep the old name in `aliases` for one sync, or the old label is
+#   deleted and every issue and pull request keeps its stale association.
+# - `color` is quoted six-digit hex without `#`; `description` is at most 100 characters
+#   and starts with `[Ailura] ` so a standard label is distinguishable from a local one.
+#
+# The `ai:` family is the automated-execution lane, not a human status: `ai:trigger`
+# starts a run, the other members are the run's states, and an issue carries at most
+# one `ai:` label at a time.
+#
+# A repository may add its own labels in `.github/labels.yml`; the organization's
+# labels are always part of the configuration, and the project file adds to them.
+
 - name: type:bug
   color: "D73A4A"
   description: "[Ailura] Something is not working as expected."
