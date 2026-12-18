@@ -4,6 +4,7 @@ import sys
 
 from ..paths import REPO_ROOT
 from .complexity import validate_complexity
+from .inventory import validate_contract_inventory
 from .issue_templates import validate_issue_templates
 from .labels import validate_label_descriptions, validate_label_families
 from .loading import (
@@ -31,6 +32,7 @@ def main() -> int:
         return 1
 
     errors = []
+    errors.extend(validate_contract_inventory(contract))
     errors.extend(validate_issue_templates(contract, issue_templates, labels))
     errors.extend(validate_pr_templates(contract, pr_templates))
     errors.extend(validate_taxonomy(contract, labels))

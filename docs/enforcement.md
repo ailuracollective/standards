@@ -17,8 +17,9 @@ here, because it would go stale.
 ## Contract rules and their owners
 
 - **`cli.contract`**: every rule checkable from local files: sections, order and required
-  flags; type prefixes and template labels; one PR template per type; taxonomy
-  consistency; label vocabulary; complexity labels; and the `policy.yml` inputs.
+  flags; type prefixes, descriptions and template labels; one PR template per type;
+  taxonomy consistency; label vocabulary; complexity labels; the `policy.yml` inputs;
+  and a declared consumer for every contract entry.
 - **Installed `policy.yml` and `ailuracollective/actions`**: title grammar, `type:*`
   label, PR body headings, and the `status:ready` requirement at pull-request time.
 - **Procedural**: exactly one complexity on a live issue, the branch type, the PR type an
