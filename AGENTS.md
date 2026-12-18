@@ -90,7 +90,7 @@ use `GITHUB_TOKEN` for either. Details: docs/releases.md.
 
 ```sh
 uv run yamlfix -i '*.yml' -e '.cache/**' -e '.ailura/standards/overrides.example.toml' .
-uv run mdlint check --fix --select MD060 . .github
+uv run rumdl check --fix .
 taplo fmt
 ```
 

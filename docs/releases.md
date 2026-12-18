@@ -47,10 +47,10 @@ every release, with headings that exist only to be grepped.
 
 Each workflow function has its own secret; no value lives in the repository.
 
-| Secret                       | Where                         | Function                                                    |
-| ---------------------------- | ----------------------------- | ----------------------------------------------------------- |
-| `AILURA_PR_COMPLIANCE_TOKEN` | `policy.yml`, `comment-token` | posts and edits the status comment on every pull request    |
-| `AILURA_RELEASE_TOKEN`       | `release.yml`, `token`        | opens the release PR; on merge, creates the tag and release |
+| Secret                       | Where                         | Function                                   |
+| ---------------------------- | ----------------------------- | ------------------------------------------ |
+| `AILURA_PR_COMPLIANCE_TOKEN` | `policy.yml`, `comment-token` | posts and edits the PR status comment      |
+| `AILURA_RELEASE_TOKEN`       | `release.yml`, `token`        | opens the release PR; tags and releases it |
 
 **`AILURA_PR_COMPLIANCE_TOKEN`** posts and edits the sticky status comment from the
 `pull-request-policy` job. It must be a PAT of **AiluraKitty**, because the action

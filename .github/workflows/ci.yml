@@ -32,9 +32,8 @@ jobs:
       - name: yamllint
         run: uv run yamllint .
         if: ${{ !cancelled() }}
-      - name: mdlint
-        # `.github` is named because mdlint skips hidden directories it is not given.
-        run: uv run mdlint check . .github
+      - name: rumdl
+        run: uv run rumdl check .
         if: ${{ !cancelled() }}
       - name: Workflow schema
         run: uv run check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml
@@ -67,9 +66,6 @@ jobs:
         # `-i` is required (the default include is `*.yaml`). The example file is skipped
         # because yamlfix deletes its commented blocks.
         run: uv run yamlfix --check -i '*.yml' -e '.cache/**' .
-        if: ${{ !cancelled() }}
-      - name: Table alignment
-        run: uv run mdlint check --select MD060 . .github
         if: ${{ !cancelled() }}
       - name: Install taplo
         uses: taiki-e/install-action@v2

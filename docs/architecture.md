@@ -9,21 +9,26 @@ The origin of the GitHub issue and pull request standards shared across
 `ailuracollective`. There is no application code or build; validation and unit tests are
 source-only Python.
 
-| File                                                           | Owns                                           | Read by                                                                |
-| -------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
-| `.ailura/standards/contract.toml`                              | the canonical issue and PR contract            | humans, agents, and CI (`scripts/validate_contract.py`)                |
-| `.github/ISSUE_TEMPLATE/*.yml`                                 | the forms in the issue chooser                 | GitHub                                                                 |
-| `.github/PULL_REQUEST_TEMPLATE/*.md`                           | the form per pull request type                 | GitHub                                                                 |
-| `.github/CODEOWNERS`                                           | who reviews a change                           | GitHub, via branch protection                                          |
-| `.ailura/standards/labels.yml`                                 | the canonical label set                        | `scripts/validate_contract.py`; the labels workflow in adopters        |
-| `scripts/validate_contract.py`                                 | contract drift detection                       | GitHub Actions, on every pull request                                  |
-| `.ailura/standards/overrides.example.toml`                     | the reference shape of a customization record  | readers in the origin; it is not copied                                |
-| `.github/workflows/policy.yml`                                 | the standard applied to this repository        | GitHub Actions, on every non-draft pull request and every opened issue |
-| `.github/workflows/ci.yml`                                     | lint and format checks                         | GitHub Actions, on every pull request that is not a draft              |
-| `.github/workflows/release.yml`                                | when a release is cut                          | GitHub Actions, on every push to `main`                                |
-| `release-please-config.json` + `.release-please-manifest.json` | the release type, and the current version      | release-please                                                         |
-| `.agents/skills/*/SKILL.md`                                    | opt-in agent procedures                        | agents that load them                                                  |
-| `.coderabbit.yaml`                                             | the advisory review bot                        | CodeRabbit                                                             |
+| File                                         | Owns                                |
+| -------------------------------------------- | ----------------------------------- |
+| `.ailura/standards/contract.toml`            | the canonical issue and PR contract |
+| `.ailura/standards/labels.yml`               | the canonical label set             |
+| `.ailura/agents/organization-conventions.md` | the shared rules                    |
+| `.github/ISSUE_TEMPLATE/*.yml`               | the issue forms                     |
+| `.github/PULL_REQUEST_TEMPLATE/*.md`         | the PR forms                        |
+| `.github/CODEOWNERS`                         | who reviews a change                |
+| `.github/workflows/policy.yml`               | the gate applied to this repository |
+| `.github/workflows/ci.yml`                   | lint and format checks              |
+| `.github/workflows/release.yml`              | when a release is cut               |
+| `release-please-config.json`                 | the release type                    |
+| `.release-please-manifest.json`              | the current version                 |
+| `.agents/skills/*/SKILL.md`                  | opt-in agent procedures             |
+| `.coderabbit.yaml`                           | the advisory review bot             |
+| `scripts/validate_contract.py`               | contract drift detection            |
+| `.ailura/standards/overrides.example.toml`   | the reference customization shape   |
+
+GitHub reads the templates and CODEOWNERS; CI reads the contract and the label set;
+release-please reads the release files; agents read the skills.
 
 An adopting repository copies the issue and pull request templates,
 `.ailura/agents/organization-conventions.md`, and `policy.yml` (inputs reconciled), and
@@ -85,15 +90,18 @@ Automated releases and deployment are independent opt-in choices for the target.
 Every type in contract.toml has exactly one template, whose `title:` is the type token
 plus a colon and one space.
 
-| Type          | Template            | `title:`          | `labels:` (+ `status:needs-review`) | Extra sections                                     |
-| ------------- | ------------------- | ----------------- | ----------------------------------- | -------------------------------------------------- |
-| `feat`        | `feat.yml`          | `"feat: "`        | `type:feature`                      | —                                                  |
-| `fix`         | `bug.yml`           | `"fix: "`         | `type:bug`                          | Observed behavior, Expected behavior, Reproduction |
-| `improvement` | `improvement.yml`   | `"improvement: "` | `type:improvement`                  | —                                                  |
-| `chore`       | `maintenance.yml`   | `"chore: "`       | `type:task`                         | —                                                  |
-| `test`        | `test.yml`          | `"test: "`        | `type:task`                         | —                                                  |
-| `docs`        | `docs.yml`          | `"docs: "`        | `type:documentation`                | —                                                  |
-| `spike`       | `investigation.yml` | `"spike: "`       | `type:task`                         | Question, Deliverable                              |
+| Type          | Template            | `title:`          | Extra sections                                     |
+| ------------- | ------------------- | ----------------- | -------------------------------------------------- |
+| `feat`        | `feat.yml`          | `"feat: "`        | —                                                  |
+| `fix`         | `bug.yml`           | `"fix: "`         | Observed behavior, Expected behavior, Reproduction |
+| `improvement` | `improvement.yml`   | `"improvement: "` | —                                                  |
+| `chore`       | `maintenance.yml`   | `"chore: "`       | —                                                  |
+| `test`        | `test.yml`          | `"test: "`        | —                                                  |
+| `docs`        | `docs.yml`          | `"docs: "`        | —                                                  |
+| `spike`       | `investigation.yml` | `"spike: "`       | Question, Deliverable                              |
+
+Every template applies its `type:*` label and `status:needs-review`; the mapping is in
+the issue-writing skill.
 
 - **Some filenames do not match their type token.** The filename only drives chooser
   ordering; do not derive a type from it, and do not rename it.
@@ -106,11 +114,14 @@ plus a colon and one space.
 
 Keeping these apart is the most common source of confusion here.
 
-| Vocabulary            | Members                                                           | Where it applies                                                   |
-| --------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Label family `type:*` | `bug`, `feature`, `improvement`, `task`, `documentation`          | the PR type-label gate                                             |
-| Issue title types     | `feat`, `fix`, `improvement`, `chore`, `test`, `docs`, `spike`    | this standard and the issue chooser                                |
-| PR title types        | the pull request template filenames                               | PR titles, release tooling; branch names (minus `breaking-change`) |
+| Vocabulary            | Members                                                        |
+| --------------------- | -------------------------------------------------------------- |
+| Label family `type:*` | `bug`, `feature`, `improvement`, `task`, `documentation`       |
+| Issue title types     | `feat`, `fix`, `improvement`, `chore`, `test`, `docs`, `spike` |
+| PR title types        | the pull request template filenames                            |
+
+`type:*` feeds the PR type-label gate; issue title types drive the issue chooser; PR
+title types drive PR titles, branch names (minus `breaking-change`) and release tooling.
 
 - `breaking-change` is a pull request title type and a commit marker only: not an issue
   type, not a branch type, and there is deliberately no `type:breaking-change` label.
