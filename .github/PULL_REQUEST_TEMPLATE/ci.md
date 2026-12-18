@@ -4,13 +4,9 @@
 
 <!-- What changed and why, in concise terms. Reference the issue with `Closes #N` or `Refs #N`. -->
 
-## Changes
-
-<!-- The relevant implementation changes. -->
-
 ## Verification
 
-<!-- Concrete evidence that the acceptance criteria are satisfied. -->
+<!-- Concrete evidence: the command you ran and its result. A claim is not evidence. -->
 
 ## Permissions and secrets
 

@@ -167,12 +167,6 @@ description = "What changed and why, in concise terms."
 required = true
 
 [[pr.common]]
-id = "changes"
-label = "Changes"
-description = "The relevant implementation changes. Implementation-oriented; the issue defines the desired outcome."
-required = true
-
-[[pr.common]]
 id = "verification"
 label = "Verification"
 description = "Concrete evidence that the acceptance criteria are satisfied."
@@ -184,11 +178,6 @@ label = "Risk / compatibility"
 description = "Only when there is material risk, compatibility impact, or behavior that reviewers need to know."
 required = false
 
-[[pr.common]]
-id = "migration"
-label = "Migration"
-description = "Only when migration is required."
-required = false
 
 [pr.extra]
 breaking-change = [

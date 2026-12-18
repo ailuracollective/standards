@@ -22,20 +22,18 @@ The body template comes from the title type, not from the label:
 `PULL_REQUEST_TEMPLATE.md` as the fallback.
 
 Keep every `##` heading of that template in the body. The common headings are
-`## Summary`, `## Changes` and `## Verification`;
-`## Risk / compatibility` and `## Migration` appear only when the template carries
-them. A heading the template carries is required even when the contract marks the
-section optional.
+`## Summary` and `## Verification`; `## Risk / compatibility` appears only when the
+template carries it. A heading the template carries is required even when the contract
+marks the section optional.
 
 ## 3. Fill the body
 
-- `## Summary`: what changed and why. Reference the issue with `Closes #N` or
-  `Refs #N`; there is no separate linked-issue heading.
-- `## Changes`: the relevant implementation changes.
+- `## Summary`: what changed and why, as a short list when it helps. Reference the issue
+  with `Closes #N` or `Refs #N`; there is no separate linked-issue heading.
 - `## Verification`: evidence that the acceptance criteria hold. Name only checks
   CI does not already run, and never a command the repository cannot run.
-- Risk, migration and type-specific sections: only when they apply, with the
-  evidence the template asks for.
+- Risk and type-specific sections: only when they apply, with the evidence the
+  template asks for.
 
 ## 4. Label and open
 
