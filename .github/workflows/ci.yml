@@ -80,3 +80,11 @@ jobs:
         # Tracked files only: local state such as .venv is not repository content.
         run: git ls-files -z '*.yml' '*.yaml' | xargs -0 uv run yamlfix --check
         if: ${{ !cancelled() }}
+
+  installers:
+    name: Installers
+    # A draft pull request skips `check`, and this job with it.
+    needs: check
+    permissions:
+      contents: read
+    uses: ./.github/workflows/installers.yml
