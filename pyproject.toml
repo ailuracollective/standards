@@ -8,7 +8,7 @@ dependencies = []
 [dependency-groups]
 lint = [
   "actionlint-py==1.7.12.25",
-  "check-jsonschema==0.38.2",
+  "check-jsonschema==0.40.0",
   "pylint==4.2.0",
   "pyyaml==6.0.3",
   "rumdl==0.4.2",
