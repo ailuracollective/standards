@@ -127,6 +127,9 @@ requirement that applies to its actual threat surface.
   through the project's dependency manifests and lockfiles where supported.
 - Dependency updates and security advisories MUST be reviewed; known exploitable
   vulnerabilities MUST be assessed and remediated according to their risk.
+- Dependency update automation MUST be enabled in every repository with code
+  (Dependabot by default), scheduled weekly, and MUST open a pull request for each
+  update.
 - Unmaintained or abandoned dependencies SHOULD NOT be introduced for security-critical
   functionality without a documented risk decision and maintenance plan.
 - Runtime services, base images, build tools, and infrastructure components MUST be

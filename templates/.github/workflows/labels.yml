@@ -37,7 +37,7 @@ jobs:
       issues: read
     steps:
       - name: Check out the project labels
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
 
@@ -80,7 +80,7 @@ jobs:
           RUBY
 
       - name: Preview the merged label set (dry run)
-        uses: EndBug/label-sync@v2
+        uses: EndBug/label-sync@52074158190acb45f3077f9099fea818aa43f97a  # v2
         with:
           config-file: ${{ runner.temp }}/labels.yml
           delete-other-labels: true
@@ -96,14 +96,14 @@ jobs:
       issues: write
     steps:
       - name: Check out the project labels
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
 
       - *merge-labels
 
       - name: Apply the merged label set
-        uses: EndBug/label-sync@v2
+        uses: EndBug/label-sync@52074158190acb45f3077f9099fea818aa43f97a  # v2
         with:
           config-file: ${{ runner.temp }}/labels.yml
           delete-other-labels: true

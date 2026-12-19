@@ -2,20 +2,23 @@
 name: CI
 
 # Template: technology-agnostic on purpose. The skeleton below (permissions,
-# concurrency, checkout, timeouts) is complete; the check steps are not, because
-# the commands belong to the stack the adopting repository chooses — not to the
-# template. Nothing here runs a check until those steps are written.
+# concurrency, checkout, timeouts) is complete and actionlint runs in the
+# reusable prepare.yml; the rest are not, because the commands belong to the
+# stack the adopting repository chooses.
 #
-# REPO OWNER: add this repository's own checks, one step per check, each with
-# `if: ${{ !cancelled() }}` so a single run reports every failure instead of
-# stopping at the first. Never name a command the repository cannot run.
+# REPO OWNER: add this repository's own checks to `check`, one step per check,
+# each with `if: ${{ !cancelled() }}` so a single run reports every failure
+# instead of stopping at the first. Never name a command the repository cannot
+# run.
 #
-# Copy this file to `.github/workflows/ci.yml` in the adopting repository and add
-# that repository's own checks.
+# Copy ci.yml and prepare.yml to `.github/workflows/` in the adopting repository.
 
 "on":
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,12 +28,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    name: Prepare
+    permissions:
+      contents: read
+    uses: ./.github/workflows/prepare.yml
+
   check:
     name: Lint and format
-    if: github.event.pull_request.draft == false
+    needs: prepare
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false

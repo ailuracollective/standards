@@ -7,9 +7,14 @@ changes per repository and per branch without a file being edited.
 ## Where enforcement lives
 
 The artifacts are declarative, and the source validator is not copied. Enforcement is the
-installed `.github/workflows/policy.yml` and the `ailuracollective/actions` workflows it
-calls: no workflow, no gate. [background.md](background.md) explains the split and what it
+installed `.github/workflows/policy.yml` and `triage.yml`, with the
+`ailuracollective/actions` workflows they call: no workflow, no gate.
+[background.md](background.md) explains the split and what it
 costs.
+
+Automation pull requests are exempt from the human checks: release-please and
+`standards/sync` by head ref, Dependabot through `skip-actors`. Never exempt a human
+account.
 
 This repository's own settings are read with the commands below; no snapshot is kept
 here, because it would go stale.
@@ -20,8 +25,11 @@ here, because it would go stale.
   flags; type prefixes, descriptions and template labels; one PR template per type;
   taxonomy consistency; label vocabulary; complexity labels; the `policy.yml` inputs;
   and a declared consumer for every contract entry.
-- **Installed `policy.yml` and `ailuracollective/actions`**: title grammar, `type:*`
-  label, PR body headings, and the `status:ready` requirement at pull-request time.
+- **Installed `policy.yml` and `ailuracollective/actions/pull-request`**: title grammar,
+  `type:*` label, PR body headings, and the `status:ready` requirement at pull-request
+  time.
+- **Installed `triage.yml` and `ailuracollective/actions/triage`**: `status:needs-review`
+  on opened issues.
 - **Procedural**: exactly one complexity on a live issue, the branch type, the PR type an
   author chooses, and the agent contract; no workflow reads them.
 - **Adopter-side**: remote labels, live issue labels, branch protection and required
@@ -49,33 +57,40 @@ sync job itself runs on push to `main`.
 ## The action dependency
 
 The gate is not implemented here: `.github/workflows/policy.yml` calls
-`ailuracollective/actions/pull-request@v2` (title, label, body structure, status comment)
-and `ailuracollective/actions/triage@v2` (`status:needs-review` on opened issues). They are
-the only references here or in `templates/`; the optional sync workflow
-(`templates/.github/workflows/standard-sync.yml`) copies `policy.yml` to adopters, who
+`ailuracollective/actions/pull-request` (title, label, body structure, status comment)
+and `.github/workflows/triage.yml` calls `ailuracollective/actions/triage`
+(`status:needs-review` on opened issues). They are
+the only references to `ailuracollective/actions` here or in `templates/`; the optional
+sync workflow (`templates/.github/workflows/standard-sync.yml`) copies `policy.yml` to
+adopters, who
 merge the reconciled file by hand. The action's code and full input reference live in
 [`ailuracollective/actions`](https://github.com/ailuracollective/actions); the
 compatibility expectations below are what bind references here.
 
-Every reference is a major tag, never a branch: `v2` moves with compatible fixes, and a
-new major is required for anything that renames or redefines an input `policy.yml` passes,
-changes a reported check name, or changes what a check decides. A SHA would be exact, but
-adopters would silently keep old code, since the standard cannot visit them all to bump
-it. A major update is a pull request, never a jump to `main`: read the release notes, diff
-the tags, verify every input and check name, move all references together, let the pull
-request run the new gate on itself, and record the release URL and the old and new SHAs.
+Every reference is a full commit SHA with the version in a comment, never a branch or a
+bare tag: a tag can move, and a release edited by hand would change what runs without a
+commit here. A new major is required for anything that renames or redefines an input
+`policy.yml` passes, changes a reported check name, or changes what a check decides. The
+cost is that a fix reaches adopters only when the pin moves, so an update is a deliberate
+pull request: read the release notes, diff the versions, verify every input and check
+name, move all references together, let the pull request run the new gate on itself, and
+record the release URL and the old and new SHAs.
+
+The pin covers `uses:` references. The labels workflow reads
+`.ailura/standards/labels.yml` from `main` on purpose: labels are declarative data, and
+adopters get the current set on their next run.
 
 A regression can arrive with no change here. Signals: a changed verdict on an unchanged
 pull request, a missing or malformed status comment, triage that stops labelling, a
 required check name that disappears. Resolve what ran and compare it with `main`:
 
 ```sh
-gh api /repos/ailuracollective/actions/commits/v2 --jq .sha
-gh api /repos/ailuracollective/actions/commits/main --jq .sha   # equal means the tag is current
+gh api /repos/ailuracollective/actions/commits/v2 --jq .sha   # compare with the pinned SHA
+gh api /repos/ailuracollective/actions/commits/main --jq .sha
 ```
 
-If `v2` is broken, pin both references to the last known-good full SHA in a pull request,
-link the upstream issue, and restore `@v2` when fixed (a SHA also stops compatible fixes).
+If the pin is broken, move both references to the last known-good SHA in a pull request,
+link the upstream issue, and restore the current release when fixed.
 
 ## Complexity classification enforcement
 
@@ -86,7 +101,8 @@ link the upstream issue, and restore `@v2` when fixed (a SHA also stops compatib
   it on pull requests.
 - **Not enforced by workflow:** nothing enforces at-most-one complexity label or
   exactly-one for `status:ready` on live issues. Triage only applies
-  `status:needs-review` on `issues.opened`.
+  `status:needs-review` on `issues.opened`, as a backstop: the templates apply it
+  themselves.
 - **Pull request boundary:** the policy requires the linked issue to carry
   `status:ready`, not that its complexity label is correct.
 

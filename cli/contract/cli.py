@@ -18,6 +18,7 @@ from .loading import (
 )
 from .policy_inputs import validate_policy_inputs
 from .pr_templates import validate_pr_templates
+from .skills import validate_skills
 from .taxonomy import validate_taxonomy
 
 
@@ -43,6 +44,7 @@ def main() -> int:
     errors.extend(validate_complexity(contract, labels))
     errors.extend(validate_policy_inputs(contract, labels, policy, REPO_ROOT))
     errors.extend(validate_agent_guidance(REPO_ROOT))
+    errors.extend(validate_skills(REPO_ROOT))
 
     if errors:
         print("Contract validation failed:")

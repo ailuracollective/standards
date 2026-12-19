@@ -2,8 +2,8 @@
 
 Working instructions for agents and contributors. `README.md` is the human entry
 point; the shared rules are split between `AGENTS.template.md` (agents and security),
-`.ailura/standards/labels.yml` (labels and customization), and the skills (issue and PR
-writing).
+`.ailura/standards/labels.yml` (labels and customization), and the skills in
+`.agents/skills/`.
 
 ## Context
 
@@ -22,17 +22,11 @@ source-only Python.
 
 It owns the shared standard that adopting repositories copy or read, and its own
 infrastructure: `ci.yml`, `release.yml`, the release files, `templates/`, and
-`.ailura/standards/overrides.example.toml`. File map and copy rules: docs/architecture.md;
+`.ailura/standards/overrides.example.toml`. File map: docs/architecture.md; copy rules: docs/adoption.md;
 why it is shaped this way: docs/background.md.
 
 Root documents: `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md` (written by
 release-please).
-
-## Installing the standards in another repository
-
-Follow the target repository's own agent instructions and preserve approved local
-customizations. Do not copy the internal contract, validator, or overrides reference into
-adopting repositories.
 
 ## Invariants
 
@@ -41,7 +35,7 @@ adopting repositories.
 [contract.toml](.ailura/standards/contract.toml) is the source of truth for the issue and PR
 contract. In this repository, CI checks the templates against it; if they disagree,
 the template is wrong. It is internal and never copied. Reference:
-docs/architecture.md.
+docs/contract.md.
 
 ### The adopter file set is declared once
 
@@ -55,8 +49,8 @@ the script is internal and never copied.
 
 The published files are declarative; the contract and the validator are internal and
 not copied. In an adopting repository, enforcement is its installed `policy.yml` and
-the `ailuracollective/actions` workflows it calls. Consume that dependency as a major
-tag and move it deliberately; do not duplicate the action to remove the dependency:
+`triage.yml`, with the `ailuracollective/actions` workflows they call. Consume that dependency at a pinned
+commit and move it deliberately; do not duplicate the action to remove the dependency:
 docs/enforcement.md defines the compatibility expectations. Why the gate is installed:
 docs/background.md.
 
@@ -65,7 +59,7 @@ docs/background.md.
 Each issue type in the contract has exactly one template and one `title:` prefix; do
 not derive a type from the filename. Procedure:
 [.agents/skills/issue-writing/SKILL.md](.agents/skills/issue-writing/SKILL.md).
-Reference: docs/architecture.md.
+Reference: docs/contract.md.
 
 ### Pull requests
 
@@ -81,13 +75,8 @@ Families and rules: `.ailura/standards/labels.yml`. It is the
 canonical set; an adopting repository's `.github/labels.yml` adds its own labels and may
 override fields of the standard ones. Adopters install
 `templates/.github/workflows/labels.yml`; this repository runs its own copy at
-`.github/workflows/labels.yml`, only on pushes to `main` that touch the label files.
-
-### Release PRs and tokens
-
-Release-please PRs are exempt by head ref (`release-please--branches--`), never by
-actor. Keep `AILURA_PR_COMPLIANCE_TOKEN` and `AILURA_RELEASE_TOKEN` separate, and never
-use `GITHUB_TOKEN` for either. Details: docs/releases.md.
+`.github/workflows/labels.yml`: `validate` on pull requests, `sync` on pushes to `main`
+that touch the label files.
 
 ## Security and workflows
 
@@ -102,7 +91,7 @@ reusable-workflow call job cannot set one.
   tools rewrite `.ailura/standards/overrides.example.toml`.
 - `.ailura/standards/overrides.example.toml` is the reference schema of a customization
   record, not a copied artifact; it declares and configures nothing.
-- Issue and PR templates: follow the recipes in docs/architecture.md; keep shared
+- Issue and PR templates: follow the recipes in docs/recipes.md; keep shared
   headings identical.
 - CODEOWNERS: keep the catch-all; it owns every path nothing else names.
 - Label files: one entry per label, families in canonical order, a `[Ailura]`-prefixed
@@ -127,7 +116,7 @@ CI also runs the schema checks; `.github/workflows/ci.yml` is authoritative.
 A green linter is not cross-file verification. The invariants that cross files:
 contract ↔ templates, contract ↔ `policy.yml` inputs, title types ↔ PR templates,
 contract labels ↔ `.ailura/standards/labels.yml` ↔ `type-labels`,
-`AGENTS.template.md` ↔ skills,
+`AGENTS.template.md` ↔ `docs/architecture.md`,
 release config ↔ manifest, CODEOWNERS ↔ permissions, required checks ↔ job names.
 
 ## Before changing the standard

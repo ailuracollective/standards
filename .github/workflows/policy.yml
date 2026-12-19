@@ -4,8 +4,6 @@ name: Contribution policy
 "on":
   pull_request:
     types: [opened, synchronize, reopened, edited, labeled, unlabeled, ready_for_review]
-  issues:
-    types: [opened]
 permissions: {}
 
 concurrency:
@@ -16,12 +14,15 @@ jobs:
 
   pull-request-policy:
     name: Pull request policy
-    # Same exemption: the checks cannot be satisfied by a generated changelog.
+    # Automation pull requests are exempt by head ref: release-please and standards/sync;
+    # Dependabot through skip-actors.
+    # TODO: the action will get a way to skip this case; until then, exempt by head ref.
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.state == 'open' &&
       github.event.pull_request.draft == false &&
-      !startsWith(github.event.pull_request.head.ref, 'release-please--branches--')
+      !startsWith(github.event.pull_request.head.ref, 'release-please--branches--') &&
+      !startsWith(github.event.pull_request.head.ref, 'standards/sync')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -29,7 +30,7 @@ jobs:
       pull-requests: read
       contents: read
     steps:
-      - uses: ailuracollective/actions/pull-request@v2
+      - uses: ailuracollective/actions/pull-request@644733f7193d4993ba8949c8fad11730585ed883  # v2
         with:
           type-labels: type:feature,type:bug,type:documentation,type:improvement,type:task
           # Also the filenames of the body-structure templates.
@@ -40,20 +41,8 @@ jobs:
           # The action's default template path is beside the directory, which does not exist here.
           template-dir: .github/PULL_REQUEST_TEMPLATE
           default-template: .github/PULL_REQUEST_TEMPLATE/PULL_REQUEST_TEMPLATE.md
-          skip-actors: ''
+          # Automation only (Dependabot): never a human account.
+          skip-actors: 'dependabot[bot]'
           enable-status-comment: true
           comment-token: ${{ secrets.AILURA_PR_COMPLIANCE_TOKEN }}
           comment-author: AiluraKitty
-
-  triage:
-    name: Issue triage
-    if: github.event_name == 'issues'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      issues: write
-    steps:
-      - uses: ailuracollective/actions/triage@v2
-        with:
-          # Covers issues opened without a template.
-          auto-label-name: status:needs-review

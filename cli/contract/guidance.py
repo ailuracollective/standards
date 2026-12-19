@@ -5,7 +5,6 @@ from pathlib import Path
 
 GUIDANCE_HEADING = "## Portable guidance and optional integrations"
 REQUIRED_FILES = ("AGENTS.template.md", "docs/architecture.md")
-SKILL_GLOB = ".agents/skills/*/SKILL.md"
 SECTION = re.compile(rf"^{re.escape(GUIDANCE_HEADING)}\n(?P<body>.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 PREREQUISITES = re.compile("require|prerequisite|needs")
 FALLBACK = re.compile("absent|unavailable|without|ignore|instead")
@@ -13,7 +12,7 @@ FALLBACK = re.compile("absent|unavailable|without|ignore|instead")
 
 def validate_agent_guidance(root: Path) -> list[str]:
     errors = []
-    paths = [root / path for path in REQUIRED_FILES] + sorted(root.glob(SKILL_GLOB))
+    paths = [root / path for path in REQUIRED_FILES]
     for path in paths:
         relative = path.relative_to(root)
         if not path.exists():

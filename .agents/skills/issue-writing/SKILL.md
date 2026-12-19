@@ -1,26 +1,19 @@
 ---
 name: issue-writing
-description: Write a GitHub issue that follows the ailuracollective standard. Use when opening, drafting, or reviewing an issue.
+description: Write a GitHub issue that follows the ailuracollective standard.
+when_to_use: Use when opening, drafting, or reviewing an issue.
+license: MIT
+compatibility: Requires the GitHub CLI (gh); without it, ask the developer to open or edit the issue.
+metadata:
+  author: Ailura
 ---
 
 # Write an issue
 
-Every issue is the task contract: why the work exists, the observable outcome, what is
-included, and how completion is recognized. Describe the desired result, not the
-implementation, unless the implementation itself is a requirement.
-
-The templates in `.github/ISSUE_TEMPLATE/` are the reference for the exact fields each
-type uses.
-
-## Portable guidance and optional integrations
-
-The portable writing, type and labeling rules below apply on GitHub without Ailura
-tooling. Optional integrations, none a prerequisite: the standard templates
-(`.github/ISSUE_TEMPLATE/`) when installed, else use the repository's own form; label
-automation (`type:*`, `status:needs-review`, `complexity:*`) requires `policy.yml` with
-`ailuracollective/actions` and label sync, else apply labels and complexity by hand; and
-supplemental guidance (`ailuracollective/standards/todo`), which requires network access
-and can be ignored when unavailable.
+An issue is the task contract: why the work exists, the observable outcome, what is
+included, and how completion is recognized. Describe the result, not the implementation,
+unless the implementation is the requirement. The forms in `.github/ISSUE_TEMPLATE/`
+are the reference for each type's fields.
 
 ## 1. Choose exactly one type
 
@@ -34,73 +27,43 @@ and can be ignored when unavailable.
 | `docs`        | `docs.yml`          | `"docs: "`        | `type:documentation` |
 | `spike`       | `investigation.yml` | `"spike: "`       | `type:task`          |
 
-Do not derive a type from the filename: some are historical (`bug.yml`,
+Do not derive the type from the filename: some are historical (`bug.yml`,
 `maintenance.yml`, `investigation.yml`).
 
 ## 2. Write the body
 
-Common sections, in the order below. Each one answers a different question, so do not
-repeat the same sentence across them:
+Common sections, in this order; each answers a different question, without repeating:
 
 - **Context** (required): what is true today and why the work exists, with evidence.
-  It describes the present, not the target.
-- **Goal** (required): the observable outcome, in one sentence. It describes the
-  target, not the implementation.
-- **Scope** (required): the boundary of what is included. It is not a second goal.
-- **Acceptance criteria** (required): verifiable conditions that show the goal is met.
-  Each one is checkable, and none is an implementation step.
-- **Non-goals**, **Constraints**, **References**: only when they prevent ambiguity.
-  Non-goals are explicit exclusions, constraints are limits that change the solution,
-  and references are authoritative links or paths (a path is a navigation hint).
+- **Goal** (required): the observable outcome, in one sentence.
+- **Scope** (required): the boundary of what is included; not a second goal.
+- **Acceptance criteria** (required): checkable conditions showing the goal is met; none
+  is an implementation step.
+- **Non-goals**, **Constraints**, **References**: only when they prevent ambiguity, and
+  omitted rather than written as "N/A". References are authoritative links or paths; a
+  path is a navigation hint unless the issue says modifying it is required.
 
-Type-specific sections:
-
-- **Bug** (`fix:`): Observed behavior, Expected behavior, Reproduction.
-- **Spike** (`spike:`): Question, Deliverable.
-
-Optional sections are conditional: omit them instead of writing "N/A".
-
-Writing principles:
-
-- Prefer outcomes over implementation steps.
-- Make the issue understandable without a separate conversation.
-- Make acceptance criteria observable and testable.
-- Separate included and excluded work explicitly.
-- Do not prescribe implementation unless it is a requirement.
-- Avoid unnecessary detail; split unrelated work and link dependencies instead of
-  duplicating their content.
-- A path under References is a navigation hint unless the issue says modifying that
-  file is required.
+Type-specific sections: **Bug** (`fix:`): Observed behavior, Expected behavior,
+Reproduction. **Spike** (`spike:`): Question, Deliverable.
 
 ## 3. Classify and label
 
-Issues carry at most one canonical complexity label; `status:ready` requires exactly
-one.
+At most one `complexity:*`; `status:ready` requires exactly one. `low`: clear scope and
+approach; `medium`: bounded choices; `high`: unknowns, cross-cutting impact or risk;
+`unknown`: insufficient evidence, until it supports another.
 
-- `complexity:low`: scope and approach are clear, with no significant unknowns.
-- `complexity:medium`: scope is understood, but there are bounded design choices or
-  limited coordination.
-- `complexity:high`: significant unknowns, cross-cutting impact, or elevated risk.
-- `complexity:unknown`: evidence is insufficient; use it until the evidence supports
-  low, medium or high.
-
-With the standard templates and label workflow installed, the template applies the type
-label and `status:needs-review` itself, and triage applies one `complexity:*`; otherwise
-apply those by hand if the repository uses them. Do not set `status:ready` yourself.
-Change labels when evidence changes, and never leave conflicting `complexity:*` labels.
+Apply the type label and `status:needs-review`; a maintainer applies one `complexity:*`
+during classification. Never set `status:ready` yourself. Change labels when evidence
+changes, and never leave conflicting `complexity:*`.
 
 ## 4. Before opening
 
-- The title is `<prefix><summary>`, using the template's prefix.
-- One type per issue; search for an existing issue first and link it instead of
-  duplicating.
-- Do not invent repository facts: inspect the referenced files, or state what is
-  uncertain.
-- With the standard chooser installed, blank issues are disabled.
+- Title `<prefix><summary>`, using the type's prefix.
+- Search for an existing issue first and link it instead of duplicating.
+- Inspect the referenced files or state what is uncertain; do not invent repository facts.
 
 ## 5. Migrating existing issues
 
-Existing issue bodies are not rewritten; only new issues use the current standard, and
-old filenames stay as aliases. When adopting complexity labels, audit existing issues,
-especially `status:ready`, and add exactly one `complexity:*`; use `unknown` when
-evidence is thin and keep only the label the evidence supports.
+Do not rewrite old bodies: only new issues use the current standard, and old filenames
+stay as aliases. When adopting complexity labels, audit existing issues, especially
+`status:ready`, and add exactly one `complexity:*`, using `unknown` when evidence is thin.
