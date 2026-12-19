@@ -47,6 +47,12 @@ def plan(artifacts: list[Artifact], source: Path) -> list[FileCopy]:
     return copies
 
 
+# An opt-in artifact that cannot work alone pulls its companion in.
+REQUIRES = {
+    "ci-workflow": "prepare-workflow",
+}
+
+
 def select_artifacts(artifacts: list[Artifact], requested: list[str]) -> list[Artifact]:
     opt_in_names = {artifact.name for artifact in artifacts if artifact.opt_in}
     if not requested:
@@ -64,4 +70,14 @@ def select_artifacts(artifacts: list[Artifact], requested: list[str]) -> list[Ar
                 raise ManifestError(f"unknown opt-in artifact {name!r}; choose from {sorted(opt_in_names)} or 'all'")
             else:
                 selected.add(name)
+
+    pending = list(selected)
+    while pending:
+        name = pending.pop()
+        required = REQUIRES.get(name)
+        # An older source may not carry the companion: it does not require it.
+        if required and required not in selected and required in opt_in_names:
+            selected.add(required)
+            pending.append(required)
+
     return [artifact for artifact in artifacts if not artifact.opt_in or artifact.name in selected]

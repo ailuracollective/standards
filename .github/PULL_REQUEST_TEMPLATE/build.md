@@ -1,5 +1,3 @@
-# Build
-
 ## Summary
 
 <!-- What changed and why, in concise terms. Reference the primary issue with `Closes #N`; use `Refs #N` only for additional references. -->

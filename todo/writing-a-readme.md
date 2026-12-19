@@ -39,6 +39,4 @@ Status: active | experimental | archived
 ## Checklist
 
 - [ ] A reader knows what the project is after the first two lines.
-- [ ] Every command in Quick start runs as written.
 - [ ] Every linked path exists.
-- [ ] Nothing here duplicates a docs file.

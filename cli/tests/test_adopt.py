@@ -100,6 +100,35 @@ def test_opt_in(adopt, target):
     assert (target / ".github/workflows/standard-sync.yml").exists()
 
 
+def test_opt_in_pulls_required_companions(adopt, target):
+    result = adopt("--write", "--opt-in", "ci-workflow")
+    assert result.returncode == 0, result.stderr
+    assert (target / ".github/workflows/ci.yml").exists()
+    assert (target / ".github/workflows/prepare.yml").exists()
+
+
+def test_directory_artifact_copies_supporting_files(tmp_path):
+    source = make_source(
+        tmp_path / "source",
+        """
+        [[artifact]]
+        name = "skill"
+        path = "skills/example"
+        mode = "managed"
+        """,
+        {
+            "skills/example/SKILL.md": "---\nname: example\n---\n",
+            "skills/example/references/detail.md": "detail\n",
+        },
+    )
+    target = tmp_path / "target"
+    target.mkdir()
+    result = run_adopt(str(target), "--source", str(source), "--write")
+    assert result.returncode == 0, result.stderr
+    assert (target / "skills/example/SKILL.md").exists()
+    assert (target / "skills/example/references/detail.md").exists()
+
+
 def test_check_passes_after_write(adopt):
     adopt("--write")
     result = adopt("--check")

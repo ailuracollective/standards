@@ -28,15 +28,20 @@ name: Sync standards
 "on":
   pull_request:
     paths:
+      - .ailura/standards/**
+      - templates/**
       - .github/ISSUE_TEMPLATE/**
       - .github/PULL_REQUEST_TEMPLATE/**
+      - .github/dependabot.yml
       - .github/workflows/ci.yml
       - .github/workflows/policy.yml
+      - .github/workflows/triage.yml
       - .github/workflows/labels.yml
       - .github/workflows/release.yml
       - .github/workflows/standard-sync.yml
       - .agents/**
       - AGENTS.md
+      - AGENTS.template.md
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -96,12 +101,12 @@ jobs:
       contents: read
     steps:
       - name: Check out this repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
 
       - name: Check out the standards
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: ${{ env.STANDARDS_REPOSITORY }}
           ref: ${{ needs.resolve.outputs.ref }}
@@ -133,12 +138,12 @@ jobs:
       contents: read
     steps:
       - name: Check out this repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
 
       - name: Check out the standards
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: ${{ env.STANDARDS_REPOSITORY }}
           ref: ${{ needs.resolve.outputs.ref }}

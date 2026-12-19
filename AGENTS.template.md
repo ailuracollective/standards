@@ -30,8 +30,8 @@ TODO: one line saying what this repository is and who reads this file.
 
 - Every repository has an `AGENTS.md` at its root. Read the nearest one above the file
   you are editing; the deeper file wins for the paths it covers.
-- When unsure how to write something, you may consult the
-  [supplemental writing guidance](https://github.com/ailuracollective/standards/tree/main/todo);
+- When unsure how to write something, start with the
+  [supplemental writing guidance index](https://github.com/ailuracollective/standards/blob/main/todo/README.md);
   it is optional advice, never contract. Essential rules live in this file and the
   repository's templates, not only on an external page.
 - Open every pull request as a draft.
@@ -53,24 +53,27 @@ TODO: one line saying what this repository is and who reads this file.
 The rules outside this section are portable: they need no Ailura-specific tool, command
 or service. The integrations below are optional to that guidance and never prerequisites:
 
-- **Supplemental writing guidance** (`ailuracollective/standards/todo`): advisory only;
-  requires network access to GitHub; ignore it when unavailable.
+- **Supplemental writing guidance** (`ailuracollective/standards/todo`, indexed by its
+  `README.md`): advisory only; requires network access to GitHub; ignore it when
+  unavailable.
 - **Issue and PR skills** (`.agents/skills/`): require an agent supporting project-local
   skills and a GitHub repository; each `SKILL.md` states its optional integrations'
   prerequisites and behavior when absent.
-- **Workflows** (`policy.yml` with `ailuracollective/actions`, `labels.yml`, and the
-  opt-in `standard-sync.yml`): require GitHub Actions; the policy gate expects configured
-  labels and `AILURA_PR_COMPLIANCE_TOKEN` for comments, label sync reads the standard
-  labels by URL, and standard sync needs `AILURA_SYNC_TOKEN` and opens a draft pull
-  request (`STANDARDS_REF` defaults to `latest-release`; `STANDARDS_OPT_IN` is only
-  needed to list installed optional artifacts). When absent, rules remain conventions,
-  labels are managed by hand, and updates are copied with the adoption CLI.
+- **Workflows** (`policy.yml`, `triage.yml` and `labels.yml`, plus the opt-in `ci.yml`,
+  `prepare.yml`, `release.yml` and `standard-sync.yml`): require GitHub Actions; the policy
+  gate expects configured labels and `AILURA_PR_COMPLIANCE_TOKEN` for comments, label sync
+  reads the standard labels by URL, and standard sync needs `AILURA_SYNC_TOKEN` and opens
+  a draft pull request (`STANDARDS_REF` defaults to `latest-release`; `STANDARDS_OPT_IN`
+  is only needed to list installed optional artifacts). When absent, rules remain
+  conventions, labels are managed by hand, and updates are copied with the adoption CLI.
 
 ## Defaults
 
 Link these; do not restate them:
 
 - [.github/workflows/policy.yml](.github/workflows/policy.yml) — the gate; complete.
+- [.github/workflows/triage.yml](.github/workflows/triage.yml) — issue triage; complete.
+- [.github/workflows/labels.yml](.github/workflows/labels.yml) — label sync; complete.
 - [.github/workflows/ci.yml](.github/workflows/ci.yml) — skeleton; no checks yet.
 - [.github/workflows/release.yml](.github/workflows/release.yml) — skeleton; placeholder.
 - [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/),

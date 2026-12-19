@@ -27,7 +27,17 @@ def load_policy():
     path = REPO_ROOT / ".github" / "workflows" / "policy.yml"
     if not path.exists():
         raise ContractError("Missing .github/workflows/policy.yml")
-    return load_yaml(path)
+    policy = load_yaml(path)
+    triage_path = REPO_ROOT / ".github" / "workflows" / "triage.yml"
+    if triage_path.exists():
+        # The contribution gate is split by trigger; check both input sets together.
+        jobs = (load_yaml(triage_path) or {}).get("jobs") or {}
+        policy_jobs = policy.setdefault("jobs", {})
+        overlap = sorted(set(policy_jobs) & set(jobs))
+        if overlap:
+            raise ContractError(f"Duplicate jobs in policy.yml and triage.yml: {overlap}")
+        policy_jobs.update(jobs)
+    return policy
 
 
 def load_issue_templates():

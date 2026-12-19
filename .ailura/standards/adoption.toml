@@ -26,6 +26,12 @@ path = ".github/ISSUE_TEMPLATE/config.yml"
 mode = "reconciled"
 
 [[artifact]]
+name = "dependabot-config"
+path = "templates/.github/dependabot.yml"
+destination = ".github/dependabot.yml"
+mode = "reconciled"
+
+[[artifact]]
 name = "pull-request-forms"
 path = ".github/PULL_REQUEST_TEMPLATE"
 mode = "reconciled"
@@ -33,6 +39,11 @@ mode = "reconciled"
 [[artifact]]
 name = "policy-workflow"
 path = ".github/workflows/policy.yml"
+mode = "reconciled"
+
+[[artifact]]
+name = "triage-workflow"
+path = ".github/workflows/triage.yml"
 mode = "reconciled"
 
 [[artifact]]
@@ -57,6 +68,13 @@ mode = "reconciled"
 opt_in = true
 
 [[artifact]]
+name = "prepare-workflow"
+path = "templates/.github/workflows/prepare.yml"
+destination = ".github/workflows/prepare.yml"
+mode = "reconciled"
+opt_in = true
+
+[[artifact]]
 name = "release-workflow"
 path = "templates/.github/workflows/release.yml"
 destination = ".github/workflows/release.yml"
@@ -72,12 +90,66 @@ opt_in = true
 
 [[artifact]]
 name = "skill-issue-writing"
-path = ".agents/skills/issue-writing/SKILL.md"
+path = ".agents/skills/issue-writing"
 mode = "managed"
 opt_in = true
 
 [[artifact]]
 name = "skill-pr-writing"
-path = ".agents/skills/pr-writing/SKILL.md"
+path = ".agents/skills/pr-writing"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-standards-guidance"
+path = ".agents/skills/standards-guidance"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-skill-writing"
+path = ".agents/skills/skill-writing"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-standard-sync"
+path = ".agents/skills/standard-sync"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-documentation-review"
+path = ".agents/skills/documentation-review"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-documentation-writing"
+path = ".agents/skills/documentation-writing"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-documentation-architecture"
+path = ".agents/skills/documentation-architecture"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-adr-writing"
+path = ".agents/skills/adr-writing"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-label-management"
+path = ".agents/skills/label-management"
+mode = "managed"
+opt_in = true
+
+[[artifact]]
+name = "skill-workflow-writing"
+path = ".agents/skills/workflow-writing"
 mode = "managed"
 opt_in = true
