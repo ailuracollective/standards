@@ -96,5 +96,5 @@ check names still match the required contexts.
 
 ## Toolbox
 
-Use [references/toolbox.md](references/toolbox.md); add a tool there only when it removes
-work without hiding it.
+To consult the list of approved tools for common use, see
+[references/toolbox.md](references/toolbox.md).
