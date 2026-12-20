@@ -48,6 +48,11 @@ request *is*. The cost: an exempt pull request has no policy check and no status
 comment. Making release-please satisfy the checks was rejected — the same issue named in
 every release, with headings that exist only to be grepped.
 
+`CI` skips it too, for the same head ref. The tool generates it from the reviewed
+history, so it is assumed correct: it only bumps the version and the changelog, and the
+merged commit is checked again on `main`. The condition sits on the `prepare` job, so
+every job that needs it is skipped with it.
+
 ## The automation tokens
 
 Each workflow function has its own secret; no value lives in the repository.
