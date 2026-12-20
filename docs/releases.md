@@ -44,7 +44,9 @@ template body and no `type:*` label. It cannot satisfy the policy checks, so
 
 Not `skip-actors`: the release account owns both tokens and posts every status comment,
 so exempting the actor would exempt everything it opens. A head ref says what a pull
-request *is*. The cost: an exempt pull request has no policy check and no status
+request *is*, and the condition also checks `head.repo.full_name == github.repository`:
+a fork controls its branch names, so the ref alone proves nothing about origin. The
+cost: an exempt pull request has no policy check and no status
 comment. Making release-please satisfy the checks was rejected — the same issue named in
 every release, with headings that exist only to be grepped.
 

@@ -15,14 +15,16 @@ jobs:
   pull-request-policy:
     name: Pull request policy
     # Automation pull requests are exempt by head ref: release-please and standards/sync;
-    # Dependabot through skip-actors.
+    # Dependabot through skip-actors. Same repository only: a fork can name its head
+    # branch anything.
     # TODO: the action will get a way to skip this case; until then, exempt by head ref.
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.state == 'open' &&
       github.event.pull_request.draft == false &&
-      !startsWith(github.event.pull_request.head.ref, 'release-please--branches--') &&
-      !startsWith(github.event.pull_request.head.ref, 'standards/sync')
+      (github.event.pull_request.head.repo.full_name != github.repository ||
+      (!startsWith(github.event.pull_request.head.ref, 'release-please--branches--') &&
+      !startsWith(github.event.pull_request.head.ref, 'standards/sync')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

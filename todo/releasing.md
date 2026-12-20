@@ -45,7 +45,8 @@ project uses Conventional Commits:
 - Do not edit `CHANGELOG.md` by hand: the next run rebuilds it.
 - The version lives in the manifest; change it through the release pull request.
 - Exempt the release pull request from the pull request checks (policy and validation)
-  by head ref, never by actor: the tool generates it from the reviewed history, so it is
+  by head ref, never by actor, and only when the head repository is the same: a fork
+  controls its branch names. The tool generates it from the reviewed history, so it is
   assumed correct, and the merged commit is checked again on the branch. Exempting the
   actor would exempt everything it opens.
 - Keep running what acts after the merge: the tag/release workflow and the branch checks

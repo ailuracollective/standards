@@ -13,8 +13,8 @@ installed `.github/workflows/policy.yml` and `triage.yml`, with the
 costs.
 
 Automation pull requests are exempt from the human checks: release-please and
-`standards/sync` by head ref, Dependabot through `skip-actors`. Never exempt a human
-account.
+`standards/sync` by head ref, but only from the same repository, and Dependabot through
+`skip-actors`. Never exempt a human account.
 
 This repository's own settings are read with the commands below; no snapshot is kept
 here, because it would go stale.

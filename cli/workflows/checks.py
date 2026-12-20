@@ -7,6 +7,8 @@ from .loading import jobs, load_workflow, steps, triggers, workflow_files
 CHECKOUT_PREFIX = "actions/checkout@"
 MOVING_BRANCHES = {"main", "master"}
 ACTION_FILES = ("action.yml", "action.yaml")
+HEAD_REF = "github.event.pull_request.head.ref"
+HEAD_REPO = "github.event.pull_request.head.repo.full_name"
 
 
 def check_action_ref(shown: Path, where: str, uses: str):
@@ -49,6 +51,15 @@ def check_local_step(root: Path, shown: Path, where: str, uses: str):
     return [f"{shown}: {where}: local reference '{uses}' does not exist"]
 
 
+def check_head_ref_exemption(shown: Path, where: str, condition):
+    # A branch name proves nothing about who pushed it: a fork can reuse it.
+    if not isinstance(condition, str):
+        return []
+    if HEAD_REF not in condition or HEAD_REPO in condition:
+        return []
+    return [f"{shown}: {where}: a pull request exemption by head ref must also " f"require {HEAD_REPO}"]
+
+
 def check_workflow(root: Path, path: Path) -> list:
     workflow = load_workflow(path)
     shown = path.relative_to(root)
@@ -59,6 +70,7 @@ def check_workflow(root: Path, path: Path) -> list:
 
     for job_id, job in jobs(workflow):
         job_where = f"job '{job_id}'"
+        errors.extend(check_head_ref_exemption(shown, job_where, job.get("if")))
         uses = job.get("uses")
         if isinstance(uses, str):
             # A job-level `uses` is always a reusable workflow, never an action.
