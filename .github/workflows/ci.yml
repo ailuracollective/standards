@@ -20,7 +20,14 @@ concurrency:
 jobs:
   prepare:
     name: Prepare
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    # The release pull request only bumps the version and the changelog, and the
+    # merged commit is checked again on `main`; skip it here like `policy.yml`.
+    # Same repository only: a fork can name its head branch anything.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.draft == false &&
+      (github.event.pull_request.head.repo.full_name != github.repository ||
+      !startsWith(github.event.pull_request.head.ref, 'release-please--branches--')))
     permissions:
       contents: read
     uses: ./.github/workflows/prepare.yml

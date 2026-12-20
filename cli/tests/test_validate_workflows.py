@@ -100,6 +100,45 @@ def test_base_workflow_violation_is_reported(root, old, new, fragment):
     assert_error(root, fragment)
 
 
+def write_job_condition(root, condition):
+    write(
+        root,
+        "test.yml",
+        BASE_WORKFLOW.replace(
+            "    runs-on: ubuntu-latest\n",
+            f"    if: >-\n      {condition}\n    runs-on: ubuntu-latest\n",
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "!startsWith(github.event.pull_request.head.ref, 'release-please--branches--')",
+        "!startsWith(github.event.pull_request.head.ref, 'standards/sync')",
+    ],
+)
+def test_head_ref_exemption_requires_same_repository(root, condition):
+    write_job_condition(root, condition)
+    assert_error(root, "must also require github.event.pull_request.head.repo.full_name")
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "github.event_name != 'pull_request'",
+        "github.event.pull_request.draft == false",
+        (
+            "github.event.pull_request.head.repo.full_name != github.repository ||\n"
+            "      !startsWith(github.event.pull_request.head.ref, 'release-please--branches--')"
+        ),
+    ],
+)
+def test_condition_without_unscoped_head_ref_exemption_passes(root, condition):
+    write_job_condition(root, condition)
+    assert errors(root) == []
+
+
 def test_reusable_workflow_job_needs_no_timeout(root):
     write(root, "called.yml", CALLED_WORKFLOW)
     write(
