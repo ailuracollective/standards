@@ -39,7 +39,9 @@ Each skill is declared as its directory, so `references/`, `scripts/` and `asset
 copied with its `SKILL.md`.
 `standard-sync.yml` itself is `managed`: its per-repository settings (`STANDARDS_REF`,
 `STANDARDS_OPT_IN`) live in repository variables, so the sync can update the workflow
-that runs it.
+that runs it. Before the first sync replaces an existing copy, move its
+`STANDARDS_OPT_IN` value into the repository variable of the same name: the managed file
+no longer carries the list, and an unset variable selects the core set only.
 `exclude` keeps a
 per-repository file out of a directory artifact, such as `config.yml` and its
 `blank_issues_enabled`.
@@ -76,7 +78,9 @@ resolved at run time. Set it to a release tag or full commit SHA to pin, or to a
 name to track a moving ref on purpose; `latest-release` fails when no release exists.
 The pull request body records the resolved ref and commit. Reconciled files that differ
 are listed in the pull request body with their diff and never overwritten. It needs its own
-`AILURA_SYNC_TOKEN` (contents and pull-requests write): a pull request opened with
+`AILURA_SYNC_TOKEN` (contents and pull-requests write, plus the `workflow` scope or the
+Workflows write permission to push workflow files; GitHub only skips it when that
+workflow version already exists on another branch): a pull request opened with
 `GITHUB_TOKEN` does not trigger CI. The policy gate is written for human pull requests
 and this one has no linked issue, so the adopter must exempt the `standards/sync` head
 ref or merge with its automation bypass.
