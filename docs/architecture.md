@@ -106,10 +106,10 @@ Optional Ailura integrations, none a prerequisite for the guidance:
 - **Label sync** (`templates/.github/workflows/labels.yml`): needs GitHub Actions and
   reads `.ailura/standards/labels.yml` by URL; merges overrides with
   `EndBug/label-sync` at a pinned commit, else labels are manual.
-- **Standard sync** (`standard-sync.yml`, opt-in): needs `AILURA_SYNC_TOKEN`;
-  `STANDARDS_REF` defaults to `latest-release`, and `STANDARDS_OPT_IN` lists installed
-  optional artifacts only, so neither needs configuration for core-only sync; opens a
-  draft pull request with reconciled drift reported, else copy with the adoption CLI.
+- **Standard sync** (`standard-sync.yml`, opt-in): needs `AILURA_SYNC_TOKEN`; the
+  `STANDARDS_REF` and `STANDARDS_OPT_IN` repository variables configure it
+  (`latest-release` and the core set when unset); opens a draft pull request with
+  reconciled drift reported, else copy with the adoption CLI.
 - **CI/release templates** (opt-in) and **adoption CLI/installers**: need GitHub Actions
   (plus `AILURA_RELEASE_TOKEN` for release) or Python 3.12+/`uv`; neither is required to
   read or follow the guidance.
