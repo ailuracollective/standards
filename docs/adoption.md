@@ -33,9 +33,10 @@ mode:
 | `reconciled` | copied once, then merged by hand; a difference is reported, not written |
 
 `opt_in = true` artifacts (the skills, the `ci.yml`/`prepare.yml`/`release.yml`/
-`standard-sync.yml` workflows) are skipped unless `--opt-in NAME` selects them; selecting
-`ci-workflow` also selects `prepare-workflow`. Each skill is declared as its
-directory, so `references/`, `scripts/` and `assets/` are copied with its `SKILL.md`.
+`standard-sync.yml` workflows, `orca.yaml`) are skipped unless
+`--opt-in NAME` selects them; selecting `ci-workflow` also selects `prepare-workflow`.
+Each skill is declared as its directory, so `references/`, `scripts/` and `assets/` are
+copied with its `SKILL.md`.
 `exclude` keeps a
 per-repository file out of a directory artifact, such as `config.yml` and its
 `blank_issues_enabled`.

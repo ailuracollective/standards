@@ -89,6 +89,13 @@ mode = "reconciled"
 opt_in = true
 
 [[artifact]]
+name = "orca-config"
+path = "templates/orca.yaml"
+destination = "orca.yaml"
+mode = "reconciled"
+opt_in = true
+
+[[artifact]]
 name = "skill-issue-writing"
 path = ".agents/skills/issue-writing"
 mode = "managed"
