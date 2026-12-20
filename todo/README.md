@@ -10,14 +10,15 @@ project can read them from one place:
 
 ## Consult when
 
-| File                                                 | Consult when                                                                      |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [writing-a-readme.md](writing-a-readme.md)           | a project needs a README and you are unsure what it holds                         |
-| [writing-agents-md.md](writing-agents-md.md)         | you are writing or trimming a repository's `AGENTS.md`                            |
-| [optimizing-context.md](optimizing-context.md)       | an agent reads too much, or you do not know where a fact belongs                  |
-| [working-with-packages.md](working-with-packages.md) | a monorepo needs to say which package a change touches                            |
-| [releasing.md](releasing.md)                         | a project needs to cut a release and you are unsure what the tool must not decide |
-| [publishing.md](publishing.md)                       | a release exists and you need to deliver its artifacts                            |
+| File                                                 | Consult when                                                                          |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [writing-a-readme.md](writing-a-readme.md)           | a project needs a README and you are unsure what it holds                             |
+| [writing-agents-md.md](writing-agents-md.md)         | you are writing or trimming a repository's `AGENTS.md`                                |
+| [optimizing-context.md](optimizing-context.md)       | an agent reads too much, or you do not know where a fact belongs                      |
+| [working-with-packages.md](working-with-packages.md) | a monorepo needs to say which package a change touches                                |
+| [releasing.md](releasing.md)                         | a project needs to cut a release and you are unsure what the tool must not decide     |
+| [publishing.md](publishing.md)                       | a release exists and you need to deliver its artifacts                                |
+| [protecting-branches.md](protecting-branches.md)     | a repository needs rulesets that block direct pushes and force pushes on its branches |
 
 ## Rules for this folder
 
