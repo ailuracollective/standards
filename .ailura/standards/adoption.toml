@@ -85,7 +85,7 @@ opt_in = true
 name = "standard-sync-workflow"
 path = "templates/.github/workflows/standard-sync.yml"
 destination = ".github/workflows/standard-sync.yml"
-mode = "reconciled"
+mode = "managed"
 opt_in = true
 
 [[artifact]]

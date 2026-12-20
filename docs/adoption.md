@@ -37,6 +37,9 @@ mode:
 `--opt-in NAME` selects them; selecting `ci-workflow` also selects `prepare-workflow`.
 Each skill is declared as its directory, so `references/`, `scripts/` and `assets/` are
 copied with its `SKILL.md`.
+`standard-sync.yml` itself is `managed`: its per-repository settings (`STANDARDS_REF`,
+`STANDARDS_OPT_IN`) live in repository variables, so the sync can update the workflow
+that runs it.
 `exclude` keeps a
 per-repository file out of a directory artifact, such as `config.yml` and its
 `blank_issues_enabled`.
