@@ -44,7 +44,7 @@ mode = "reconciled"
 [[artifact]]
 name = "triage-workflow"
 path = ".github/workflows/triage.yml"
-mode = "reconciled"
+mode = "managed"
 
 [[artifact]]
 name = "labels-workflow"
@@ -71,7 +71,7 @@ opt_in = true
 name = "prepare-workflow"
 path = "templates/.github/workflows/prepare.yml"
 destination = ".github/workflows/prepare.yml"
-mode = "reconciled"
+mode = "managed"
 opt_in = true
 
 [[artifact]]
