@@ -27,6 +27,7 @@ Python.
 | `.release-please-manifest.json`            | the current version                 |
 | `.agents/skills/*/`                        | opt-in agent procedures and files   |
 | `.coderabbit.yaml`                         | the advisory review bot             |
+| `orca.yaml`                                | Orca worktree setup and archive     |
 | `cli/contract/`                            | contract drift detection            |
 | `cli/workflows/`                           | workflow invariant checks           |
 | `cli/adoption/`                            | copying the adopter file set        |
@@ -76,9 +77,10 @@ adopting repository keeps only its optional `.github/labels.yml` overrides.
 The validator is internal and not copied; `todo/` holds non-normative guidance, also not
 copied; `ci.yml`, `release.yml`, the release files, `.coderabbit.yaml` and
 `.github/CODEOWNERS` serve this repository only. CODEOWNERS is
-optional and repository-specific. `templates/` holds the workflow skeletons `ci.yml`,
-`prepare.yml`, `release.yml`, `labels.yml` and `standard-sync.yml`; `AGENTS.template.md`
-is the root `AGENTS.md` skeleton.
+optional and repository-specific. `templates/` holds the skeletons `ci.yml`,
+`prepare.yml`, `release.yml`, `labels.yml`, `standard-sync.yml` and `orca.yaml`;
+`AGENTS.template.md` is the root `AGENTS.md` skeleton, and the root `orca.yaml` extends
+the Orca template with this repository's setup.
 Copies are declarative: enforcement is the
 installed `policy.yml`, the labels workflow, and the actions they call.
 
