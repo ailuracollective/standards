@@ -153,3 +153,4 @@ name = "skill-workflow-writing"
 path = ".agents/skills/workflow-writing"
 mode = "managed"
 opt_in = true
+exclude = ["references/toolbox.md"]
