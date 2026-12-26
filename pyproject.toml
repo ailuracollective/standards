@@ -22,7 +22,7 @@ format = [
 ]
 
 hooks = [
-  "commitizen==4.20.1",
+  "commitizen==4.21.0",
   "lefthook==2.3.3",
 ]
 
