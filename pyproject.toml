@@ -30,7 +30,7 @@ test = ["pytest==9.2.0"]
 
 # Script tooling; installed by default so `uv run` and CI have it.
 scripts = [
-  "cyclopts==5.8.0",
+  "cyclopts==5.8.1",
   "pydantic==2.14.4",
 ]
 
